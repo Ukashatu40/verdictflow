@@ -111,7 +111,8 @@
               <id>application</id>
               <phase>${application.jar}</phase>
               <goals><goal>jar</goal></goals>
-              <configuration><classifier>application</classifier><includes><include>**/application/**</include></includes></configuration>
+              <!-- In a folder of its own: images and scripts find the runnable jar as target/<service>-*.jar -->
+              <configuration><outputDirectory>${project.build.directory}/application</outputDirectory><classifier>application</classifier><includes><include>**/application/**</include></includes></configuration>
             </execution>
           </executions>
         </plugin>

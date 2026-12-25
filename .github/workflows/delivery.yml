@@ -83,6 +83,20 @@ jobs:
     - name: push and sign
       if: github.ref == 'refs/heads/main' && vars.DELIVERY_REGISTRY != ''
       run: echo 'push to ${{ vars.DELIVERY_REGISTRY }}, cosign sign --yes with the identity of this workflow, write the digest to the environment repository'
+  demo:
+    name: demo image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@v7
+    - name: lint the Dockerfile
+      run: docker run --rm -i hadolint/hadolint:v2.17.0 < platform/console-api/Dockerfile
+    - name: build
+      run: docker build -f platform/console-api/Dockerfile -t fraud/console-api:${{ github.sha }} .
+    - name: start with 512 MB, play every story
+      run: python3 tools/delivery/demo_test.py --image fraud/console-api:${{ github.sha }}
+    - name: scan
+      run: docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 image --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed fraud/console-api:${{ github.sha }}
   deploy:
     needs:
     - images

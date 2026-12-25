@@ -575,6 +575,12 @@ def workflow(d):
             {"name": "push and sign", "if": "github.ref == 'refs/heads/main' && vars.DELIVERY_REGISTRY != ''",
              "run": "echo 'push to ${{ vars.DELIVERY_REGISTRY }}, cosign sign --yes with the identity of this workflow, write the digest to the environment repository'"},
         ]}
+    job_demo = {"name": "demo image", "runs-on": "ubuntu-latest", "timeout-minutes": 20, "steps": [
+        {"uses": "actions/checkout@v7"},
+        {"name": "lint the Dockerfile", "run": f"docker run --rm -i hadolint/hadolint:v{version('dockerfile_lint')} < platform/console-api/Dockerfile"},
+        {"name": "build", "run": "docker build -f platform/console-api/Dockerfile -t fraud/console-api:${{ github.sha }} ."},
+        {"name": "start with 512 MB, play every story", "run": "python3 tools/delivery/demo_test.py --image fraud/console-api:${{ github.sha }}"},
+        {"name": "scan", "run": f"docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:{version('image_scan')} image --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed fraud/console-api:${{{{ github.sha }}}}"}]}
     job_manifests = {"runs-on": "ubuntu-latest", "timeout-minutes": 10, "steps": [
         {"uses": "actions/checkout@v7"}, {"uses": "actions/setup-python@v7", "with": {"python-version": "3.13"}},
         {"run": "pip install -r tools/requirements.txt"},
@@ -587,7 +593,7 @@ def workflow(d):
                                      "push": {"branches": ["main"], "paths": ["platform/**", "configs/**", "api-specs/**", "tools/delivery/**", "deploy/kubernetes/**", "deploy/helm/**"]},
                                      "workflow_dispatch": {}},
             "permissions": {"contents": "read"}, "concurrency": {"group": "delivery-${{ github.ref }}", "cancel-in-progress": True},
-            "jobs": {"manifests": job_manifests, "images": job_images, "deploy": job_deploy}}
+            "jobs": {"manifests": job_manifests, "images": job_images, "demo": job_demo, "deploy": job_deploy}}
     text = yaml.dump(flow, Dumper=Dumper, sort_keys=False, width=250)
     return HEADER + "# Stages source to scan for every built service (configs/delivery/pipeline.yaml). Stage, canary and production run in\n" \
                     "# Argo CD and Argo Rollouts; the deploy job only hands over, and only when clusters exist (vars.DELIVERY_CLUSTERS).\n" + text
