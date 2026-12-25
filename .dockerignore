@@ -1,0 +1,11 @@
+# Images are built from the root of the repository (the contracts come from api-specs/). Only what a build needs
+# goes into the context: an allow-list, so that nothing new slips in (the requirements, keys, data).
+*
+!api-specs/
+!configs/
+!platform/
+platform/**/target/
+platform/data/
+platform/neo4j/
+platform/**/*.sh
+platform/*.py

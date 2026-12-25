@@ -1,0 +1,52 @@
+# How risk-scoring turns engine signals into a decision.
+# Every number here is a starting value. A change needs the risk-director (event threshold_profile_changed, audited).
+version: "2026-12-20.3"
+
+engines: # enabled: false means not deployed. It is left out of the score and is no reason for a fallback.
+  rules: {enabled: true}
+  ml: {enabled: true}
+  graph: {enabled: true}
+
+# weighted_linear, max or bayesian. The first entry that matches wins; a key that is left out matches everything.
+aggregation:
+  - strategy: bayesian
+weights: # weighted_linear; shared out again when an engine is missing
+  - {market: IN, channel: UPI, rules: 0.4, ml: 0.2, graph: 0.4} # mule accounts show in the graph first
+  - {channel: ATM, rules: 0.5, ml: 0.3, graph: 0.2} # no device or IP address, so the model knows less
+  - {rules: 0.4, ml: 0.3, graph: 0.3}
+bayesian:
+  prior: 0.01 # share of fraud in the synthetic data; about 0.001 in real card traffic (ASSUMED)
+  # Share of the evidence that counts. Engines see the same facts, so they are not independent as Bayes assumes.
+  trust: {rules: 0.5, ml: 1.0, graph: 0.5}
+  # What a score says about the probability of fraud. The ML score is calibrated and needs no table.
+  evidence:
+    # Up to 600 MEASURED on synthetic data (decision-study.md, few transactions above 400), above that ASSUMED.
+    # A score of 0 is the prior: rules that stay silent are no proof of innocence.
+    rules: [[0, 0.01], [150, 0.02], [250, 0.036], [450, 0.9], [600, 0.95], [1000, 0.97]]
+    # graph-study.md: all 50 transactions above 600 were fraud. 50 invented cases do not prove certainty, so it stops at 0.95.
+    # A decline needs a second engine that agrees. The step-up is guaranteed by "minimum" below, not by this table: a model
+    # that is very sure (score 1 to 10) brings even 800 down to a total of 29 to 232.
+    graph: [[0, 0.01], [400, 0.05], [600, 0.3], [800, 0.9], [1000, 0.95]]
+
+# From this graph score on, the customer is asked at least for a step-up, whatever the other engines say. 800 is one step from
+# a confirmed fraudster. The model cannot know this, so its certainty is no counter-argument.
+minimum: {graph_step_up_from: 800}
+
+# The profile with the most matching keys wins. All limits are scores.
+profiles:
+  - {id: DEFAULT-v1, approve_below: 200, review_from: 600, decline_from: 800}
+  - {id: ATM-v1, channel: ATM, approve_below: 200, review_from: 500, decline_from: 700, why: "cash cannot be recalled, and a machine cannot ask for a second factor"}
+  - {id: IN-UPI-v1, market: IN, channel: UPI, approve_below: 150, review_from: 600, decline_from: 800, why: "a transfer is final within seconds"}
+  - {id: CORPORATE-v1, product: CORPORATE, approve_below: 250, review_from: 650, decline_from: 850, why: "travel and large amounts are normal"}
+
+# What a missing engine means.
+#   margin         points added to the score. They can lead to a review, never to a decline.
+#   approve_below  a stricter limit for automatic approval
+#   partial_*      the same two, when the engine answered but some of its inputs could not be read
+# The limits of rules and ml come from docs/09-risk-scoring/decision-study.md (SIMULATED): as strict as possible while at
+# most about 2% of genuine customers get a step-up. They must stay above the prior, or everybody gets one.
+fallbacks:
+  rules: {margin: 0, approve_below: 20, partial_margin: 0, partial_approve_below: 20}
+  ml: {margin: 0, approve_below: 20, partial_margin: 0, partial_approve_below: 20}
+  graph: {margin: 50, approve_below: 200, partial_margin: 25, partial_approve_below: 200} # margin instead of a stricter limit
+  all: {score: 200} # neither rules nor ml answered (a silent graph is no proof of innocence): ask for a step-up. Analysts could not review every transaction.

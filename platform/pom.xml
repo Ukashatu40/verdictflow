@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+  <groupId>io.verdictflow</groupId>
+  <artifactId>platform</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+  <description>Reference implementation of the decision path (platform)</description>
+
+  <modules>
+    <module>contracts</module>
+    <module>features-core</module>
+    <module>rules-core</module>
+    <module>rule-simulation</module>
+    <module>ml-core</module>
+    <module>ml-onnx</module>
+    <module>graph-core</module>
+    <module>graph-neo4j</module>
+    <module>risk-core</module>
+    <module>ml-evaluation</module>
+    <module>architecture-rules</module>
+    <module>observability</module>
+    <module>grpc-support</module>
+    <module>grpc-client</module>
+    <module>feature-store</module>
+    <module>rule-engine</module>
+    <module>anomaly-detection</module>
+    <module>graph-analysis</module>
+    <module>risk-scoring</module>
+    <module>card-core</module>
+    <module>transaction-ingestion</module>
+    <module>gateway-guard</module>
+    <module>detection-probe</module>
+  </modules>
+
+  <properties>
+    <java.version>25</java.version>
+    <repo.root>${maven.multiModuleProjectDirectory}/..</repo.root>
+    <re2j.version>1.9</re2j.version>
+    <json-schema-validator.version>3.0.9</json-schema-validator.version>
+    <archunit.version>1.5.1</archunit.version>
+    <onnxruntime.version>1.32.0</onnxruntime.version>
+    <envoy-api.version>1.0.55</envoy-api.version>
+    <resilience4j.version>2.4.0</resilience4j.version>
+    <jmh.version>1.37</jmh.version>
+    <!-- Pinned above what the libraries bring, for findings of the image scan (trivy, HIGH with a fix): -->
+    <guava.version>33.7.2-android</guava.version> <!-- CVE-2026-102554; through gRPC -->
+    <lz4-java.version>1.11.4</lz4-java.version> <!-- CVE-2026-106451; through kafka-clients -->
+    <snappy-java.version>1.1.10.9</snappy-java.version> <!-- CVE-2026-108106, CVE-2026-93451; through kafka-clients -->
+    <otel-agent.version>2.34.0</otel-agent.version> <!-- configs/observability/tracing.yaml versions.java_agent -->
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>contracts</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>features-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>rules-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>grpc-support</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>observability</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>architecture-rules</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>rule-simulation</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>ml-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>ml-onnx</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>risk-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>grpc-client</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>graph-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>graph-neo4j</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>io.verdictflow</groupId><artifactId>card-core</artifactId><version>${project.version}</version></dependency>
+      <dependency><groupId>com.google.re2j</groupId><artifactId>re2j</artifactId><version>${re2j.version}</version></dependency>
+      <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>${guava.version}</version></dependency>
+      <dependency><groupId>at.yawk.lz4</groupId><artifactId>lz4-java</artifactId><version>${lz4-java.version}</version></dependency>
+      <dependency><groupId>org.xerial.snappy</groupId><artifactId>snappy-java</artifactId><version>${snappy-java.version}</version></dependency>
+      <dependency><groupId>com.networknt</groupId><artifactId>json-schema-validator</artifactId><version>${json-schema-validator.version}</version></dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <profiles>
+    <profile>
+      <!-- The last ONNX Runtime release with a library for Intel Macs. Everything else uses the current release. -->
+      <id>intel-mac</id>
+      <activation><os><family>mac</family><arch>x86_64</arch></os></activation>
+      <properties><onnxruntime.version>1.23.2</onnxruntime.version></properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <configuration>
+            <systemPropertyVariables><repo.root>${repo.root}</repo.root></systemPropertyVariables>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

@@ -1,0 +1,13 @@
+version: v2
+modules:
+  - path: .
+lint:
+  use:
+    - STANDARD
+  ignore:
+    - google
+breaking:
+  use:
+    - FILE
+  ignore:
+    - google
