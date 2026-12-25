@@ -24,8 +24,8 @@ final class Payments {
     static final String TOKEN = "4895370012003478";
     static final String PAR = "V0010013022298169667504231315";
     static final Instant NOW = Instant.parse("2026-12-20T10:00:00Z");
-    static final Client ACQUIRER = new Client("acquirer-1", Set.of(Client.SUBMIT, Client.SEND_CARD_NUMBERS, Client.READ_SCORE), Set.of("IN", "DE"));
-    static final Client TOKENS_ONLY = new Client("shop-1", Set.of(Client.SUBMIT), Set.of("IN"));
+    static final Client ACQUIRER = new Client("acquirer-1", Set.of(Client.SUBMIT, Client.SEND_CARD_NUMBERS, Client.READ_SCORE), Set.of("NG", "DE"));
+    static final Client TOKENS_ONLY = new Client("shop-1", Set.of(Client.SUBMIT), Set.of("NG"));
 
     private Payments() {}
 
@@ -42,10 +42,10 @@ final class Payments {
 
     /** A complete online order with every kind of personal value. */
     static SubmitTransactionRequest.Builder order(String reference) {
-        return SubmitTransactionRequest.newBuilder().setChannelReference(reference).setPan(CARD).setAmount(Money.newBuilder().setAmountMinor(250_000).setCurrency("INR")).setChannel(Channel.CHANNEL_ECOMMERCE)
-                .setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setName("Shop").setMcc("5732").setCountry("IN").setCity("Pune")).setTransactionTime(Timestamp.newBuilder().setSeconds(NOW.getEpochSecond())).setMarket("IN")
+        return SubmitTransactionRequest.newBuilder().setChannelReference(reference).setPan(CARD).setAmount(Money.newBuilder().setAmountMinor(250_000).setCurrency("NGN")).setChannel(Channel.CHANNEL_ECOMMERCE)
+                .setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setName("Shop").setMcc("5732").setCountry("NG").setCity("Ikeja")).setTransactionTime(Timestamp.newBuilder().setSeconds(NOW.getEpochSecond())).setMarket("NG")
                 .setDeviceFingerprintId("device-77-plain").setIpAddress("203.0.113.77").setUpi(UpiPayload.newBuilder().setPayerVpa("asha.plain@okbank").setPayeeVpa("shop.plain@okbank"))
-                .setShippingAddress(PostalAddress.newBuilder().setLine1("12 Plainstreet").setLine2("Flat 4").setCity("Pune").setState("MH").setCountry("IN").setPostalCode("411001"));
+                .setShippingAddress(PostalAddress.newBuilder().setLine1("12 Plainstreet").setLine2("Flat 4").setCity("Ikeja").setState("Lagos State").setCountry("NG").setPostalCode("100271"));
     }
 
     static RiskDecision decision(EnrichedTransaction tx, DecisionAction action, int score) {

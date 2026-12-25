@@ -5,13 +5,13 @@ Related: ADR-009, ADR-019, ADR-025. Source: [logging.yaml](../../configs/observa
 
 ## Context
 
-The platform needs structured JSON logs with mandatory fields, shipped by Fluent Bit to Elasticsearch, and a logging standard with PII masking and a retention policy. Card numbers must not be stored readable anywhere (PCI DSS 3.4), logs must be kept 12 months with 3 months at hand (PCI DSS 10.5.1), and CERT-In asks for 180 days in India. Twelve services written by several teams would otherwise each choose their own fields, and the first person to log a request object would write a card number into Elasticsearch.
+The platform needs structured JSON logs with mandatory fields, shipped by Fluent Bit to Elasticsearch, and a logging standard with PII masking and a retention policy. Card numbers must not be stored readable anywhere (PCI DSS 3.4), and logs must be kept 12 months with 3 months at hand (PCI DSS 10.5.1). Twelve services written by several teams would otherwise each choose their own fields, and the first person to log a request object would write a card number into Elasticsearch.
 
 ## Decision
 
 1. **One formatter for every Java service** ([JsonLogFormatter](../../platform/observability/src/main/java/io/verdictflow/observe/JsonLogFormatter.java)), switched on by the shared library before logging starts. Field names of the Elastic Common Schema; our own under `fraud.`. Keys that are not in the standard are dropped.
 2. **Trace and log are joined** by `trace.id` and `span.id`, which the OpenTelemetry agent puts into the logging context.
-3. **Masking in two places.** The formatter masks every message, key-value and stack trace. Fluent Bit masks every line of the node again with a Lua script, because Envoy, Kafka, Neo4j and PostgreSQL do not use our formatter. Card and Aadhaar numbers are recognised by their check digits, so ids and amounts stay readable. Java, Lua and the Python reference pass the same 18 test lines.
+3. **Masking in two places.** The formatter masks every message, key-value and stack trace. Fluent Bit masks every line of the node again with a Lua script, because Envoy, Kafka, Neo4j and PostgreSQL do not use our formatter. Card numbers are recognised by their check digit, and BVN, NIN and account numbers by the word before them, so ids and amounts stay readable. Java, Lua and the Python reference pass the same test lines.
 4. **Few lines per payment.** One line per decision that is not an approval, per degraded decision and per refused payment. A fallback is logged at most every 10 seconds per call and reason, with a count. Approvals are counted in metrics and sampled in traces.
 5. **The service writes to standard output; Fluent Bit ships.** A file on the node survives a crash of the service; a service that sends its own logs loses the last ones.
 6. **Retention:** 7 days on fast nodes, 90 days online, 365 days kept, in the region of the cell. The audit trail is not a log (7 years, ADR-009).

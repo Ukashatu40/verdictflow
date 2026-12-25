@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * What a window remembers about one transaction. {@code at} is the platform's receive time in epoch milliseconds.
- * {@code amountMinor} is in paise, and null when the amount could not be converted to INR.
+ * {@code amountMinor} is in kobo, and null when the amount could not be converted to naira.
  */
 public record WindowEntry(String id, long at, Long amountMinor, String merchant, String country, String card) {
 

@@ -56,21 +56,21 @@ Example: a line of risk-scoring, copied from the smoke test of 2026-12-21 (a ste
 | card number (PAN) | PCI DSS 3.4: unreadable wherever stored. Our hash (card_number_hash) is allowed |
 | card verification code, PIN, track data | PCI DSS 3.3: never stored after authorisation. Not in our API at all |
 | name, e-mail, phone, postal address | personal data; the case tool shows them to analysts, logs do not need them |
-| Aadhaar number, income tax PAN | personal identifiers in India |
+| BVN, NIN, account number | identify a person in Nigeria. The platform never asks for a BVN or NIN, and takes a token instead of an account number |
 | IP address of a customer, in full | personal data under GDPR; the last part is masked |
 | tokens, keys, passwords | a log is read by more people than the vault |
 
 ## 4. Masking
 
-Services do not log such data. Masking is the net below, in two places: the formatter of every Java service, and Fluent Bit for all lines of the node (Envoy, Kafka, Neo4j and PostgreSQL write their own formats). Both pass the same test lines; so does the reference in [observability_lib.py](../../tools/observability/observability_lib.py). A number is taken for a card or an Aadhaar number only when its check digit fits, so most ids and amounts stay readable.
+Services do not log such data. Masking is the net below, in two places: the formatter of every Java service, and Fluent Bit for all lines of the node (Envoy, Kafka, Neo4j and PostgreSQL write their own formats). Both pass the same test lines; so does the reference in [observability_lib.py](../../tools/observability/observability_lib.py). A number is taken for a card only when its check digit fits, and for a BVN, NIN or account number only after that word, so most ids and amounts stay readable.
 
 | Order | Mask | Finds | Becomes | Check |
 | --- | --- | --- | --- | --- |
 | 1 | card-number | 13 to 19 digits, also with spaces or dashes, that pass the Luhn check | `[card]` | luhn |
-| 2 | aadhaar | 12 digits in groups of 4 that pass the Verhoeff check | `[aadhaar]` | verhoeff |
-| 3 | tax-pan | Indian income tax PAN: 5 letters, 4 digits, 1 letter | `[tax-id]` | none |
+| 2 | national-id | 11 digits after the word BVN or NIN | `\1 [national-id]` | none |
+| 3 | account | 10 digits after the word account, acct or NUBAN | `\1 [account]` | none |
 | 4 | email | e-mail address | `[email]` | none |
-| 5 | phone | Indian mobile number with +91 or 0091 | `[phone]` | none |
+| 5 | phone | Nigerian mobile number, with +234, 234 or 0 | `[phone]` | none |
 | 6 | token | JWT or bearer token | `[token]` | none |
 | 7 | secret | password, secret or key given as name=value | `\1=[secret]` | none |
 | 8 | ipv4 | IPv4 address | `\1.0` | none |
@@ -84,11 +84,13 @@ Test lines (all three implementations):
 | `card 5500005555555559 ok` | `card [card] ok` |
 | `amount 4111111111111112 is no card` | `amount 4111111111111112 is no card` |
 | `event 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e` | `event 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e` |
-| `aadhaar 2341 2341 2346` | `aadhaar [aadhaar]` |
-| `number 2341 2341 2345` | `number 2341 2341 2345` |
-| `tax ABCPE1234F` | `tax [tax-id]` |
+| `BVN: 22200000001 checked` | `BVN [national-id] checked` |
+| `count 22200000001 stays` | `count 22200000001 stays` |
+| `nin=12345678901` | `nin [national-id]` |
+| `account no. 0000000001 refused` | `account [account] refused` |
+| `account 7 of 10` | `account 7 of 10` |
 | `mail a.b@example.com` | `mail [email]` |
-| `call +91 98765 43210` | `call [phone]` |
+| `call +234 803 000 0000` | `call [phone]` |
 | `auth Bearer abcdefghijklmnop` | `auth [token]` |
 | `jwt eyJhbGciOi.eyJzdWIiOi.c2lnbmF0dXJl` | `jwt [token]` |
 | `password=hunter2 next` | `password=[secret] next` |
@@ -96,7 +98,7 @@ Test lines (all three implementations):
 | `version 1.2.3.4.5 stays` | `version 1.2.3.4.5 stays` |
 | `ref 12345678901234567890 stays` | `ref 12345678901234567890 stays` |
 | `API_KEY: abc123` | `API_KEY=[secret]` |
-| `to 0091-98765-43210.` | `to [phone].` |
+| `to 08030000000.` | `to [phone].` |
 
 ## 5. Levels
 
@@ -125,7 +127,7 @@ Collector: Fluent Bit 5.2 as a DaemonSet: reads the container logs of the node. 
 4. limit each node to 1,000 lines per second (the throttle filter counts per Fluent Bit, not per pod); the rest is dropped and counted
 5. buffer on the disk of the node, up to 2 GB, while Elasticsearch does not answer
 
-Store: Elasticsearch, one data stream per service, in the region of the cell (India: Mumbai, copy in Hyderabad). Kibana to read. Lines of envoy, istio-proxy, gateway-guard, vault go to the security data stream.
+Store: Elasticsearch, one data stream per service, in the region of the cell (Nigeria: Lagos, copy in Abuja). Kibana to read. Lines of envoy, istio-proxy, gateway-guard, vault go to the security data stream.
 
 Why Fluent Bit and not the service itself: a service that sends its logs itself loses them when it crashes; a file on the node survives the crash.
 
@@ -135,7 +137,7 @@ Elasticsearch: [index templates and lifecycle](../../configs/logging/elasticsear
 
 | Class | What | Fast (hot) days | Online days | Kept days | Basis |
 | --- | --- | --- | --- | --- | --- |
-| application | logs of the services | 7 | 90 | 365 | PCI DSS 10.5.1: 12 months, 3 months at hand; CERT-In: 180 days in India |
+| application | logs of the services | 7 | 90 | 365 | PCI DSS 10.5.1: 12 months, 3 months at hand |
 | security | gateway access log, refusals, Vault audit, Kubernetes audit | 7 | 90 | 365 | same; the security team reads them during an incident |
 | debug | lines at DEBUG, only outside production | 3 | 3 | 3 | ASSUMED: needed only while a defect is looked at |
 

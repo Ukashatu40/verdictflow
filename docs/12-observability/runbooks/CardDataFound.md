@@ -38,7 +38,7 @@ Treat it as a possible data breach until it is proven to be a mistake in our cod
 
 - PagerDuty, high urgency: calls the person on duty at any time.
 - No one has taken it after 5 minutes: head of security. After another 5 minutes: incident manager and compliance.
-- At once: security and compliance. They decide whether card networks, banks and the regulator have to be told, and the time is running: CERT-In asks for 6 hours, GDPR for 72 hours ([all notices](../../10-security/compliance.md)).
+- At once: security and compliance. They decide whether card networks, banks and the regulator have to be told, and the time is running: Nigeria and the GDPR ask for 72 hours ([all notices](../../10-security/compliance.md)).
 - Give compliance the number of cards and the time span, not the cards.
 
 ## Over when

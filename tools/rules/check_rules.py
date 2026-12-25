@@ -2,7 +2,7 @@
 
 Usage: check_rules.py <descriptor>
   1. every rule is valid against the JSON Schema, and a set of broken rules is rejected,
-  2. 20 rules in the required categories, covering every operator, aggregate and action in use,
+  2. the expected number of rules per category, covering every operator, aggregate and action in use,
   3. fields exist, operators and values fit the field type, windows are registered, thresholds can be reached,
   4. chained rules run after the rules they use and are active together with them,
   5. the rule set names existing versions, and the lifecycle matches the event model.
@@ -113,7 +113,7 @@ NEGATIVE = {
     "unknown property": broken("VEL-001", lambda r: r.update(enabled=True)),
     "in without a list": broken("MCC-001", lambda r: r["when"]["and"][0].update(value="7995")),
     "between with one bound": broken("BEH-001", lambda r: r["when"]["and"][0].update(value=[0])),
-    "value and value_from together": broken("GEO-003", lambda r: r["when"]["and"][1].update(value="IN")),
+    "value and value_from together": broken("GEO-003", lambda r: r["when"]["and"][1].update(value="NG")),
     "and and or in one node": broken("WL-002", lambda r: r["when"].update({"and": r["when"]["or"]})),
     "notify without a template": broken("WL-001", lambda r: r["actions"][1].pop("template")),
     "short circuit without a block": broken("WL-001", lambda r: r.update(actions=[{"type": "flag"}])),
@@ -138,7 +138,7 @@ if len(by_id) != len(rules):
     errors.append("duplicate rule_id")
 count = {c: sum(r["category"] == c for r in rules) for c in CATEGORIES}
 if count != CATEGORIES:
-    errors.append(f"category counts {count}, the requirements ask for {CATEGORIES}")
+    errors.append(f"category counts {count}, expected {CATEGORIES}")
 leaves = [c for r in rules for c in comparisons(r["when"])]
 schema = validator.schema["$defs"]
 missing = set(schema["comparison"]["properties"]["operator"]["enum"]) - {c["operator"] for c in leaves}

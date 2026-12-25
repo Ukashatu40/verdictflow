@@ -1,7 +1,7 @@
 """Check the Audit and Compliance design  against the requirements, the event model and the protobuf schemas.
 
   1. the entry has exactly the 13 mandatory fields of the requirements, and each exists in the protobuf schemas,
-  2. every audit type is sized, retained and covered; retention meets the RBI and PCI DSS minima; object lock and tiers
+  2. every audit type is sized, retained and covered; retention meets the legal and PCI DSS minima; object lock and tiers
      cover the retention period and the 3 months immediately available,
   3. chain: segment arithmetic, proof depth, single writer load, and the time to verify an hour and the whole chain,
   4. pseudonymisation and erasure are wired to commands, events and policies of the event model,
@@ -74,9 +74,9 @@ used = {e["audit"] for e in events.values() if "audit" in e}
 if used != audit_types:
     err(f"audit types never produced by the event model: {sorted(audit_types - used)}")
 ret = doc["retention"]
-need = max(ret["pdf_minimum_years"].values())
+need = max(ret["legal_minimum_years"].values())
 if ret["design_years"] < need:
-    err(f"design retention {ret['design_years']} years is below the RBI minimum of {need}")
+    err(f"design retention {ret['design_years']} years is below the legal minimum of {need}")
 if doc["storage"]["object_lock"]["retention_days"] < ret["design_years"] * 365:
     err("object lock retention is shorter than the design retention")
 if doc["storage"]["object_lock"]["mode"] != "compliance":
@@ -127,10 +127,10 @@ for need_f in ("subject_refs", "jurisdiction", "payload_digest"):
 for code, j in ret["by_jurisdiction"].items():
     if j["years"] * 365 > doc["storage"]["object_lock"]["retention_days"]:
         err(f"jurisdiction {code}: {j['years']} years is longer than the object lock retention")
-    if j["years"] < ret["pdf_minimum_years"]["FRAUD_DECISION"] and code == "IN":
-        err("jurisdiction IN must keep entries at least as long as the RBI minimum")
-if "IN" not in ret["by_jurisdiction"] or "default" not in ret["by_jurisdiction"]:
-    err("retention.by_jurisdiction needs IN and default")
+    if j["years"] < ret["legal_minimum_years"]["FRAUD_DECISION"] and code == "NG":
+        err("jurisdiction NG must keep entries at least as long as its law asks")
+if "NG" not in ret["by_jurisdiction"] or "default" not in ret["by_jurisdiction"]:
+    err("retention.by_jurisdiction needs NG and default")
 for n in ("PseudonymiseSubject", "AssessErasureRequest"):
     if n not in cmds:
         err(f"command {n} missing in the event model")

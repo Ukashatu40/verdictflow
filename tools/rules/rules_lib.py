@@ -3,8 +3,8 @@ import glob
 
 import yaml
 
-CATEGORIES = {"velocity": 5, "amount": 3, "geographic": 3, "merchant_category": 3, "watchlist": 2, "behavioural": 2, "device_network": 2}
-DEFAULT_STREAM = {"cardholder": "card_all", "device": "device_all", "network": "network_all", "terminal": "terminal_all"}
+CATEGORIES = {"velocity": 5, "amount": 3, "geographic": 3, "merchant_category": 3, "watchlist": 2, "behavioural": 2, "device_network": 2, "transfer": 6, "agent_banking": 3}
+DEFAULT_STREAM = {"cardholder": "card_all", "device": "device_all", "network": "network_all", "terminal": "terminal_all", "beneficiary": "beneficiary_all", "agent": "agent_cash_out"}
 UNITS = {"s": 1, "m": 60, "h": 3600, "d": 86400}
 
 

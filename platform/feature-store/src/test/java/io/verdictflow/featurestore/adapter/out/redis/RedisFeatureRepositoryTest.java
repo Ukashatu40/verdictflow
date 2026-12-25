@@ -67,15 +67,20 @@ class RedisFeatureRepositoryTest {
     private static EnrichedTransaction random(Random random, int i, long at) {
         Timestamp time = Timestamp.newBuilder().setSeconds(at / 1000).setNanos((int) (at % 1000) * 1_000_000).build();
         TransactionCore.Builder core = TransactionCore.newBuilder().setTransactionId("t" + i).setCardNumberHash("c" + random.nextInt(4)).setReceivedAt(time)
-                .setChannel(pick(random, List.of(Channel.CHANNEL_POS, Channel.CHANNEL_ATM, Channel.CHANNEL_ECOMMERCE)))
-                .setMerchant(MerchantRef.newBuilder().setMerchantId("m" + random.nextInt(6)).setCountry(pick(random, List.of("IN", "TH", "US", "")))
+                .setChannel(pick(random, List.of(Channel.CHANNEL_POS, Channel.CHANNEL_ATM, Channel.CHANNEL_ECOMMERCE, Channel.CHANNEL_BANK_TRANSFER, Channel.CHANNEL_USSD, Channel.CHANNEL_AGENT_POS)))
+                .setMerchant(MerchantRef.newBuilder().setMerchantId("m" + random.nextInt(6)).setCountry(pick(random, List.of("NG", "TH", "US", "")))
                         .setMcc(pick(random, List.of("5411", "7995", "6051"))).setTerminalId(random.nextBoolean() ? "term" + random.nextInt(3) : ""));
         if (random.nextInt(4) > 0) {
             core.setDeviceFingerprintHash("d" + random.nextInt(3));
         }
+        if (core.getChannel() == Channel.CHANNEL_AGENT_POS) {
+            core.getAgentBuilder().setAgentId("a" + random.nextInt(3));
+        } else if (core.getChannel() == Channel.CHANNEL_BANK_TRANSFER || core.getChannel() == Channel.CHANNEL_USSD) {
+            core.getTransferBuilder().setPayerAccountHash(core.getCardNumberHash()).setBeneficiaryAccountHash("b" + random.nextInt(3));
+        }
         EnrichedTransaction.Builder tx = EnrichedTransaction.newBuilder().setCore(core).setIp(IpEnrichment.newBuilder().setIpHash("ip" + random.nextInt(2)));
         if (random.nextInt(10) > 0) {
-            tx.setBaseAmount(Money.newBuilder().setAmountMinor(random.nextBoolean() ? random.nextInt(20_000) : random.nextLong(900_000_000_000L)).setCurrency("INR"));
+            tx.setBaseAmount(Money.newBuilder().setAmountMinor(pick(random, List.of((long) random.nextInt(200_000), 8_900_000L + random.nextInt(1_200_000), random.nextLong(900_000_000_000L)))).setCurrency("NGN"));
         }
         return tx.build();
     }
@@ -115,7 +120,7 @@ class RedisFeatureRepositoryTest {
         for (int i = 0; i < 50; i++) {
             windows.apply(random(new Random(i), i, 1_797_900_000_000L + i), true, REGISTRY.features(), List.of()).join();
         }
-        assertThat(connection.sync().keys("*")).isNotEmpty().allSatisfy(k -> assertThat(connection.sync().pttl(k)).isBetween(1L, Duration.ofHours(24).toMillis()));
+        assertThat(connection.sync().keys("*")).isNotEmpty().allSatisfy(k -> assertThat(connection.sync().pttl(k)).isBetween(1L, Duration.ofDays(7).toMillis()));
     }
 
     @Test
@@ -124,7 +129,7 @@ class RedisFeatureRepositoryTest {
         for (FeatureRegistry.Stream s : REGISTRY.streams()) {
             slots.computeIfAbsent(s.scope(), x -> new java.util.HashSet<>()).add(SlotHash.getSlot(s.key("some-entity")));
         }
-        assertThat(slots).hasSize(5).allSatisfy((scope, used) -> assertThat(used).as(scope).hasSize(1));
+        assertThat(slots).hasSize(7).allSatisfy((scope, used) -> assertThat(used).as(scope).hasSize(1));
         long spread = java.util.stream.IntStream.range(0, 1000).map(i -> SlotHash.getSlot(REGISTRY.stream("card_all").key("card-" + i))).distinct().count();
         assertThat(spread).as("different cards spread over the cluster").isGreaterThan(900);
     }

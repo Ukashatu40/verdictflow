@@ -7,6 +7,7 @@ Start with the first three. The rest is reference.
 | What are the services and why these? | [Service decomposition](03-architecture/service-decomposition.md) |
 | How is a decision made? | [Risk scoring](09-risk-scoring/risk-scoring-design.md) |
 | How does it stay fast? | [Latency budget](03-architecture/latency-budget.md) |
+| Which Nigerian rules does it use? | [Nigeria](06-compliance/nigeria.md) |
 
 | Area | Design | Results |
 |---|---|---|

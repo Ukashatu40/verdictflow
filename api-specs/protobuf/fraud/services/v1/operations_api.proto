@@ -25,6 +25,14 @@ enum CaseStatus {
   CASE_STATUS_RESOLVED = 5;
 }
 
+// A date that a law or a rule sets for this case.
+message CaseDeadline {
+  string id = 1;
+  string what = 2;
+  google.protobuf.Timestamp due_at = 3;
+  string source = 4; // the text that sets it
+}
+
 message Case {
   string case_id = 1;
   CaseStatus status = 2;
@@ -40,6 +48,7 @@ message Case {
   google.protobuf.Timestamp sla_due_at = 12;
   fraud.events.v1.CaseDisposition disposition = 13;
   int64 version = 14; // for optimistic concurrency
+  repeated CaseDeadline deadlines = 15; // transfers only (configs/case-management/deadlines.yaml)
 }
 
 service CaseService {

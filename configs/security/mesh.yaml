@@ -79,7 +79,7 @@ external:
   identity-provider: { hosts: [id.verdictflow.example], personal_data: "none", purpose: "Public keys for tokens, and tokens for clients that still use an API key" }
   device-risk: { hosts: [api.device-risk.example], personal_data: "device id, IP address", purpose: "Device reputation" }
   legacy-monolith: { hosts: [legacy.verdictflow.example], personal_data: "the original request", purpose: "Parallel run during the migration, then removed" }
-  object-storage: { hosts: [objects.ap-south-1.example], personal_data: "hashes", purpose: "Models, graph archive, audit segments. One bucket and one role per service" }
+  object-storage: { hosts: [objects.ng-lagos-1.example], personal_data: "hashes", purpose: "Models, graph archive, audit segments. One bucket and one role per service" }
   card-management: { hosts: [cards.issuer.example], personal_data: "reference of the payment, last four digits", purpose: "Freeze, block and replace a card" }
   core-banking: { hosts: [core.issuer.example], personal_data: "account reference", purpose: "Account status" }
   chargeback: { hosts: [disputes.network.example], personal_data: "reference of the payment", purpose: "Chargebacks" }

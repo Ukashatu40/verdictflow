@@ -68,6 +68,6 @@ groups:
   interval: 1m
   rules:
   - record: client:access_hours:open
-    expr: ((day_of_week() == bool 1) + (day_of_week() == bool 2) + (day_of_week() == bool 3) + (day_of_week() == bool 4) + (day_of_week() == bool 5) + (day_of_week() == bool 6)) * ((hour() + minute() / 60) >= bool 2.5) * ((hour() + minute() / 60) < bool 14.5)
+    expr: ((day_of_week() == bool 1) + (day_of_week() == bool 2) + (day_of_week() == bool 3) + (day_of_week() == bool 4) + (day_of_week() == bool 5) + (day_of_week() == bool 6)) * ((hour() + minute() / 60) >= bool 7) * ((hour() + minute() / 60) < bool 19)
     labels:
       client_id: issuer-core-1

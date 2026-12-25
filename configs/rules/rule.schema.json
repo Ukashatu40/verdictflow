@@ -11,7 +11,7 @@
     "version": { "type": "integer", "minimum": 1 },
     "name": { "type": "string", "minLength": 5, "maxLength": 100 },
     "description": { "type": "string", "minLength": 20, "maxLength": 1000 },
-    "category": { "enum": ["velocity", "amount", "geographic", "merchant_category", "watchlist", "behavioural", "device_network"] },
+    "category": { "enum": ["velocity", "amount", "geographic", "merchant_category", "watchlist", "behavioural", "device_network", "transfer", "agent_banking"] },
     "severity": { "enum": ["low", "medium", "high", "critical"] },
     "author": { "type": "string", "minLength": 1 },
     "created_at": { "type": "string", "format": "date-time" },
@@ -25,7 +25,7 @@
       "minProperties": 1,
       "properties": {
         "markets": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z]{2}$" } },
-        "channels": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["POS", "ECOMMERCE", "MOBILE_WALLET", "ATM", "UPI"] } },
+        "channels": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["POS", "ECOMMERCE", "MOBILE_WALLET", "ATM", "UPI", "BANK_TRANSFER", "USSD", "AGENT_POS"] } },
         "card_products": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" } }
       }
     },
@@ -39,7 +39,7 @@
   "if": { "properties": { "short_circuit": { "const": true } }, "required": ["short_circuit"] },
   "then": { "properties": { "actions": { "contains": { "properties": { "type": { "const": "block" } } } } } },
   "$defs": {
-    "entity_scope": { "enum": ["cardholder", "merchant", "terminal", "device", "network"] },
+    "entity_scope": { "enum": ["cardholder", "merchant", "terminal", "device", "network", "beneficiary", "agent"] },
     "scalar": { "type": ["string", "number", "boolean"] },
     "duration": { "type": "string", "pattern": "^[1-9][0-9]*[smhd]$" },
     "condition": {

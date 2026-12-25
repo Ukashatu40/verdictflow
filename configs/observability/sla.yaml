@@ -130,4 +130,4 @@ budget_rules:
 client_sla:
   - {what: "availability of the decision API, per calendar month", promise: "99.95%", slo: "99.99%", consequence: "service credit of 10% of the monthly fee below 99.95%, 25% below 99.9% (ASSUMED)"}
   - {what: "p99 latency of the decision API at our edge", promise: "250 ms", slo: "200 ms", consequence: "reported monthly; credit only together with availability (ASSUMED)"}
-  - {what: "notice of a security incident that affects the client", promise: "within 6 hours", slo: "-", consequence: "CERT-In direction 2022, see docs/10-security/compliance.md"}
+  - {what: "notice of a security incident that affects the client", promise: "within 24 hours", slo: "-", consequence: "so that the client can meet its own notices, 72 hours in Nigeria and the EU, see docs/10-security/compliance.md"}

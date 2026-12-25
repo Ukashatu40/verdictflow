@@ -3,7 +3,7 @@ server.port: ${HTTP_PORT:8086}
 grpc.port: ${GRPC_PORT:9096}
 platform.config-dir: ${CONFIG_DIR:../configs}
 ingestion: # deadlines: configs/grpc/service-policies.yaml
-  cell: ${CELL:IN} # jurisdiction of configs/security/data-protection.yaml; payments of other cells are refused
+  cell: ${CELL:NG} # jurisdiction of configs/security/data-protection.yaml; payments of other cells are refused
   key-dir: ${KEY_DIR:/run/keys} # card.json and person.json, written by the Vault agent into memory
   postgres-uri: ${POSTGRES_URI:jdbc:postgresql://localhost:5432/ingestion}
   postgres-user: ${POSTGRES_USER:ingestion}

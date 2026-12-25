@@ -209,12 +209,12 @@ class Load:
             n = self.n
         t = self.pb.EnrichedTransaction()
         card = f"card-{n % 50}"
-        t.core.transaction_id, t.core.card_number_hash, t.core.channel, t.core.market = f"cluster-{n}", card, self.pb.CHANNEL_ECOMMERCE, "IN"
+        t.core.transaction_id, t.core.card_number_hash, t.core.channel, t.core.market = f"cluster-{n}", card, self.pb.CHANNEL_ECOMMERCE, "NG"
         t.core.received_at.GetCurrentTime()
         t.core.transaction_time.CopyFrom(t.core.received_at)
-        t.core.merchant.merchant_id, t.core.merchant.mcc, t.core.merchant.country = "m-1", "5411", "IN"
-        t.base_amount.amount_minor, t.base_amount.currency = 90000, "INR"
-        t.profile.home_country, t.profile.card_age_days, t.profile.avg_amount_90d_minor, t.profile.stddev_amount_90d_minor = "IN", 900, 100000, 60000
+        t.core.merchant.merchant_id, t.core.merchant.mcc, t.core.merchant.country = "m-1", "5411", "NG"
+        t.base_amount.amount_minor, t.base_amount.currency = 90000, "NGN"
+        t.profile.home_country, t.profile.card_age_days, t.profile.avg_amount_90d_minor, t.profile.stddev_amount_90d_minor = "NG", 900, 100000, 60000
         t.profile.usual_hours.extend(range(24))
         t.core.device_fingerprint_hash, t.ip.ip_hash = f"dev-{card}", f"ip-{card}"
         t.device.fingerprint_match_score = 0.97

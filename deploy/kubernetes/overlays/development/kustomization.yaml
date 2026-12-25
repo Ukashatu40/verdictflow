@@ -7,7 +7,7 @@ resources:
 labels:
 - pairs:
     environment: development
-    cell: india
+    cell: nigeria
   includeSelectors: false
 patches:
 - target:
@@ -67,4 +67,4 @@ patches:
 - target:
     kind: ConfigMap
     name: transaction-ingestion-config
-  patch: "- op: add\n  path: /data/CELL\n  value: india\n"
+  patch: "- op: add\n  path: /data/CELL\n  value: nigeria\n"

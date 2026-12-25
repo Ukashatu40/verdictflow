@@ -1,11 +1,14 @@
 package io.verdictflow.console.adapter.in.http;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import io.verdictflow.common.v1.TransactionCore;
+import io.verdictflow.console.application.CustomerWarnings;
 import io.verdictflow.console.application.DecisionFeed;
 import io.verdictflow.console.application.DecisionStore;
 import io.verdictflow.console.application.DecisionStore.Decided;
 import io.verdictflow.console.application.GraphExplorer;
 import io.verdictflow.console.application.PlayScenario;
+import io.verdictflow.console.application.Scenario;
 import io.verdictflow.console.application.Refused;
 import io.verdictflow.console.application.Refused.Reason;
 import io.verdictflow.events.v1.RiskDecision;
@@ -14,6 +17,7 @@ import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,7 +31,13 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 @RestController
 public class DecisionController {
 
-    record Summary(String id, String title, String description) {}
+    record Summary(String id, Map<String, Scenario.Words> texts) {}
+
+    /** What the customer is told. */
+    record Notice(String id, String to, Map<String, CustomerWarnings.Text> texts) {}
+
+    /** {@code warning} is left out for a payment that was approved: there is nothing to tell. */
+    record Notices(@JsonInclude(JsonInclude.Include.NON_NULL) Notice warning) {}
 
     /** One line of the feed. */
     record Line(String transactionId, Instant decidedAt, String amountMinor, String currency, String channel, String merchantName, String city, String action, int riskScore, List<String> reasonCodes) {
@@ -51,12 +61,14 @@ public class DecisionController {
     private final DecisionStore decisions;
     private final DecisionFeed feed;
     private final GraphExplorer graph;
+    private final CustomerWarnings warnings;
 
-    public DecisionController(PlayScenario scenarios, DecisionStore decisions, DecisionFeed feed, GraphExplorer graph) {
+    public DecisionController(PlayScenario scenarios, DecisionStore decisions, DecisionFeed feed, GraphExplorer graph, CustomerWarnings warnings) {
         this.scenarios = scenarios;
         this.decisions = decisions;
         this.feed = feed;
         this.graph = graph;
+        this.warnings = warnings;
     }
 
     @GetMapping("/healthz")
@@ -66,7 +78,7 @@ public class DecisionController {
 
     @GetMapping("/api/v1/scenarios")
     Summaries scenarios() {
-        return new Summaries(scenarios.scenarios().stream().map(s -> new Summary(s.id(), s.title(), s.description())).toList());
+        return new Summaries(scenarios.scenarios().stream().map(s -> new Summary(s.id(), s.texts())).toList());
     }
 
     @PostMapping("/api/v1/scenarios/{id}/runs")
@@ -113,6 +125,11 @@ public class DecisionController {
     @GetMapping("/api/v1/transactions/{id}/graph")
     GraphExplorer.Picture graph(@PathVariable String id) {
         return graph.around(find(id).tx());
+    }
+
+    @GetMapping("/api/v1/transactions/{id}/warning")
+    Notices warning(@PathVariable String id) {
+        return new Notices(warnings.about(find(id).decision()).map(w -> new Notice(w.id(), w.to(), w.texts())).orElse(null));
     }
 
     private Decided find(String id) {

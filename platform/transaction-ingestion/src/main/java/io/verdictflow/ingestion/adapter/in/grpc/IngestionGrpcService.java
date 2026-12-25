@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
 
 public final class IngestionGrpcService extends TransactionIngestionServiceGrpc.TransactionIngestionServiceImplBase {
 
-    private static final String STEP_UP_METHOD = "OTP"; // ASSUMED for every market; a dynamic factor as the RBI directions of 2025 ask for
+    private static final String STEP_UP_METHOD = "OTP"; // ASSUMED for every market. Not for USSD, where the second factor must not go to the phone (CBN 2018, 6.11)
 
     private static final Logger LOG = LoggerFactory.getLogger(IngestionGrpcService.class);
 

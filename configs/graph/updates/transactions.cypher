@@ -44,9 +44,9 @@ FOREACH (_ IN CASE WHEN row.customer IS NULL THEN [] ELSE [1] END |
     ON CREATE SET l.link_type = 'card', l.first_at = row.at)
 FOREACH (_ IN CASE WHEN row.payer IS NULL OR row.payee IS NULL THEN [] ELSE [1] END |
   MERGE (p:Account {account_id: row.payer})
-    ON CREATE SET p.type = 'upi', p.status = 'active'
+    ON CREATE SET p.type = 'bank', p.status = 'active'
   MERGE (q:Account {account_id: row.payee})
-    ON CREATE SET q.type = 'upi', q.status = 'active'
+    ON CREATE SET q.type = 'bank', q.status = 'active'
   MERGE (p)-[b:SAME_BENEFICIARY]->(q)
     ON CREATE SET b.first_at = row.at, b.transfer_count = 0
   SET b.transfer_count = b.transfer_count + coalesce(row.transfers, 1), b.last_at = CASE WHEN b.last_at > row.at THEN b.last_at ELSE row.at END)

@@ -45,9 +45,16 @@ public final class FeatureAssembler {
     private static final Map<String, Resolver> RESOLVERS = new HashMap<>();
 
     static {
-        RESOLVERS.put("amount_inr", c -> Derived.amount(c.tx));
+        RESOLVERS.put("amount", c -> Derived.amount(c.tx));
         RESOLVERS.put("is_ecommerce", c -> c.tx.getCore().getChannel() == Channel.CHANNEL_ECOMMERCE);
         RESOLVERS.put("is_atm", c -> c.tx.getCore().getChannel() == Channel.CHANNEL_ATM);
+        RESOLVERS.put("is_transfer", c -> c.tx.getCore().getChannel() == Channel.CHANNEL_BANK_TRANSFER);
+        RESOLVERS.put("is_ussd", c -> c.tx.getCore().getChannel() == Channel.CHANNEL_USSD);
+        RESOLVERS.put("is_agent_pos", c -> c.tx.getCore().getChannel() == Channel.CHANNEL_AGENT_POS);
+        RESOLVERS.put("is_new_beneficiary", c -> Derived.hasBeneficiary(c.tx) ? c.tx.getBeneficiary().getIsNew() : null);
+        RESOLVERS.put("beneficiary_age_days", c -> Derived.hasBeneficiary(c.tx) ? (double) c.tx.getBeneficiary().getAccountAgeDays() : null);
+        RESOLVERS.put("days_since_sim_change", c -> Derived.daysSinceSimChange(c.tx));
+        RESOLVERS.put("meters_from_registered_place", c -> Derived.metersFromRegisteredPlace(c.tx));
         RESOLVERS.put("is_cash_like_mcc", c -> CASH_LIKE.contains(c.tx.getCore().getMerchant().getMcc()));
         RESOLVERS.put("is_electronics_mcc", c -> ELECTRONICS.contains(c.tx.getCore().getMerchant().getMcc()));
         RESOLVERS.put("local_hour", c -> (double) Derived.localTime(c.tx).getHour());
@@ -118,6 +125,16 @@ public final class FeatureAssembler {
         return specs.stream().flatMap(s -> s.needs().stream()).collect(Collectors.toUnmodifiableSet());
     }
 
+    /** The lookup was tried and failed. Without one the value simply does not exist: a card in a shop has no beneficiary. */
+    private static boolean lookupLost(EnrichedTransaction tx, String feature) {
+        return switch (feature) {
+            case "is_new_beneficiary", "beneficiary_age_days" -> tx.getBeneficiary().getLookupSkipped();
+            case "days_since_sim_change" -> tx.getSim().getLookupSkipped();
+            case "meters_from_registered_place" -> tx.getTerminal().getLookupSkipped();
+            default -> false;
+        };
+    }
+
     public Input assemble(EnrichedTransaction tx, Map<String, Object> store, Set<String> unavailableInStore) {
         Context context = new Context(tx, store, countries);
         boolean profileLost = !Derived.hasProfile(tx);
@@ -133,8 +150,8 @@ public final class FeatureAssembler {
                 case Number n -> n.floatValue();
                 default -> throw new IllegalStateException(spec.name() + " is not a number");
             };
-            if (value == null && (spec.needs().stream().anyMatch(unavailableInStore::contains) || profileLost && spec.tier().equals("profile") || deviceLost && FROM_DEVICE.contains(spec.name())
-                    || spec.name().equals("amount_inr"))) {
+            if (value == null && (spec.needs().stream().anyMatch(unavailableInStore::contains) || profileLost && spec.tier().equals("profile") || deviceLost && FROM_DEVICE.contains(spec.name()) || lookupLost(tx, spec.name())
+                    || spec.name().equals("amount"))) {
                 unavailable.add(spec.name());
             }
         }

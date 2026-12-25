@@ -8,8 +8,8 @@ nodes:
     properties: {card_hash: string, bin: string, issuer: string, product_type: string, created_at: datetime}
   Account:
     key: account_id
-    source: "fraud.transactions.enriched (profile and UPI)"
-    properties: {account_id: "string, hash of the account number or UPI address", type: "string: card, upi", status: string, opened_at: datetime}
+    source: "fraud.transactions.enriched (profile, bank transfers and instant payment apps)"
+    properties: {account_id: "string, hash of the account token", type: "string: card, bank", status: string, opened_at: datetime}
   Customer:
     key: customer_hash
     source: "fraud.transactions.enriched, fraud.profiles.updates"
@@ -52,7 +52,7 @@ technical_nodes: # not part of the model
 edges:
   - type: TRANSACTED_WITH
     pairs: ["Card -> Merchant"]
-    properties: {timestamp: "datetime, last payment", amount: "float, last payment in INR", channel: "string, last payment", first_at: "datetime ", transactions: "integer "}
+    properties: {timestamp: "datetime, last payment", amount: "float, last payment in naira", channel: "string, last payment", first_at: "datetime ", transactions: "integer "}
     first: first_at
     last: timestamp
     prune: age

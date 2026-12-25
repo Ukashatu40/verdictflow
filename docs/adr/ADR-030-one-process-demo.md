@@ -23,7 +23,7 @@ The platform needs Kafka, Neo4j, Redis, PostgreSQL and seven services. A free se
 
 ## Consequences
 
-- The in-memory graph knows one pattern, the device farm (GT-04), and no communities. The other three patterns need Neo4j.
+- The in-memory graph knows two patterns, the money mule (GT-03) and the device farm (GT-04), and no communities. The other two patterns need Neo4j.
 - No shadow rules or challenger models are kept, no drift and no metrics endpoint.
 - Windows and graph are lost when the server restarts or sleeps. Decisions and cases stay.
 - The rule engine's compute budget of 5 ms is 2 s here: with a tenth of a processor the process is paused for up to 90 ms at a time, and every decision would be reported as degraded.

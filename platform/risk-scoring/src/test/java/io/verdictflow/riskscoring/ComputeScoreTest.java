@@ -40,7 +40,7 @@ import org.junit.jupiter.api.Test;
 
 class ComputeScoreTest {
 
-    private static final EnrichedTransaction TX = EnrichedTransaction.newBuilder().setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash("c-1").setMarket("IN")
+    private static final EnrichedTransaction TX = EnrichedTransaction.newBuilder().setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash("c-1").setMarket("NG")
             .setReceivedAt(Timestamp.newBuilder().setSeconds(1_798_448_400L))).build();
 
     private final SimpleMeterRegistry metrics = new SimpleMeterRegistry();

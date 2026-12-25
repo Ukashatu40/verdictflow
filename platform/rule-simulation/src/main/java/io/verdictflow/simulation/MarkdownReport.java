@@ -87,6 +87,6 @@ final class MarkdownReport {
     }
 
     private static String inr(double x) {
-        return String.format(Locale.ROOT, "%,.0f INR", x);
+        return String.format(Locale.ROOT, "₦%,.0f", x);
     }
 }

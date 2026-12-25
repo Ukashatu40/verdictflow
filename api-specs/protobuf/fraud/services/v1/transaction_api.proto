@@ -31,6 +31,21 @@ message UpiPayload {
   bool is_collect_request = 3;
 }
 
+// Accounts are named by tokens that the bank issues. An account number (ten digits) is refused, so it can never be
+// stored here by mistake.
+message TransferPayload {
+  string payer_account_token = 1 [debug_redact = true]; // [PII]
+  string beneficiary_account_token = 2 [debug_redact = true]; // [PII]
+  string beneficiary_bank = 3; // code of the receiving bank
+}
+
+message AgentPayload {
+  string agent_id = 1;
+  // Position of the terminal, read when the payment starts. Compared with its registered place, then dropped.
+  optional double terminal_latitude = 2;
+  optional double terminal_longitude = 3;
+}
+
 message PostalAddress {
   string line1 = 1 [debug_redact = true]; // [PII]
   string line2 = 2 [debug_redact = true]; // [PII]
@@ -42,7 +57,7 @@ message PostalAddress {
 
 message SubmitTransactionRequest {
   string channel_reference = 1; // required; unique per client; idempotency key
-  // Exactly one of the two. The token is the normal case. A PAN needs the scope cards:pan and a client certificate
+  // Exactly one of the two, or none for a transfer, which names the paying account instead. The token is the normal case. A PAN needs the scope cards:pan and a client certificate
   // (docs/adr/ADR-018). Both are hashed and dropped in memory, and are never stored, logged or returned.
   oneof card {
     string network_token = 2 [debug_redact = true]; // [PCI]
@@ -62,6 +77,8 @@ message SubmitTransactionRequest {
   // EMVCo payment account reference: the same for a card and all of its tokens. Send it whenever the network returns it.
   // Without it, every merchant token of one card looks like a different card.
   string payment_account_reference = 15; // [PSEUDONYM]
+  optional TransferPayload transfer = 16; // bank transfer and USSD
+  optional AgentPayload agent = 17; // cash at an agent
 }
 
 message SubmitTransactionResponse {

@@ -181,13 +181,13 @@ T = '2026-11-30T10:15:30Z'
 HASH_A = 'cc1881fa81ac3492474b10407703190689aec0021501ccf05fdc7bf2c0158bf2'
 HASH_B = '3958135e8f64bb1de2d30a1737a1150a680901df05490bc022679bcb80c7d406'
 EXPL = {'header': {'eventId': '118f7bfc3b9f9f9418ce3b61e2c27f53', 'eventType': 'risk_decision_made', 'occurredAt': T, 'producer': 'risk-scoring', 'producerVersion': '0.1.0',
-                   'traceId': '4bf92f3577b34da6a3ce929d0e0e4736', 'correlationId': '7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e', 'market': 'IN'},
+                   'traceId': '4bf92f3577b34da6a3ce929d0e0e4736', 'correlationId': '7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e', 'market': 'NG'},
         'transactionId': '7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e', 'cardNumberHash': HASH_A, 'riskScore': 628, 'action': 'DECISION_ACTION_MANUAL_REVIEW',
         'strategy': 'AGGREGATION_STRATEGY_WEIGHTED_LINEAR',
         'contributions': [{'engine': 'ENGINE_RULES', 'score': 520, 'weight': 0.4, 'weightedContribution': 208, 'available': True},
                           {'engine': 'ENGINE_ML', 'score': 640, 'weight': 0.3, 'weightedContribution': 192, 'available': True},
                           {'engine': 'ENGINE_GRAPH', 'score': 760, 'weight': 0.3, 'weightedContribution': 228, 'available': True}],
-        'reasonCodes': ['VELOCITY_BURST', 'NEW_DEVICE_HIGH_AMOUNT', 'DEVICE_LINKED_TO_FRAUD'], 'thresholdProfileId': 'IN-ECOM-PLATINUM-v3', 'market': 'IN',
+        'reasonCodes': ['VELOCITY_BURST', 'NEW_DEVICE_HIGH_AMOUNT', 'DEVICE_LINKED_TO_FRAUD'], 'thresholdProfileId': 'IN-ECOM-PLATINUM-v3', 'market': 'NG',
         'channel': 'CHANNEL_ECOMMERCE', 'cardProduct': 'PLATINUM',
         'triggeredRules': [{'ruleId': 'VEL-001', 'ruleVersion': 3, 'ruleName': 'More than 5 transactions in 10 minutes', 'triggered': True, 'severity': 'SEVERITY_HIGH',
                             'action': 'RULE_ACTION_TYPE_SCORE_ADJUST', 'scoreDelta': 250, 'matchedValues': {'txn_count_10m': '6'}, 'evalMicros': 310},
@@ -200,7 +200,7 @@ EXPL = {'header': {'eventId': '118f7bfc3b9f9f9418ce3b61e2c27f53', 'eventType': '
         'modelVersion': '12', 'ruleSetVersion': '2026-11-29.4', 'decisionLatencyMicros': 41000, 'decidedAt': T,
         'explanationText': 'Score 628 of 1000, manual review. Weighted linear: rules 520 (weight 0.40), ML 640 (0.30), graph 760 (0.30). Rules VEL-001 and DEV-001 triggered. Top ML features: amount_zscore_90d, is_new_device, txn_count_10m. The card is two hops from a confirmed-fraud card through a shared device.'}
 CASE = {'caseId': 'CASE-10031', 'status': 'CASE_STATUS_ASSIGNED', 'priority': 'CASE_PRIORITY_HIGH', 'assigneeId': 'u-3310', 'transactionId': '7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e',
-        'cardMasked': '524181******4417', 'amount': {'amountMinor': '8500000', 'currency': 'INR'}, 'merchantName': 'ExampleElectronics', 'riskScore': 628,
+        'cardMasked': '524181******4417', 'amount': {'amountMinor': '8500000', 'currency': 'NGN'}, 'merchantName': 'ExampleElectronics', 'riskScore': 628,
         'action': 'DECISION_ACTION_MANUAL_REVIEW', 'createdAt': T, 'slaDueAt': '2026-11-30T14:15:30Z', 'version': '3'}
 RULE = {'ruleId': 'VEL-001', 'version': 1, 'name': 'More than 5 transactions in 10 minutes', 'category': 'velocity', 'severity': 'SEVERITY_HIGH', 'status': 'RULE_STATUS_DRAFT',
         'author': 'u-2291', 'effectiveDate': '2026-12-01T00:00:00Z', 'updatedAt': T}
@@ -239,9 +239,9 @@ def op(path, method, rpc, tag, summary, security, params=None, body=None, respon
 op('/api/v1/transactions', 'post', 'fraud.services.v1.TransactionIngestionService/SubmitTransaction', 'Transactions', 'Submit a transaction for a fraud decision',
    [{'oauth2': ['transactions:submit']}, {'apiKeyLegacy': []}],
    body={'required': True, 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/SubmitTransactionRequest'}, 'examples': {
-       'ecommerce_network_token': ex({'channelReference': 'PSP-88172', 'networkToken': 'tok_9f2c71ab', 'amount': {'amountMinor': '8500000', 'currency': 'INR'}, 'channel': 'CHANNEL_ECOMMERCE',
-            'entryMode': 'ENTRY_MODE_ONLINE', 'merchant': {'merchantId': 'M-90412', 'name': 'ExampleElectronics', 'mcc': '5732', 'country': 'IN', 'city': 'Pune'},
-            'transactionTime': '2026-11-30T10:15:29Z', 'market': 'IN', 'isCardOnFile': False, 'deviceFingerprintId': 'fp-7c2a91', 'ipAddress': '203.0.113.7'}, 'Tokenised e-commerce purchase')}}}},
+       'ecommerce_network_token': ex({'channelReference': 'PSP-88172', 'networkToken': 'tok_9f2c71ab', 'amount': {'amountMinor': '8500000', 'currency': 'NGN'}, 'channel': 'CHANNEL_ECOMMERCE',
+            'entryMode': 'ENTRY_MODE_ONLINE', 'merchant': {'merchantId': 'M-90412', 'name': 'ExampleElectronics', 'mcc': '5732', 'country': 'NG', 'city': 'Ikeja'},
+            'transactionTime': '2026-11-30T10:15:29Z', 'market': 'NG', 'isCardOnFile': False, 'deviceFingerprintId': 'fp-7c2a91', 'ipAddress': '203.0.113.7'}, 'Tokenised e-commerce purchase')}}}},
    responses=ok('Decision returned. Fields with default values are omitted in the JSON.', 'SubmitTransactionResponse', {
        'manual_review': ex({'transactionId': '7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e', 'action': 'DECISION_ACTION_MANUAL_REVIEW', 'riskScore': 628, 'decidedAt': T}, 'Client holds risk:read'),
        'approve_replay': ex({'transactionId': '1c5e8a04-6f0d-4b52-8f0e-2a7d9a1b6c33', 'action': 'DECISION_ACTION_AUTO_APPROVE', 'decidedAt': T, 'idempotentReplay': True}, 'Repeat of an earlier submission')}),
@@ -285,8 +285,8 @@ op('/api/v1/dashboard/metrics', 'get', 'fraud.services.v1.DashboardService/GetDa
            qparam('granularity', {'$ref': '#/components/schemas/Granularity'}, 'Bucket size.'), qparam('market', {'type': 'string'}, 'Optional market filter.'),
            qparam('channel', {'$ref': '#/components/schemas/Channel'}, 'Optional channel filter.')],
    responses=ok('Metrics for the requested view. Check asOf for freshness.', 'GetDashboardMetricsResponse', {'fraud_statistics': ex({'view': 'DASHBOARD_VIEW_FRAUD_STATISTICS', 'asOf': T, 'fraudStatistics': {'buckets': [
-       {'bucketStart': '2026-11-30T09:00:00Z', 'market': 'IN', 'channel': 'CHANNEL_ECOMMERCE', 'processed': '41800', 'approved': '40950', 'stepUp': '610', 'manualReview': '95', 'declined': '145'},
-       {'bucketStart': '2026-11-30T10:00:00Z', 'market': 'IN', 'channel': 'CHANNEL_ECOMMERCE', 'processed': '43120', 'approved': '42210', 'stepUp': '640', 'manualReview': '102', 'declined': '168'}]}})}))
+       {'bucketStart': '2026-11-30T09:00:00Z', 'market': 'NG', 'channel': 'CHANNEL_ECOMMERCE', 'processed': '41800', 'approved': '40950', 'stepUp': '610', 'manualReview': '95', 'declined': '145'},
+       {'bucketStart': '2026-11-30T10:00:00Z', 'market': 'NG', 'channel': 'CHANNEL_ECOMMERCE', 'processed': '43120', 'approved': '42210', 'stepUp': '640', 'manualReview': '102', 'declined': '168'}]}})}))
 
 spec = {
  'openapi': '3.0.3',

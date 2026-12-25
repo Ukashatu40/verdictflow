@@ -19,7 +19,7 @@ flowchart TB
 
   subgraph API["API handlers"]
     TC["TransactionGrpcService<br/>SubmitTransaction, called by the gateway"]
-    CA["Channel adapters<br/>POS, e-commerce, mobile wallet, ATM, UPI"]
+    CA["Channel adapters<br/>POS, e-commerce, mobile wallet, ATM, bank transfer, USSD, agent POS"]
   end
 
   subgraph DOM["Domain service layer"]

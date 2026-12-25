@@ -36,10 +36,11 @@ Contents: detection criteria, decision matrix, execution, verification, rollback
 Commands, in the order the job runs them (by hand when the job fails):
 
 ```
-aws rds failover-global-cluster --global-cluster-identifier fraud-india --target-db-cluster-identifier <hyderabad cluster> --allow-data-loss
-aws elasticache failover-global-replication-group --global-replication-group-id <features> --primary-region ap-south-2 --primary-replication-group-id <hyderabad>
-kubectl --context hyderabad -n fraud-decision scale rollout/rule-engine --replicas=6   # and every tier-1 workload; the HPA keeps them
-aws route53 update-health-check --health-check-id <mumbai> --inverted   # forces the record to Hyderabad when Mumbai half answers
+aws rds failover-global-cluster --global-cluster-identifier fraud-eu --target-db-cluster-identifier <second cluster> --allow-data-loss
+aws elasticache failover-global-replication-group --global-replication-group-id <features> --primary-region eu-west-1 --primary-replication-group-id <second>
+# Nigeria instead of the two lines above: patronictl -c abuja.yml edit-config -s standby_cluster=null --force; redis-cli --cluster call <abuja nodes> CLUSTER FAILOVER TAKEOVER
+kubectl --context second-site -n fraud-decision scale rollout/rule-engine --replicas=6   # and every tier-1 workload; the HPA keeps them
+aws route53 update-health-check --health-check-id <first-site> --inverted   # forces the record to the second site when the first half answers
 ```
 
 ## 4. Verification

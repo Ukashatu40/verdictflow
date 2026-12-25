@@ -3,6 +3,7 @@ package io.verdictflow.console.application;
 import com.google.protobuf.Timestamp;
 import io.verdictflow.common.v1.DecisionAction;
 import io.verdictflow.common.v1.TransactionCore;
+import io.verdictflow.console.application.Deadlines.Start;
 import io.verdictflow.console.application.DecisionStore.Decided;
 import io.verdictflow.console.application.Refused.Reason;
 import io.verdictflow.events.v1.CaseDisposition;
@@ -13,6 +14,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -22,19 +24,22 @@ import java.util.UUID;
  */
 public final class ReviewCases {
 
-    public static final Set<String> REASONS = Set.of("CUSTOMER_CONFIRMED_PAYMENT", "CUSTOMER_DENIED_PAYMENT", "KNOWN_FRAUD_PATTERN", "USUAL_BEHAVIOUR", "NEEDS_SPECIALIST");
+    private static final String DENIED = "CUSTOMER_DENIED_PAYMENT";
+    public static final Set<String> REASONS = Set.of("CUSTOMER_CONFIRMED_PAYMENT", DENIED, "KNOWN_FRAUD_PATTERN", "USUAL_BEHAVIOUR", "NEEDS_SPECIALIST");
     public static final List<String> ANALYSTS = List.of("analyst-1", "analyst-2", "analyst-3");
     private static final int LISTED = 100;
 
     private final CaseStore cases;
     private final DecisionStore decisions;
     private final History history;
+    private final Deadlines deadlines;
     private final Clock clock;
 
-    public ReviewCases(CaseStore cases, DecisionStore decisions, History history, Clock clock) {
+    public ReviewCases(CaseStore cases, DecisionStore decisions, History history, Deadlines deadlines, Clock clock) {
         this.cases = cases;
         this.decisions = decisions;
         this.history = history;
+        this.deadlines = deadlines;
         this.clock = clock;
     }
 
@@ -48,7 +53,8 @@ public final class ReviewCases {
         cases.open(Case.newBuilder().setCaseId(UUID.randomUUID().toString()).setStatus(CaseStatus.CASE_STATUS_OPEN).setPriority(priority).setTransactionId(core.getTransactionId())
                 .setCardMasked(core.getCardBin().isEmpty() ? "" : core.getCardBin() + "******" + core.getCardLast4()).setAmount(core.getAmount()).setMerchantName(core.getMerchant().getName())
                 .setRiskScore(d.decision().getRiskScore()).setAction(d.decision().getAction()).setCreatedAt(timestamp(now))
-                .setSlaDueAt(timestamp(now.plus(priority == CasePriority.CASE_PRIORITY_HIGH ? Duration.ofMinutes(30) : Duration.ofHours(4)))).setVersion(1).build());
+                .setSlaDueAt(timestamp(now.plus(priority == CasePriority.CASE_PRIORITY_HIGH ? Duration.ofMinutes(30) : Duration.ofHours(4)))).setVersion(1)
+                .addAllDeadlines(deadlines.after(Start.PAYMENT, Instant.ofEpochSecond(core.getReceivedAt().getSeconds()), core.getChannel())).build());
     }
 
     public List<Case> list() {
@@ -74,10 +80,13 @@ public final class ReviewCases {
             throw new Refused(Reason.FAILED_PRECONDITION, "the case must be assigned before it is decided");
         }
         boolean escalated = disposition == CaseDisposition.CASE_DISPOSITION_ESCALATED;
-        Case decided = change(current.toBuilder().setStatus(escalated ? CaseStatus.CASE_STATUS_ESCALATED : CaseStatus.CASE_STATUS_RESOLVED).setDisposition(disposition), expectedVersion);
-        if (disposition == CaseDisposition.CASE_DISPOSITION_CONFIRMED_FRAUD) {
-            decisions.find(decided.getTransactionId()).ifPresent(d -> history.confirmFraud(d.tx()));
+        Case.Builder next = current.toBuilder().setStatus(escalated ? CaseStatus.CASE_STATUS_ESCALATED : CaseStatus.CASE_STATUS_RESOLVED).setDisposition(disposition);
+        Optional<Decided> payment = disposition == CaseDisposition.CASE_DISPOSITION_CONFIRMED_FRAUD ? decisions.find(current.getTransactionId()) : Optional.empty();
+        if (reason.equals(DENIED)) { // the customer has complained, so the clock of the bank starts
+            payment.ifPresent(d -> next.addAllDeadlines(deadlines.after(Start.COMPLAINT, clock.instant(), d.tx().getCore().getChannel())));
         }
+        Case decided = change(next, expectedVersion);
+        payment.ifPresent(d -> history.confirmFraud(d.tx()));
         return decided;
     }
 

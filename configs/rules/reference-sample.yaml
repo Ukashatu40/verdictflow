@@ -2,22 +2,23 @@
 # reference-data. Positions are rounded country centroids. Risk scores are invented for the sample (ASSUMED)
 # and say nothing about the real countries. XA, XB and XC are fictional high-risk countries.
 countries:
-  IN: {lat: 21, lon: 78, risk: 20, neighbours: [NP, LK, BD]}
-  NP: {lat: 28, lon: 84, risk: 30, neighbours: [IN]}
-  LK: {lat: 7, lon: 81, risk: 30, neighbours: [IN]}
-  BD: {lat: 24, lon: 90, risk: 30, neighbours: [IN]}
-  SG: {lat: 1, lon: 104, risk: 10, neighbours: [MY, ID]}
-  MY: {lat: 3, lon: 102, risk: 20, neighbours: [SG, TH, ID]}
-  ID: {lat: -2, lon: 118, risk: 35, neighbours: [SG, MY]}
-  TH: {lat: 15, lon: 101, risk: 30, neighbours: [MY]}
-  AE: {lat: 24, lon: 54, risk: 20, neighbours: [OM, SA]}
-  OM: {lat: 21, lon: 56, risk: 25, neighbours: [AE, SA]}
-  SA: {lat: 24, lon: 45, risk: 25, neighbours: [AE, OM]}
+  NG: {lat: 9, lon: 8, risk: 30, neighbours: [BJ, NE, TD, CM]}
+  BJ: {lat: 9, lon: 2, risk: 30, neighbours: [NG, TG, NE]}
+  NE: {lat: 17, lon: 9, risk: 35, neighbours: [NG, BJ, TD]}
+  TD: {lat: 15, lon: 19, risk: 35, neighbours: [NG, NE, CM]}
+  CM: {lat: 6, lon: 12, risk: 30, neighbours: [NG, TD]}
+  TG: {lat: 8, lon: 1, risk: 30, neighbours: [BJ, GH]}
+  GH: {lat: 8, lon: -1, risk: 25, neighbours: [TG]}
+  KE: {lat: 1, lon: 38, risk: 25, neighbours: [TZ, UG]}
+  TZ: {lat: -6, lon: 35, risk: 25, neighbours: [KE, UG]}
+  UG: {lat: 1, lon: 32, risk: 25, neighbours: [KE, TZ]}
+  ZA: {lat: -29, lon: 24, risk: 25}
+  AE: {lat: 24, lon: 54, risk: 20}
   GB: {lat: 54, lon: -2, risk: 15}
   US: {lat: 40, lon: -98, risk: 15}
   NL: {lat: 52, lon: 5, risk: 15}
   XA: {lat: 48, lon: 30, risk: 85}
-  XB: {lat: 9, lon: 8, risk: 90}
+  XB: {lat: -30, lon: 100, risk: 90}
   XC: {lat: -10, lon: -55, risk: 82}
 card_status: {sample-card-confirmed: CONFIRMED, sample-card-exposed: EXPOSED}
 listed_merchants: [M-LISTED-1]

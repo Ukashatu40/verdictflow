@@ -17,19 +17,6 @@ local function luhn(d)
   return sum % 10 == 0
 end
 
-local D = {{0,1,2,3,4,5,6,7,8,9},{1,2,3,4,0,6,7,8,9,5},{2,3,4,0,1,7,8,9,5,6},{3,4,0,1,2,8,9,5,6,7},{4,0,1,2,3,9,5,6,7,8},
-           {5,9,8,7,6,0,4,3,2,1},{6,5,9,8,7,1,0,4,3,2},{7,6,5,9,8,2,1,0,4,3},{8,7,6,5,9,3,2,1,0,4},{9,8,7,6,5,4,3,2,1,0}}
-local P = {{0,1,2,3,4,5,6,7,8,9},{1,5,7,6,2,8,3,0,9,4},{5,8,0,3,7,9,6,1,4,2},{8,9,1,6,0,4,3,5,2,7},
-           {9,4,5,3,1,2,6,8,7,0},{4,2,8,6,5,7,3,9,0,1},{2,7,9,3,8,0,6,4,1,5},{7,0,4,6,9,1,3,2,5,8}}
-
-local function verhoeff(d)
-  local c = 0
-  for i = 0, #d - 1 do
-    c = D[c + 1][P[(i % 8) + 1][tonumber(d:sub(#d - i, #d - i)) + 1] + 1]
-  end
-  return c == 0
-end
-
 -- card-number: (?<![0-9])[0-9](?:[ -]?[0-9]){12,18}(?![0-9]), then the Luhn check.
 local function cards(s)
   local out, i, n, from = {}, 1, #s, 1
@@ -63,34 +50,39 @@ local function cards(s)
   return table.concat(out)
 end
 
--- aadhaar: (?<![0-9])[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}(?![0-9]), then the Verhoeff check.
-local function aadhaar(s)
-  local out, i, n, from = {}, 1, #s, 1
-  while i <= n do
-    local c = s:sub(i, i)
-    if c:match("[2-9]") and not is_digit(s:sub(i - 1, i - 1)) then
-      local j, digits, ok = i, "", true
-      for group = 1, 3 do
-        if group > 1 and (s:sub(j, j) == " " or s:sub(j, j) == "-") then j = j + 1 end
-        local part = s:sub(j, j + 3)
-        if not part:match("^%d%d%d%d$") then ok = false; break end
-        digits = digits .. part; j = j + 4
-      end
-      if ok and not is_digit(s:sub(j, j)) and verhoeff(digits) then
-        out[#out + 1] = s:sub(from, i - 1); out[#out + 1] = "[aadhaar]"; from = j; i = j
-      else
-        i = i + 1
-      end
+local function caseless(word)
+  return (word:gsub("%a", function(c) return "[" .. c:upper() .. c:lower() .. "]" end))
+end
+
+-- national-id and account: the word, at most 4 separators, perhaps "no" or "number", at most 4 separators, then the digits.
+local function labelled(s, name, length, replacement)
+  local out, from, init = {}, 1, 1
+  while true do
+    local a, b, word = s:find("%f[%w_](" .. caseless(name) .. ")%f[^%w_]", init)
+    if not a then break end
+    local rest = s:sub(b + 1)
+    local gap = #rest:match("^[ %.:=#%-]*")
+    local middle = rest:sub(gap + 1):match("^" .. caseless("number")) or rest:sub(gap + 1):match("^" .. caseless("no")) or ""
+    local second = #rest:sub(gap + #middle + 1):match("^[ %.:=#%-]*")
+    local digits = rest:sub(gap + #middle + second + 1):match("^%d+") or ""
+    local fits = middle == "" and gap <= 8 or gap <= 4 and second <= 4
+    if fits and #digits == length then
+      local stop = b + gap + #middle + second + length
+      out[#out + 1] = s:sub(from, a - 1); out[#out + 1] = word .. " " .. replacement; from = stop + 1; init = stop + 1
     else
-      i = i + 1
+      init = b + 1
     end
   end
   out[#out + 1] = s:sub(from)
   return table.concat(out)
 end
 
-local function caseless(word)
-  return (word:gsub("%a", function(c) return "[" .. c:upper() .. c:lower() .. "]" end))
+-- phone: +234, 234 or 0, then 7, 8 or 9, then 0 or 1, then 8 digits; a space or a dash may stand between the groups.
+local function phones(s)
+  local rest = "[789][01]%d[ %-]?%d%d%d[ %-]?%d%d%d%d%f[%D]"
+  s = s:gsub("%+234[ %-]?" .. rest, "[phone]")
+  s = s:gsub("%f[%d]234[ %-]?" .. rest, "[phone]")
+  return (s:gsub("%f[%d]0" .. rest, "[phone]"))
 end
 
 local SECRETS = {caseless("password"), caseless("passwd"), caseless("secret"), caseless("api") .. "[_%-]?" .. caseless("key"), caseless("private") .. "[_%-]?" .. caseless("key")}
@@ -115,11 +107,10 @@ end
 
 function mask_text(s)
   s = cards(s)
-  s = aadhaar(s)
-  s = s:gsub("%f[%w]%u%u%u[ABCFGHLJPT]%u%d%d%d%d%u%f[%W]", "[tax-id]")
+  for _, name in ipairs({"bvn", "nin"}) do s = labelled(s, name, 11, "[national-id]") end
+  for _, name in ipairs({"account", "acct", "nuban"}) do s = labelled(s, name, 10, "[account]") end
   s = s:gsub("[%w%._%%%+%-]+@[%w%.%-]+%.%a%a+", "[email]")
-  s = s:gsub("%+91[ %-]?[6-9]%d%d%d%d[ %-]?%d%d%d%d%d%f[%D]", "[phone]")
-  s = s:gsub("0091[ %-]?[6-9]%d%d%d%d[ %-]?%d%d%d%d%d%f[%D]", "[phone]")
+  s = phones(s)
   s = s:gsub("(eyJ([%w_%-]+)%.([%w_%-]+)%.[%w_%-]*)", function(all, a, b) if #a >= 5 and #b >= 5 then return "[token]" end return all end)
   s = s:gsub("([Bb][Ee][Aa][Rr][Ee][Rr]%s+([%w%._~%+/%-]+)=*)", function(all, t) if #t >= 10 then return "[token]" end return all end)
   for _, name in ipairs(SECRETS) do

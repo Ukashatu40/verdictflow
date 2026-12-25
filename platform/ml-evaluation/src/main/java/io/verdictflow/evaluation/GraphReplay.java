@@ -344,25 +344,25 @@ public final class GraphReplay {
 
                 Share of transactions with a graph score of 200 or more. The other columns count transactions per finding.
 
-                | Pattern | Transactions | Raised | 1 step from fraud | 2 steps | Community | GT-01 | GT-02 | GT-04 | Growth | Card used by a fraudster before |
-                |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+                | Pattern | Transactions | Raised | 1 step from fraud | 2 steps | Community | GT-01 | GT-02 | GT-03 | GT-04 | Growth | Card used by a fraudster before |
+                |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
                 """, genuine.all, fraud, policy.version(), Fingerprints.graph(configs)));
-        rows.forEach((name, r) -> s.append(String.format(Locale.ROOT, "| %s | %,d | %s | %d | %d | %d | %d | %d | %d | %d | %d |%n", name, r.all, String.format(Locale.ROOT, name.startsWith("(") ? "%.2f%%" : "%.1f%%", 100.0 * r.raised / r.all),
-                n(r, "hops 1"), n(r, "hops 0") + n(r, "hops 2"), n(r, "community"), n(r, "GT-01"), n(r, "GT-02"), n(r, "GT-04"), n(r, "growth"), n(r, "used before"))));
+        rows.forEach((name, r) -> s.append(String.format(Locale.ROOT, "| %s | %,d | %s | %d | %d | %d | %d | %d | %d | %d | %d | %d |%n", name, r.all, String.format(Locale.ROOT, name.startsWith("(") ? "%.2f%%" : "%.1f%%", 100.0 * r.raised / r.all),
+                n(r, "hops 1"), n(r, "hops 0") + n(r, "hops 2"), n(r, "community"), n(r, "GT-01"), n(r, "GT-02"), n(r, "GT-03"), n(r, "GT-04"), n(r, "growth"), n(r, "used before"))));
         s.append(String.format(Locale.ROOT, """
 
                 The last column is not part of the score. There the owner pays, after a thief had used the card unnoticed. The card should be replaced, and the payment is genuine.
 
-                GT-03 needs transfers between accounts, which this data does not contain. It is tested with sample data in [queries.md](queries.md).
+                GT-03 finds the account that passes the money on, so it raises the payments that leave it. The victims who paid into it are raised by the rule TRF-004 and by the growth of new payers.
 
-                ## The triangulation template of the requirements
+                ## The triangulation template
 
                 | Template | Genuine deliveries | Matches | Share |
                 |---|---:|---:|---:|
                 | Simplest form | %,d | %,d | %.2f%% |
                 | With our condition that nobody lives at the address | %,d | %,d | %.2f%% |
 
-                A family with one tablet and one home looks exactly like the example of the requirements.
+                A family with one tablet and one home looks exactly like the simplest form.
 
                 ## Communities
 

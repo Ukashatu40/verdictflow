@@ -256,7 +256,7 @@ dashboards:
           - { title: CPU in use of the reserved, type: bargauge, unit: percentunit, why: "per namespace. Below 20% is paid for and not used", limit: { at: 0.2, good_below: false, basis: "alert CpuReservedAndUnused" }, queries: [{ expr: 'sum by (namespace) (rate(container_cpu_usage_seconds_total{namespace=~"fraud-.*",container!=""}[1d])) / sum by (namespace) (kube_pod_container_resource_requests{namespace=~"fraud-.*",resource="cpu"})', legend: "{{namespace}}" }] }
           - title: Cost of this month
             type: timeseries
-            unit: currencyINR
+            unit: currencyNGN
             why: "so far, and the budget of the whole month"
             series: [cost, budget]
             queries: [{ expr: 'platform_cost_month_to_date', legend: cost }, { expr: 'platform_cost_budget', legend: budget }]

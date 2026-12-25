@@ -20,7 +20,7 @@ public final class FeatureRegistry {
 
     /** The columns of a window entry, in the order of {@link WindowEntry#encode()}. */
     public enum Column {
-        ID("transaction.id"), AMOUNT("transaction.amount_inr"), MERCHANT("transaction.merchant_id"),
+        ID("transaction.id"), AMOUNT("transaction.amount"), MERCHANT("transaction.merchant_id"),
         COUNTRY("transaction.merchant_country"), CARD("transaction.card");
 
         final String field;
@@ -39,7 +39,7 @@ public final class FeatureRegistry {
         }
     }
 
-    public record Stream(String id, String scope, Duration retention, int cap, Set<String> channels, Set<String> mccs, Long maxAmountMinor) {
+    public record Stream(String id, String scope, Duration retention, int cap, Set<String> channels, Set<String> mccs, Long minAmountMinor, Long maxAmountMinor) {
 
         /** The entity this transaction belongs to in this stream, or empty when it has none. */
         public Optional<String> entity(EnrichedTransaction tx) {
@@ -49,6 +49,8 @@ public final class FeatureRegistry {
                 case "network" -> tx.getIp().getIpHash();
                 case "merchant" -> tx.getCore().getMerchant().getMerchantId();
                 case "terminal" -> tx.getCore().getMerchant().getTerminalId();
+                case "beneficiary" -> tx.getCore().getTransfer().getBeneficiaryAccountHash();
+                case "agent" -> tx.getCore().getAgent().getAgentId();
                 default -> throw new IllegalStateException("unknown scope " + scope);
             };
             return value.isEmpty() ? Optional.empty() : Optional.of(value);
@@ -58,6 +60,7 @@ public final class FeatureRegistry {
         public boolean accepts(EnrichedTransaction tx) {
             return (channels.isEmpty() || channels.contains(WindowEntry.channelName(tx.getCore().getChannel())))
                     && (mccs.isEmpty() || mccs.contains(tx.getCore().getMerchant().getMcc()))
+                    && (minAmountMinor == null || tx.hasBaseAmount() && tx.getBaseAmount().getAmountMinor() >= minAmountMinor)
                     && (maxAmountMinor == null || tx.hasBaseAmount() && tx.getBaseAmount().getAmountMinor() <= maxAmountMinor);
         }
 
@@ -70,7 +73,7 @@ public final class FeatureRegistry {
     public record Feature(String name, String stream, Aggregate aggregate, Column column, Duration window) {}
 
     private static final Map<String, String> DEFAULT_STREAM =
-            Map.of("cardholder", "card_all", "device", "device_all", "network", "network_all", "terminal", "terminal_all");
+            Map.of("cardholder", "card_all", "device", "device_all", "network", "network_all", "terminal", "terminal_all", "beneficiary", "beneficiary_all", "agent", "agent_cash_out");
 
     private final Map<String, Stream> streams = new LinkedHashMap<>();
     private final Map<String, Feature> features = new LinkedHashMap<>();
@@ -79,9 +82,8 @@ public final class FeatureRegistry {
     private FeatureRegistry(JsonNode root) {
         for (JsonNode s : root.get("streams")) {
             JsonNode filter = s.path("filter");
-            JsonNode max = filter.path("max_amount_inr");
             Stream stream = new Stream(s.get("id").asString(), s.get("scope").asString(), duration(s.get("retention").asString()),
-                    s.get("cap").asInt(), texts(filter.path("channel")), texts(filter.path("mcc")), max.isMissingNode() ? null : max.asLong() * 100);
+                    s.get("cap").asInt(), texts(filter.path("channel")), texts(filter.path("mcc")), minor(filter.path("min_amount")), minor(filter.path("max_amount")));
             streams.put(stream.id(), stream);
         }
         for (JsonNode f : root.get("features")) {
@@ -141,6 +143,10 @@ public final class FeatureRegistry {
             case 'd' -> Duration.ofDays(n);
             default -> throw new IllegalArgumentException("not a duration: " + text);
         };
+    }
+
+    private static Long minor(JsonNode amount) {
+        return amount.isMissingNode() ? null : amount.asLong() * 100;
     }
 
     private static Set<String> texts(JsonNode array) {

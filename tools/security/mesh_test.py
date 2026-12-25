@@ -87,7 +87,7 @@ class Identity:
     def token(self, scopes):
         now = int(time.time())
         head = b64(json.dumps({"alg": "RS256", "kid": "test"}).encode())
-        body = b64(json.dumps({"iss": self.jwt["issuer"], "aud": self.jwt["audience"], "sub": "test", "client_id": "test", "iat": now, "exp": now + 3600, "scope": " ".join(scopes), "markets": "IN"}).encode())
+        body = b64(json.dumps({"iss": self.jwt["issuer"], "aud": self.jwt["audience"], "sub": "test", "client_id": "test", "iat": now, "exp": now + 3600, "scope": " ".join(scopes), "markets": "NG"}).encode())
         sign = subprocess.run(["openssl", "dgst", "-sha256", "-sign", self.key], input=f"{head}.{body}".encode(), capture_output=True, check=True).stdout
         return f"{head}.{body}.{b64(sign)}"
 

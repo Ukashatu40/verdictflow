@@ -18,7 +18,7 @@ Flows as diagrams: [machine client](../../diagrams/security/03-auth-machine.md),
 - Algorithm allowlist: RS256 only. Tokens with alg none or a symmetric algorithm are rejected.
 - Signature checked against the identity provider's JWKS (cached, refreshed on an unknown key id).
 - Required claims: iss, aud (the API gateway audience), sub, exp, iat, scope, and either client_id (machines) or roles (people).
-- `markets` claim: ISO country codes the principal may access, used for market-level isolation (RBI and GDPR jurisdictions).
+- `markets` claim: ISO country codes the principal may access, used for market-level isolation (national and GDPR jurisdictions).
 - Lifetimes (ASSUMED): machine access tokens 15 minutes; people 10 minutes with refresh through the identity provider session. Clock skew 60 seconds.
 - The gateway forwards the JWT. The sidecar of the called service checks it again, removes it, and passes client, subject, scopes and markets as headers ([design](../10-security/service-mesh.md)).
 - Client authentication at the token endpoint: `private_key_jwt`. The identity provider stores only a public key, so there is no shared secret to steal. Clients with the scope cards:pan also use mutual TLS, and their token is bound to the certificate (RFC 8705), so a stolen token alone cannot send card numbers.

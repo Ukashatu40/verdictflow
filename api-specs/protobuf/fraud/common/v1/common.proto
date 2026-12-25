@@ -11,10 +11,10 @@ option java_package = "io.verdictflow.common.v1";
 // Data classification tags in comments: [PCI] cardholder data, [PII] personal data,
 // [PSEUDONYM] hashed or tokenised identifier, [NONE] no personal data.
 
-// Money in minor units (for example paise) to avoid floating point errors.
+// Money in minor units (for example kobo) to avoid floating point errors.
 message Money {
   int64 amount_minor = 1;
-  string currency = 2; // ISO 4217, for example INR
+  string currency = 2; // ISO 4217, for example NGN
 }
 
 enum Channel {
@@ -24,6 +24,9 @@ enum Channel {
   CHANNEL_MOBILE_WALLET = 3;
   CHANNEL_ATM = 4;
   CHANNEL_UPI = 5;
+  CHANNEL_BANK_TRANSFER = 6; // instant transfer between bank accounts, from an app or a website
+  CHANNEL_USSD = 7; // the bank's menu on any phone, without internet
+  CHANNEL_AGENT_POS = 8; // cash paid out by an agent with a POS terminal
 }
 
 enum EntryMode {
@@ -67,6 +70,18 @@ message UpiDetails {
   bool is_collect_request = 3;
 }
 
+// The two accounts of a transfer. An account keeps its hash on both sides, so money can be followed through it.
+message TransferDetails {
+  string payer_account_hash = 1; // [PSEUDONYM]
+  string beneficiary_account_hash = 2; // [PSEUDONYM]
+  string beneficiary_bank = 3; // code of the receiving bank
+}
+
+// The agent who pays out cash. The position of the terminal is compared at enrichment and not kept.
+message AgentDetails {
+  string agent_id = 1; // a business, not a person
+}
+
 // A postal address without its street: the hash is an HMAC over the normalised full address.
 message AddressRef {
   string address_hash = 1; // [PSEUDONYM]
@@ -80,7 +95,7 @@ message AddressRef {
 message TransactionCore {
   string transaction_id = 1; // assigned by transaction-ingestion (UUID)
   string channel_reference = 2; // the channel's own id; idempotency input
-  string card_number_hash = 3; // [PSEUDONYM] stable keyed hash of the card (ADR-018); Kafka key
+  string card_number_hash = 3; // [PSEUDONYM] stable keyed hash of the card, or of the paying account when there is no card (ADR-018, ADR-031); Kafka key
   string card_bin = 4; // first 6 to 8 digits
   Money amount = 5;
   Channel channel = 6;
@@ -93,6 +108,8 @@ message TransactionCore {
   string device_fingerprint_hash = 13; // [PSEUDONYM]
   optional UpiDetails upi = 14;
   AddressRef shipping_address = 16; // online orders with delivery; used by graph-analysis
+  optional TransferDetails transfer = 17;
+  optional AgentDetails agent = 18;
   string card_last4 = 15; // [PCI] truncated PAN suffix, allowed for display with card_bin
 }
 
@@ -130,10 +147,28 @@ message IpEnrichment {
 
 message CardEnrichment {
   string issuer = 1;
-  string network = 2; // VISA, MASTERCARD, RUPAY
+  string network = 2; // VISA, MASTERCARD, VERVE
   string product_type = 3;
   string issuing_country = 4;
   bool is_international = 5; // issuing country differs from merchant country
+}
+
+// What the paying bank knows about the receiver of a transfer.
+message BeneficiaryEnrichment {
+  bool is_new = 1; // this customer never paid this account before
+  int32 account_age_days = 2;
+  bool lookup_skipped = 3;
+}
+
+// From the mobile operator. A new SIM card can mean that somebody else now receives the customer's codes.
+message SimEnrichment {
+  int32 days_since_change = 1;
+  bool lookup_skipped = 2;
+}
+
+message TerminalEnrichment {
+  int32 meters_from_registered_place = 1;
+  bool lookup_skipped = 2;
 }
 
 // The enriched transaction. Also the request body for risk scoring (docs/adr/ADR-004).
@@ -144,8 +179,11 @@ message EnrichedTransaction {
   IpEnrichment ip = 4;
   CardEnrichment card = 5;
   repeated string degraded_components = 6; // for example "profile", "device_risk", "geo"
-  // core.amount converted to INR once, at enrichment, with the cached reference rate.
+  // core.amount converted to the base currency (NGN) once, at enrichment, with the cached reference rate.
   // Rules, windows and models all use this value, so they never disagree on a rate.
   // Unset when no rate is known; degraded_components then contains "fx".
   Money base_amount = 7;
+  BeneficiaryEnrichment beneficiary = 8; // transfers only
+  SimEnrichment sim = 9; // when the payment depends on a phone
+  TerminalEnrichment terminal = 10; // terminals with a position
 }

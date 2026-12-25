@@ -20,7 +20,7 @@ Labels: from the requirements, my addition.
 ## 1. Transaction Ingestion
 
 - Language: transaction, channel, normalised transaction, enrichment.
-- Responsibilities: accept transactions from POS, e-commerce, mobile wallet, ATM and UPI; protocol translation; validation; normalisation; enrichment with profile, device fingerprint and IP geolocation; idempotent acceptance; publish events. Anti-corruption layer toward the legacy monolith during migration.
+- Responsibilities: accept transactions from POS, e-commerce, mobile wallet, ATM, bank transfer, USSD and agent POS; protocol translation; validation; normalisation; enrichment with profile, device fingerprint and IP geolocation; idempotent acceptance; publish events. Anti-corruption layer toward the legacy monolith during migration.
 - Owned data: normalised transactions, idempotency keys, outbox.
 - Exposed API: REST `POST /api/v1/transactions` via the gateway.
 - Calls (sync): customer-profile `GetProfile`; decision path entry (orchestration owner decided with the latency budget).
@@ -86,7 +86,7 @@ Language: signal, rule, score, relationship. One context, three services.
 ## 6. Audit and Compliance
 
 - Language: audit entry, hash chain, retention, regulatory report.
-- Responsibilities: immutable hash-chained audit trail; regulatory reporting (RBI, PCI DSS evidence, STR); retention and pseudonymisation per jurisdiction; regulator query endpoints; dual authorisation for maintenance.
+- Responsibilities: immutable hash-chained audit trail; regulatory reporting (CBN, PCI DSS evidence, suspicious transactions); retention and pseudonymisation per jurisdiction; regulator query endpoints; dual authorisation for maintenance.
 - Owned data: audit entries, chain hashes, retention schedule.
 - Exposed API: REST regulatory query endpoints (the API design).
 - Consumes: audit_event_recorded from every service.

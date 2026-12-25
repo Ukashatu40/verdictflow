@@ -10,11 +10,11 @@ Facts of AWS marked [AWS] come from its documentation, read 2026-12-21 (sources 
 
 | Cell | Markets | Primary | Second region | Share of volume |
 |---|---|---|---|---|
-| india | IN | Mumbai (ap-south-1) | Hyderabad (ap-south-2) | 1.0 |
+| nigeria | NG | Lagos (ng-lagos-1) | Abuja (ng-abuja-1) | 1.0 |
 | singapore | SG, MY, TH, ID, PH, VN | Singapore (ap-southeast-1) | Malaysia (ap-southeast-5) | 0.25 |
 | eu | EU | Frankfurt (eu-central-1) | Ireland (eu-west-1) | 0.25 |
 
-The requirements ask for Mumbai with Singapore as the second site. For Indian payments that is not allowed: the RBI requires storage in India ([ADR-019](../adr/ADR-019-one-cell-per-jurisdiction.md), inconsistency E5). India fails over to Hyderabad; Singapore runs its own cell.
+Payment data of Nigeria has to be stored in Nigeria ([ADR-019](../adr/ADR-019-one-cell-per-jurisdiction.md)), so both sites of that cell are data centres in the country and we run the databases ourselves. The other cells use a cloud provider. The commands and the AWS facts below are those of a cloud cell; the last column of the store table names what runs in Nigeria.
 
 The second region is a **warm standby**: all services run at 50% of the smallest number of pods, the stores receive the data, nothing decides. Not active-active: the velocity counters of a card must be counted in one place, or two regions would each allow the card its full limit.
 
@@ -30,19 +30,19 @@ Ingestion, rule engine and risk scoring are tier 1. Every service that answers o
 
 ## Stores
 
-| Store | Product | In the region | To the second region | Zone lost | Region lost | RPO |
-|---|---|---|---|---|---|---|
-| postgres | Aurora PostgreSQL with Global Database | synchronous: 6 copies in 3 zones, a write needs 4 [AWS] | asynchronous storage replication, lag typically below 1 s [AWS]; managed RPO stops writes when the lag exceeds 20 s | automatic, no failover of the region | promote the secondary cluster: about 1 minute [AWS] | 20 s |
-| redis-features | ElastiCache (Valkey) cluster mode with Global Datastore | asynchronous replica in another zone, automatic failover in the region | asynchronous, typically below 1 s [AWS] | replica promoted in the region | manual in AWS, below 1 minute [AWS]: our failover job calls it | 1 s |
-| redis-gateway | ElastiCache (Valkey) cluster mode with Global Datastore | asynchronous replica in another zone | asynchronous, typically below 1 s [AWS] | replica promoted in the region | promoted with redis-features | 1 s |
-| kafka | Amazon MSK, Apache Kafka 4.1 (KRaft), tiered storage | replication factor 3 over 3 zones, min.insync.replicas 2, acks=all: synchronous | MirrorMaker 2 to the second region, same topic names, consumer offsets translated (below) | leaders move to the other zones in seconds | consumers start in the second region from translated offsets | 60 s |
-| neo4j | Neo4j Enterprise cluster, 3 primaries and 1 analytics secondary (ADR-016) | synchronous: Raft over 3 primaries in 3 zones | none live; online backup every hour copied to the second region (S3 replication) | a primary in another zone leads | restore the last backup, then replay fraud.transactions.enriched from the translated offset | 0 s |
-| object-storage | S3 with Replication Time Control | 3 zones | replication, 99.99% of objects within 15 minutes [AWS RTC] | none visible | read the replica bucket | 900 s |
-| timescaledb | TimescaleDB, self-managed on EBS (analytics; TimescaleDB is not offered by Aurora) | streaming replica in another zone | backup every hour to the second region | replica promoted | restore; dashboards of analytics wait | 3600 s |
+| Store | Product in a cloud cell | Product in Nigeria | In the region | To the second region | Zone lost | Region lost | RPO |
+|---|---|---|---|---|---|---|---|
+| postgres | Aurora PostgreSQL with Global Database | PostgreSQL 18 with Patroni: 3 synchronous copies in 3 zones, asynchronous stream to the second site | synchronous: 6 copies in 3 zones, a write needs 4 [AWS] | asynchronous storage replication, lag typically below 1 s [AWS]; managed RPO stops writes when the lag exceeds 20 s | automatic, no failover of the region | promote the secondary cluster: about 1 minute [AWS] | 20 s |
+| redis-features | ElastiCache (Valkey) cluster mode with Global Datastore | Redis in cluster mode, a replica per shard at the second site | asynchronous replica in another zone, automatic failover in the region | asynchronous, typically below 1 s [AWS] | replica promoted in the region | manual in AWS, below 1 minute [AWS]: our failover job calls it | 1 s |
+| redis-gateway | ElastiCache (Valkey) cluster mode with Global Datastore | Redis in cluster mode, a replica per shard at the second site | asynchronous replica in another zone | asynchronous, typically below 1 s [AWS] | replica promoted in the region | promoted with redis-features | 1 s |
+| kafka | Amazon MSK, Apache Kafka 4.1 (KRaft), tiered storage | Apache Kafka 4.1 (KRaft) on own nodes | replication factor 3 over 3 zones, min.insync.replicas 2, acks=all: synchronous | MirrorMaker 2 to the second region, same topic names, consumer offsets translated (below) | leaders move to the other zones in seconds | consumers start in the second region from translated offsets | 60 s |
+| neo4j | Neo4j Enterprise cluster, 3 primaries and 1 analytics secondary (ADR-016) | the same | synchronous: Raft over 3 primaries in 3 zones | none live; online backup every hour copied to the second region (S3 replication) | a primary in another zone leads | restore the last backup, then replay fraud.transactions.enriched from the translated offset | 0 s |
+| object-storage | S3 with Replication Time Control | S3-compatible object store with object lock and replication to the second site (product not chosen) | 3 zones | replication, 99.99% of objects within 15 minutes [AWS RTC] | none visible | read the replica bucket | 900 s |
+| timescaledb | TimescaleDB, self-managed on EBS (analytics; TimescaleDB is not offered by Aurora) | the same, on own disks | streaming replica in another zone | backup every hour to the second region | replica promoted | restore; dashboards of analytics wait | 3600 s |
 
 Kafka: 6 brokers, two per zone (ESTIMATE). The Kafka design estimated 56 MB/s produced and 169 MB/s written with three copies at the design peak. AWS recommends about 125 MB/s for three m7g.xlarge brokers with three copies and staying below 80% of it; six give 250 MB/s, 200 MB/s usable: 3.5 times the peak. Version 4.1 (KRaft; MSK supports it since October 2025); tiered storage keeps the 7 days of retention cheap. This answers the open points of [kafka-topology.md](../04-events/kafka-topology.md).
 
-Neo4j is the one tier-1 dependency without a live copy in the second region: the community edition has none and the enterprise cluster is not stretched over 1,100 km. The graph is derived from Kafka, so nothing is lost; until it is restored and replayed (ESTIMATE 45 minutes) graph-analysis answers with its fallback and decisions are marked degraded.
+Neo4j is the one tier-1 dependency without a live copy in the second region: the community edition has none and the enterprise cluster is not stretched over two cities. The graph is derived from Kafka, so nothing is lost; until it is restored and replayed (ESTIMATE 45 minutes) graph-analysis answers with its fallback and decisions are marked degraded.
 
 ## MirrorMaker 2
 

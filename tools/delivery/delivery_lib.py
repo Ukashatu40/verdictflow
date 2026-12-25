@@ -81,7 +81,7 @@ class Delivery:
 
     def overlays(self):
         """{overlay: (environment, cell)}: one per environment, production once per cell."""
-        out = {e: (e, "india") for e in ENVIRONMENTS}
+        out = {e: (e, "nigeria") for e in ENVIRONMENTS}
         out.update({f"production-{c}": ("production", c) for c in self.regions["cells"]})
         return out
 

@@ -14,8 +14,8 @@ severities:
 
 # A mail is sent only inside these times, in UTC. The window is longer than group_interval, so one attempt always falls into it.
 intervals:
-  daily-digest: { times: ["03:00", "03:30"], local: "08:30 in India" }
-  weekly-review: { times: ["03:00", "03:30"], weekdays: [monday], local: "Monday 08:30 in India" }
+  daily-digest: { times: ["07:30", "08:00"], local: "08:30 in Nigeria" }
+  weekly-review: { times: ["07:30", "08:00"], weekdays: [monday], local: "Monday 08:30 in Nigeria" }
 
 # Escalation at PagerDuty. Set up there, not by this repository.
 teams:

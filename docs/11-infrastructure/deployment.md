@@ -44,9 +44,9 @@ Services: ClusterIP inside (from the foundation of the security design), one Loa
 
 | Overlay | Environment | Cell | Pods per service |
 |---|---|---|---|
-| development | development | india | api-gateway 1, transaction-ingestion 1, risk-scoring 1, rule-engine 1, anomaly-detection 1, graph-analysis 1, feature-store 1, detection-probe 1 |
-| staging | staging | india | api-gateway 2, transaction-ingestion 2, risk-scoring 2, rule-engine 2, anomaly-detection 2, graph-analysis 2, feature-store 2, detection-probe 1 |
-| production-india | production | india | api-gateway 6, transaction-ingestion 6, risk-scoring 6, rule-engine 6, anomaly-detection 6, graph-analysis 6, feature-store 6, detection-probe 1 |
+| development | development | nigeria | api-gateway 1, transaction-ingestion 1, risk-scoring 1, rule-engine 1, anomaly-detection 1, graph-analysis 1, feature-store 1, detection-probe 1 |
+| staging | staging | nigeria | api-gateway 2, transaction-ingestion 2, risk-scoring 2, rule-engine 2, anomaly-detection 2, graph-analysis 2, feature-store 2, detection-probe 1 |
+| production-nigeria | production | nigeria | api-gateway 6, transaction-ingestion 6, risk-scoring 6, rule-engine 6, anomaly-detection 6, graph-analysis 6, feature-store 6, detection-probe 1 |
 | production-singapore | production | singapore | api-gateway 3, transaction-ingestion 3, risk-scoring 3, rule-engine 3, anomaly-detection 3, graph-analysis 3, feature-store 3, detection-probe 1 |
 | production-eu | production | eu | api-gateway 3, transaction-ingestion 3, risk-scoring 3, rule-engine 3, anomaly-detection 3, graph-analysis 3, feature-store 3, detection-probe 1 |
 

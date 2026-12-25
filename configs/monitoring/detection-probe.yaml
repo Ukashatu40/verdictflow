@@ -8,21 +8,21 @@
 # Values are the JSON form of fraud.common.v1.EnrichedTransaction. {round} becomes the id of the round, {step} the number
 # of the payment. A step repeats the payment of the one before it with its own changes.
 version: 1
-every_s: 300 # 17 payments per round are about 0.2% of the average load of 28 per second, so they do not distort the statistics
-alert_below: 0.8 #; with 6 attacks: one may be missed, two may not
+every_s: 300 # 18 payments per round are about 0.2% of the average load of 28 per second, so they do not distort the statistics
+alert_below: 0.8 # with 7 attacks: one may be missed, two may not
 
 defaults:
   core:
     transaction_id: "probe-{round}-{scenario}-{step}"
     card_number_hash: "probe-{round}-{scenario}"
     device_fingerprint_hash: "probe-device-{round}-{scenario}"
-    market: IN
+    market: NG
     channel: CHANNEL_ECOMMERCE
-    merchant: { merchant_id: "probe-merchant", mcc: "5411", country: IN }
-  base_amount: { amount_minor: "90000", currency: INR }
-  profile: { customer_hash: "probe-customer-{round}-{scenario}", account_hash: "probe-account-{round}-{scenario}", home_country: IN, card_age_days: 900, avg_amount_90d_minor: "100000", stddev_amount_90d_minor: "60000", usual_hours: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] }
+    merchant: { merchant_id: "probe-merchant", mcc: "5411", country: NG }
+  base_amount: { amount_minor: "900000", currency: NGN }
+  profile: { customer_hash: "probe-customer-{round}-{scenario}", account_hash: "probe-account-{round}-{scenario}", home_country: NG, card_age_days: 900, avg_amount_90d_minor: "1000000", stddev_amount_90d_minor: "600000", usual_hours: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] }
   device: { is_new_device: false, fingerprint_match_score: 0.97 }
-  ip: { ip_hash: "probe-ip-{round}-{scenario}", country: IN }
+  ip: { ip_hash: "probe-ip-{round}-{scenario}", country: NG }
 
 scenarios:
   # If everything is declined, every attack is "caught". This payment must pass, or the round proves nothing.
@@ -36,14 +36,14 @@ scenarios:
     fraud: true
     shows: "large payment for electronics from a new device behind a VPN; needs the model and the rules DEV-001, DEV-002"
     steps:
-      - { base_amount: { amount_minor: "9000000" }, core: { merchant: { mcc: "5732" } }, device: { is_new_device: true, fingerprint_match_score: 0.3 }, ip: { is_vpn: true } }
+      - { base_amount: { amount_minor: "90000000" }, core: { merchant: { mcc: "5732" } }, device: { is_new_device: true, fingerprint_match_score: 0.3 }, ip: { is_vpn: true } }
 
   - id: cloned-card
     fraud: true
     shows: "cash withdrawals in three countries within an hour, the Cosmos pattern; needs the windows of feature-store and GEO-002"
     steps:
-      - { core: { channel: CHANNEL_ATM, merchant: { mcc: "6011", country: IN } } }
-      - { core: { channel: CHANNEL_ATM, merchant: { mcc: "6011", country: TH } } }
+      - { core: { channel: CHANNEL_ATM, merchant: { mcc: "6011", country: NG } } }
+      - { core: { channel: CHANNEL_ATM, merchant: { mcc: "6011", country: ZA } } }
       - { core: { channel: CHANNEL_ATM, merchant: { mcc: "6011", country: GB } } }
 
   - id: listed-card
@@ -59,13 +59,22 @@ scenarios:
 
   - id: test-then-buy
     fraud: true
-    shows: "a payment of 50 INR, then electronics for 60,000 INR; needs the windows and MCC-003"
+    shows: "a payment of 500 naira, then electronics for 600,000 naira; needs the windows and MCC-003"
     steps:
-      - { base_amount: { amount_minor: "5000" } }
-      - { base_amount: { amount_minor: "6000000" }, core: { merchant: { mcc: "5732" } } }
+      - { base_amount: { amount_minor: "50000" } }
+      - { base_amount: { amount_minor: "60000000" }, core: { merchant: { mcc: "5732" } } }
 
   - id: large-foreign-payment
     fraud: true
     shows: "large payment at a merchant abroad; needs AMT-002"
     steps:
-      - { base_amount: { amount_minor: "20000000" }, core: { merchant: { mcc: "5732", country: GB } }, card: { is_international: true, issuing_country: IN } }
+      - { base_amount: { amount_minor: "200000000" }, core: { merchant: { mcc: "5732", country: GB } }, card: { is_international: true, issuing_country: NG } }
+
+  - id: sim-swap
+    fraud: true
+    shows: "a transfer to a new beneficiary one day after the SIM card was replaced; needs TRF-001"
+    steps:
+      - core: { channel: CHANNEL_BANK_TRANSFER, merchant: { merchant_id: "BANK-A", mcc: "6012" }, transfer: { payer_account_hash: "probe-account-{round}-{scenario}", beneficiary_account_hash: "probe-beneficiary-{round}", beneficiary_bank: "BANK-A" } }
+        base_amount: { amount_minor: "35000000" }
+        beneficiary: { is_new: true, account_age_days: 20 }
+        sim: { days_since_change: 1 }

@@ -31,6 +31,11 @@ public final class CardIdentity {
         return new Candidates(List.copyOf(hashes));
     }
 
+    /** A transfer without a card: the paying account takes the place of the card in windows, history and message keys. */
+    public Candidates candidates(String accountToken) {
+        return new Candidates(keys.hashes("account", accountToken.strip()));
+    }
+
     /** known: the stored links of these candidates, hash to name. */
     public static String name(Candidates candidates, Map<String, String> known) {
         return candidates.hashes().stream().map(known::get).filter(java.util.Objects::nonNull).findFirst().orElse(candidates.hashes().getFirst());

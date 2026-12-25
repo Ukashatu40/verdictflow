@@ -114,7 +114,7 @@ class IdentityProvider:
 
     def token(self, client, scope, alg="RS256", kid="k1", roles=None, certificate=None, **changes):
         now = int(time.time())
-        claims = {"iss": self.jwt["issuer"], "aud": self.jwt["audience"], "sub": client, "iat": now, "exp": now + 900, "scope": scope, "markets": "IN", **({"roles": roles} if roles else {"client_id": client})}
+        claims = {"iss": self.jwt["issuer"], "aud": self.jwt["audience"], "sub": client, "iat": now, "exp": now + 900, "scope": scope, "markets": "NG", **({"roles": roles} if roles else {"client_id": client})}
         if certificate:
             claims["cnf"] = {"x5t#S256": certificate}
         claims = {k: v for k, v in {**claims, **changes}.items() if v is not None}
@@ -251,5 +251,5 @@ class Client:
 def order(reference, pan=None, token="4000000000000002"[:6] + "tok", **changes):
     """The smallest payment that the contract accepts."""
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    return {"channelReference": reference, **({"pan": pan} if pan else {"networkToken": token}), "amount": {"amountMinor": "90000", "currency": "INR"}, "channel": "CHANNEL_ECOMMERCE",
-            "merchant": {"merchantId": "m-1", "mcc": "5411", "country": "IN"}, "transactionTime": now, "market": "IN", "deviceFingerprintId": "device-1", "ipAddress": "203.0.113.9", **changes}
+    return {"channelReference": reference, **({"pan": pan} if pan else {"networkToken": token}), "amount": {"amountMinor": "90000", "currency": "NGN"}, "channel": "CHANNEL_ECOMMERCE",
+            "merchant": {"merchantId": "m-1", "mcc": "5411", "country": "NG"}, "transactionTime": now, "market": "NG", "deviceFingerprintId": "device-1", "ipAddress": "203.0.113.9", **changes}

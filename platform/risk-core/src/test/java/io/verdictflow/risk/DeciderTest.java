@@ -53,7 +53,7 @@ class DeciderTest {
                 .setCard(CardEnrichment.newBuilder().setProductType(product)).build();
     }
 
-    private static final EnrichedTransaction ONLINE = tx("IN", Channel.CHANNEL_ECOMMERCE, "PLATINUM");
+    private static final EnrichedTransaction ONLINE = tx("NG", Channel.CHANNEL_ECOMMERCE, "PLATINUM");
 
     private static EvaluateResponse.Builder rules(int score) {
         return EvaluateResponse.newBuilder().setRuleScore(score).setRuleSetVersion("rules-1");
@@ -94,9 +94,9 @@ class DeciderTest {
     void weightsDependOnChannelAndMarket() {
         Signals s = signals(rules(1000), ml(0), graph(0));
         assertThat(decide(WEIGHTED, ONLINE, s).getRiskScore()).isEqualTo(400);
-        assertThat(decide(WEIGHTED, tx("IN", Channel.CHANNEL_ATM, "CLASSIC"), s).getRiskScore()).isEqualTo(500);
-        assertThat(decide(WEIGHTED, tx("IN", Channel.CHANNEL_UPI, "CLASSIC"), signals(rules(0), ml(0), graph(1000))).getRiskScore()).isEqualTo(400);
-        assertThat(decide(WEIGHTED, tx("SG", Channel.CHANNEL_UPI, "CLASSIC"), signals(rules(0), ml(0), graph(1000))).getRiskScore()).isEqualTo(300);
+        assertThat(decide(WEIGHTED, tx("NG", Channel.CHANNEL_ATM, "CLASSIC"), s).getRiskScore()).isEqualTo(500);
+        assertThat(decide(WEIGHTED, tx("NG", Channel.CHANNEL_BANK_TRANSFER, "CLASSIC"), signals(rules(0), ml(0), graph(1000))).getRiskScore()).isEqualTo(400);
+        assertThat(decide(WEIGHTED, tx("SG", Channel.CHANNEL_BANK_TRANSFER, "CLASSIC"), signals(rules(0), ml(0), graph(1000))).getRiskScore()).isEqualTo(300);
     }
 
     @Test
@@ -129,7 +129,9 @@ class DeciderTest {
         Signals s = signals(rules(0), ml(720), graph(0));
         assertThat(decide(MAX, tx("SG", Channel.CHANNEL_ATM, "CLASSIC"), s)).returns("ATM-v1", RiskDecision::getThresholdProfileId).returns(DECISION_ACTION_AUTO_DECLINE, RiskDecision::getAction);
         assertThat(decide(MAX, ONLINE, s)).returns("DEFAULT-v1", RiskDecision::getThresholdProfileId).returns(DECISION_ACTION_MANUAL_REVIEW, RiskDecision::getAction);
-        assertThat(decide(MAX, tx("IN", Channel.CHANNEL_UPI, "CORPORATE"), s).getThresholdProfileId()).as("two keys beat one").isEqualTo("IN-UPI-v1");
+        assertThat(decide(MAX, tx("NG", Channel.CHANNEL_BANK_TRANSFER, "CORPORATE"), s).getThresholdProfileId()).as("the first of two equally specific profiles").isEqualTo("TRANSFER-v1");
+        RiskPolicy corporate = policy(y -> y.replace("{id: CORPORATE-v1,", "{id: CORPORATE-v1, market: NG,"));
+        assertThat(new Decider(corporate.withStrategy(MAX)).decide(tx("NG", Channel.CHANNEL_BANK_TRANSFER, "CORPORATE"), s).build().getThresholdProfileId()).as("two keys beat one").isEqualTo("CORPORATE-v1");
     }
 
     @Test
@@ -222,7 +224,7 @@ class DeciderTest {
         assertThatThrownBy(() -> policy(y -> y.replace("{id: DEFAULT-v1, approve_below: 200, review_from: 600", "{id: DEFAULT-v1, approve_below: 700, review_from: 600"))).hasMessageContaining("not in order");
         assertThatThrownBy(() -> policy(y -> y.replace("{id: DEFAULT-v1,", "{id: DEFAULT-v1, market: IN,"))).hasMessageContaining("without market, channel and product");
         assertThatThrownBy(() -> policy(y -> y.replace("rules: {margin: 0, approve_below: 20", "rules: {margin: 0, approve_below: 10"))).hasMessageContaining("stop every customer");
-        assertThatThrownBy(() -> policy(y -> y.replace("{id: ATM-v1", "{id: IN-UPI-v1"))).hasMessageContaining("same scope or id");
+        assertThatThrownBy(() -> policy(y -> y.replace("{id: ATM-v1", "{id: TRANSFER-v1"))).hasMessageContaining("same scope or id");
         assertThatThrownBy(() -> policy(y -> y.replace("[450, 0.9]", "[450, 0.001]"))).hasMessageContaining("must not mean less fraud");
     }
 }

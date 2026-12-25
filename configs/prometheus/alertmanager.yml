@@ -175,13 +175,13 @@ time_intervals:
 - name: daily-digest
   time_intervals:
   - times:
-    - start_time: 03:00
-      end_time: 03:30
+    - start_time: 07:30
+      end_time: 08:00
 - name: weekly-review
   time_intervals:
   - times:
-    - start_time: 03:00
-      end_time: 03:30
+    - start_time: 07:30
+      end_time: 08:00
     weekdays:
     - monday
 receivers:

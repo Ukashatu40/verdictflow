@@ -97,6 +97,6 @@ One failover at the full RTO of 5 minutes would use more than the 4.3 minutes of
 | --- | --- | --- | --- |
 | availability of the decision API, per calendar month | 99.95% | 99.99% | service credit of 10% of the monthly fee below 99.95%, 25% below 99.9% (ASSUMED) |
 | p99 latency of the decision API at our edge | 250 ms | 200 ms | reported monthly; credit only together with availability (ASSUMED) |
-| notice of a security incident that affects the client | within 6 hours | - | CERT-In direction 2022, see docs/10-security/compliance.md |
+| notice of a security incident that affects the client | within 24 hours | - | so that the client can meet its own notices, 72 hours in Nigeria and the EU, see docs/10-security/compliance.md |
 
 The promise is looser than the objective, so that a missed objective is seen and fixed before a promise is broken.

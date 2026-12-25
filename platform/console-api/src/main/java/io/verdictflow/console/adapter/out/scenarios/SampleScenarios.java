@@ -6,22 +6,34 @@ import io.verdictflow.common.v1.EnrichedTransaction;
 import io.verdictflow.common.v1.EntryMode;
 import io.verdictflow.console.application.Scenario;
 import io.verdictflow.console.application.Scenario.Play;
+import io.verdictflow.console.application.Scenario.Words;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.IntFunction;
+import java.util.function.Supplier;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
-/** Stories with invented cards, people and shops. Each run uses new ones, so runs do not disturb each other. */
+/**
+ * What happens in each story of configs/demo/stories.yaml, with invented cards, accounts, people, shops and banks. Each run
+ * uses new ones, so runs do not disturb each other. Amounts are in kobo.
+ */
 public final class SampleScenarios {
 
     private static final Map<String, Object> KNOWN = Map.of("is_new_country", false, "is_new_mcc", false, "ecom_share_90d", 0.6);
+    private static final long NAIRA = 100;
+    private static final long USUAL = 18_000 * NAIRA;
 
-    private static final Map<String, String> SHOPS = Map.of("5411", "Example Groceries", "5732", "Example Electronics", "5999", "Example Gifts", "4829", "Example Transfers");
+    private static final Map<String, String> SHOPS = Map.of("5411", "Example Groceries", "5732", "Example Electronics", "5999", "Example Gifts", "6010", "Example Agent", "6012", "Example Bank");
 
     private final Clock clock;
 
@@ -29,29 +41,40 @@ public final class SampleScenarios {
         this.clock = clock;
     }
 
-    public List<Scenario> all() {
-        return List.of(
-                new Scenario("ordinary", "An ordinary purchase", "A customer buys groceries online with their usual phone.", this::ordinary),
-                new Scenario("new-phone", "A large purchase from a new phone", "A new phone spends four times the usual amount. It may be the customer, so a person looks at it.", this::newPhone),
-                new Scenario("account-takeover", "Account takeover", "A new phone behind a VPN spends ten times the usual amount.", this::takeover),
-                new Scenario("card-testing", "Card testing", "A bot tries stolen cards with tiny payments at one shop.", this::cardTesting));
+    /** {@code texts}: story id to language to words. Texts without a story, or a story without texts, stop the start. */
+    public List<Scenario> all(Map<String, Map<String, Words>> texts) {
+        Map<String, Supplier<Play>> plays = new LinkedHashMap<>();
+        plays.put("ordinary", this::ordinary);
+        plays.put("savings-group", this::savingsGroup);
+        plays.put("new-phone", this::newPhone);
+        plays.put("sim-swap", this::simSwap);
+        plays.put("transfer-scam", this::transferScam);
+        plays.put("mule-account", this::muleAccount);
+        plays.put("ussd-night", this::ussdNight);
+        plays.put("pos-agent", this::posAgent);
+        plays.put("account-takeover", this::takeover);
+        plays.put("card-testing", this::cardTesting);
+        if (!plays.keySet().equals(texts.keySet())) {
+            throw new IllegalArgumentException("the stories " + plays.keySet() + " and their texts " + texts.keySet() + " differ");
+        }
+        return plays.entrySet().stream().map(e -> new Scenario(e.getKey(), texts.get(e.getKey()), e.getValue())).toList();
     }
 
     private Play ordinary() {
         String card = id("card");
-        return new Play(Map.of(card, KNOWN), List.of(), online(card, "device-" + card, 180_000, "5411", clock.instant()).build());
+        return new Play(Map.of(card, KNOWN), List.of(), online(card, "device-" + card, USUAL, "5411", clock.instant()).build());
     }
 
     private Play newPhone() {
         String card = id("card");
-        EnrichedTransaction.Builder tx = online(card, id("device"), 560_000, "5732", clock.instant());
+        EnrichedTransaction.Builder tx = online(card, id("device"), 60_000 * NAIRA, "5732", clock.instant());
         tx.getDeviceBuilder().setIsNewDevice(true).setFingerprintMatchScore(0.3f);
         return new Play(Map.of(card, KNOWN), List.of(), tx.build());
     }
 
     private Play takeover() {
         String card = id("card");
-        EnrichedTransaction.Builder tx = online(card, id("device"), 1_900_000, "5732", clock.instant());
+        EnrichedTransaction.Builder tx = online(card, id("device"), 190_000 * NAIRA, "5732", clock.instant());
         tx.getDeviceBuilder().setIsNewDevice(true).setFingerprintMatchScore(0.2f);
         tx.getIpBuilder().setIsVpn(true);
         return new Play(Map.of(card, KNOWN), List.of(), tx.build());
@@ -60,32 +83,117 @@ public final class SampleScenarios {
     private Play cardTesting() {
         String device = id("bot");
         String shop = id("shop");
-        Instant now = clock.instant();
-        Map<String, Map<String, Object>> cards = new HashMap<>();
-        List<EnrichedTransaction> all = IntStream.range(0, 35).mapToObj(i -> {
-            String card = id("card");
-            cards.put(card, KNOWN);
-            EnrichedTransaction.Builder tx = online(card, device, 500, "5999", now.minus(Duration.ofSeconds(4L * (34 - i))));
+        return crowd(35, i -> {
+            EnrichedTransaction.Builder tx = online(id("card"), device, 50 * NAIRA, "5999", ago(4L * (34 - i)));
             tx.getCoreBuilder().getMerchantBuilder().setMerchantId(shop);
             tx.getDeviceBuilder().setIsNewDevice(true).setBrowser("HeadlessChrome/140").setFingerprintMatchScore(0.1f);
+            return tx;
+        });
+    }
+
+    /** Twelve people pay one old account. Many payers alone must not be suspicious. */
+    private Play savingsGroup() {
+        String collector = id("account");
+        return crowd(12, i -> transfer(id("card"), collector, 10_000 * NAIRA, 1500, false, Channel.CHANNEL_BANK_TRANSFER, ago(180L * (11 - i))));
+    }
+
+    private Play simSwap() {
+        String card = id("card");
+        String mule = id("account");
+        String device = id("device");
+        List<EnrichedTransaction> all = IntStream.range(0, 3).mapToObj(i -> {
+            EnrichedTransaction.Builder tx = transfer(card, mule, 150_000 * NAIRA, 25, i == 0, Channel.CHANNEL_BANK_TRANSFER, ago(420L * (2 - i)));
+            tx.getSimBuilder().setDaysSinceChange(1);
+            tx.getCoreBuilder().setDeviceFingerprintHash(device);
+            tx.getDeviceBuilder().setIsNewDevice(true).setFingerprintMatchScore(0.2f);
             return tx.build();
         }).toList();
-        return new Play(cards, all.subList(0, 34), all.getLast());
+        return new Play(Map.of(card, KNOWN), all.subList(0, 2), all.getLast());
+    }
+
+    /** The customer's own phone and PIN. Only the beneficiary and the amount are unusual. */
+    private Play transferScam() {
+        String card = id("card");
+        return new Play(Map.of(card, KNOWN), List.of(), transfer(card, id("account"), 60_000 * NAIRA, 21, true, Channel.CHANNEL_BANK_TRANSFER, clock.instant()).build());
+    }
+
+    private Play muleAccount() {
+        String mule = id("account");
+        String boss = id("account");
+        Play victims = crowd(8, i -> transfer(id("card"), mule, 70_000 * NAIRA, 21, true, Channel.CHANNEL_BANK_TRANSFER, ago(200L * (7 - i))));
+        String card = id("card");
+        EnrichedTransaction.Builder onward = transfer(card, boss, 200_000 * NAIRA, 300, false, Channel.CHANNEL_BANK_TRANSFER, ago(60));
+        onward.getCoreBuilder().getTransferBuilder().setPayerAccountHash(mule);
+        Map<String, Map<String, Object>> cards = new HashMap<>(victims.cards());
+        cards.put(card, KNOWN);
+        return new Play(cards, Stream.concat(victims.before().stream(), Stream.of(onward.build())).toList(), victims.payment());
+    }
+
+    /** The clock of the phone network says two in the morning, whatever time it is now. */
+    private Play ussdNight() {
+        String card = id("card");
+        Instant night = clock.instant().atZone(ZoneId.of("Africa/Lagos")).with(LocalTime.of(2, 0)).toInstant();
+        List<EnrichedTransaction> all = IntStream.range(0, 4).mapToObj(i -> {
+            EnrichedTransaction.Builder tx = transfer(card, id("account"), 19_500 * NAIRA, 40, true, Channel.CHANNEL_USSD, ago(480L * (3 - i)));
+            tx.getCoreBuilder().getTransactionTimeBuilder().setSeconds(night.getEpochSecond() + 480L * i);
+            tx.getProfileBuilder().clearUsualHours().addAllUsualHours(IntStream.range(7, 23).boxed().toList());
+            return tx.build();
+        }).toList();
+        return new Play(Map.of(card, KNOWN), all.subList(0, 3), all.getLast());
+    }
+
+    private Play posAgent() {
+        String card = id("card");
+        String agent = id("agent");
+        List<EnrichedTransaction> all = IntStream.range(0, 4).mapToObj(i -> {
+            EnrichedTransaction.Builder tx = payment(card, 60_000 * NAIRA, "6010", ago(300L * (3 - i)));
+            tx.getCoreBuilder().setChannel(Channel.CHANNEL_AGENT_POS).setEntryMode(EntryMode.ENTRY_MODE_CHIP).getAgentBuilder().setAgentId(agent);
+            tx.getCoreBuilder().getMerchantBuilder().setMerchantId(agent).setTerminalId("pos-" + agent);
+            tx.getTerminalBuilder().setMetersFromRegisteredPlace(2_000);
+            return tx.build();
+        }).toList();
+        return new Play(Map.of(card, KNOWN), all.subList(0, 3), all.getLast());
+    }
+
+    /** Payments of different people. The last one is the one to decide. */
+    private static Play crowd(int people, IntFunction<EnrichedTransaction.Builder> payment) {
+        List<EnrichedTransaction> all = IntStream.range(0, people).mapToObj(i -> payment.apply(i).build()).toList();
+        Map<String, Map<String, Object>> cards = new HashMap<>();
+        all.forEach(tx -> cards.put(tx.getCore().getCardNumberHash(), KNOWN));
+        return new Play(cards, all.subList(0, people - 1), all.getLast());
+    }
+
+    private Instant ago(long seconds) {
+        return clock.instant().minus(Duration.ofSeconds(seconds));
+    }
+
+    private static EnrichedTransaction.Builder transfer(String card, String beneficiary, long amountMinor, int accountAgeDays, boolean isNew, Channel channel, Instant at) {
+        EnrichedTransaction.Builder tx = channel == Channel.CHANNEL_USSD ? payment(card, amountMinor, "6012", at) : online(card, "device-" + card, amountMinor, "6012", at);
+        tx.getCoreBuilder().setChannel(channel).clearCardBin().clearCardLast4().getTransferBuilder().setPayerAccountHash("account-" + card).setBeneficiaryAccountHash(beneficiary).setBeneficiaryBank("BANK-A");
+        tx.getBeneficiaryBuilder().setIsNew(isNew).setAccountAgeDays(accountAgeDays);
+        tx.getSimBuilder().setDaysSinceChange(700);
+        return tx;
     }
 
     private static EnrichedTransaction.Builder online(String card, String device, long amountMinor, String mcc, Instant at) {
+        EnrichedTransaction.Builder tx = payment(card, amountMinor, mcc, at);
+        tx.getCoreBuilder().setChannel(Channel.CHANNEL_ECOMMERCE).setEntryMode(EntryMode.ENTRY_MODE_ONLINE).setDeviceFingerprintHash(device);
+        tx.getDeviceBuilder().setBrowser("Chrome").setFingerprintMatchScore(0.97f);
+        tx.getIpBuilder().setIpHash("ip-" + device).setCountry("NG");
+        return tx;
+    }
+
+    private static EnrichedTransaction.Builder payment(String card, long amountMinor, String mcc, Instant at) {
         Timestamp time = Timestamp.newBuilder().setSeconds(at.getEpochSecond()).build();
         EnrichedTransaction.Builder tx = EnrichedTransaction.newBuilder();
-        tx.getCoreBuilder().setTransactionId(UUID.randomUUID().toString()).setCardNumberHash(card).setChannel(Channel.CHANNEL_ECOMMERCE).setEntryMode(EntryMode.ENTRY_MODE_ONLINE)
-                .setMarket("IN").setCardBin("400000").setCardLast4(String.format("%04d", ThreadLocalRandom.current().nextInt(10_000))).setTransactionTime(time).setReceivedAt(time).setDeviceFingerprintHash(device);
-        tx.getCoreBuilder().getAmountBuilder().setAmountMinor(amountMinor).setCurrency("INR");
-        tx.getCoreBuilder().getMerchantBuilder().setMerchantId("shop-" + mcc).setName(SHOPS.get(mcc)).setMcc(mcc).setCountry("IN").setCity("Pune");
-        tx.getBaseAmountBuilder().setAmountMinor(amountMinor).setCurrency("INR");
-        tx.getProfileBuilder().setCustomerHash("customer-" + card).setAccountHash("account-" + card).setHomeCountry("IN").setCardAgeDays(900).setAvgAmount90DMinor(180_000).setStddevAmount90DMinor(90_000)
+        tx.getCoreBuilder().setTransactionId(UUID.randomUUID().toString()).setCardNumberHash(card).setMarket("NG").setCardBin("400000")
+                .setCardLast4(String.format("%04d", ThreadLocalRandom.current().nextInt(10_000))).setTransactionTime(time).setReceivedAt(time);
+        tx.getCoreBuilder().getAmountBuilder().setAmountMinor(amountMinor).setCurrency("NGN");
+        tx.getCoreBuilder().getMerchantBuilder().setMerchantId("shop-" + mcc).setName(SHOPS.get(mcc)).setMcc(mcc).setCountry("NG").setCity("Lagos");
+        tx.getBaseAmountBuilder().setAmountMinor(amountMinor).setCurrency("NGN");
+        tx.getProfileBuilder().setCustomerHash("customer-" + card).setAccountHash("account-" + card).setHomeCountry("NG").setCardAgeDays(900).setAvgAmount90DMinor(USUAL).setStddevAmount90DMinor(USUAL / 2)
                 .addAllUsualHours(IntStream.range(0, 24).boxed().toList());
-        tx.getDeviceBuilder().setBrowser("Chrome").setFingerprintMatchScore(0.97f);
-        tx.getIpBuilder().setIpHash("ip-" + device).setCountry("IN");
-        tx.getCardBuilder().setIssuingCountry("IN").setProductType("CLASSIC");
+        tx.getCardBuilder().setIssuingCountry("NG").setProductType("CLASSIC");
         return tx;
     }
 

@@ -70,10 +70,10 @@ class LedgerAndOutboxTest {
     private static final GenericContainer<?> POSTGRES = new GenericContainer<>("postgres:17-alpine").withExposedPorts(5432).withEnv("POSTGRES_PASSWORD", "test")
             .waitingFor(Wait.forLogMessage(".*ready to accept connections.*", 2));
     private static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:3.9.1");
-    private static final Enrichment LOOKUPS = new Enrichment() {
+    private static final Enrichment LOOKUPS = new NoLookups() {
         @Override
         public Optional<ProfileSummary> profile(String cardRef) {
-            return Optional.of(ProfileSummary.newBuilder().setHomeCountry("IN").build());
+            return Optional.of(ProfileSummary.newBuilder().setHomeCountry("NG").build());
         }
 
         @Override
@@ -83,7 +83,7 @@ class LedgerAndOutboxTest {
 
         @Override
         public Optional<IpEnrichment> location(String ipAddress) {
-            return Optional.of(IpEnrichment.newBuilder().setCountry("IN").build());
+            return Optional.of(IpEnrichment.newBuilder().setCountry("NG").build());
         }
 
         @Override
@@ -125,7 +125,7 @@ class LedgerAndOutboxTest {
 
     private SubmitTransaction service(Keyring cardKeys) {
         var observer = new MicrometerSubmissionObserver(metrics);
-        return new SubmitTransaction(new Validator(Set.of("IN")), new Protection(cardKeys, keys(9)), new PostgresLedger(database, observer), LOOKUPS, tx -> scoring.decide(tx), observer,
+        return new SubmitTransaction(new Validator(Set.of("NG")), new Protection(cardKeys, keys(9)), new PostgresLedger(database, observer), LOOKUPS, tx -> scoring.decide(tx), observer,
                 Executors.newVirtualThreadPerTaskExecutor(), Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
@@ -152,7 +152,7 @@ class LedgerAndOutboxTest {
         assertThat(scored).hasSize(1);
         assertThat(column("SELECT topic FROM outbox ORDER BY id")).containsExactly("fraud.transactions.raw", "fraud.transactions.enriched");
         assertThat(service(keys(2, 1)).submit(order("r-1").build(), ACQUIRER).replay()).as("also after a key change").isTrue();
-        assertThatThrownBy(() -> service.submit(order("r-1").setAmount(Money.newBuilder().setAmountMinor(1).setCurrency("INR")).build(), ACQUIRER)).isInstanceOf(Refused.class).hasMessageContaining("another payment");
+        assertThatThrownBy(() -> service.submit(order("r-1").setAmount(Money.newBuilder().setAmountMinor(1).setCurrency("NGN")).build(), ACQUIRER)).isInstanceOf(Refused.class).hasMessageContaining("another payment");
         Client other = new Client("acquirer-2", ACQUIRER.scopes(), ACQUIRER.markets());
         assertThat(service.submit(order("r-1").build(), other).transactionId()).as("references are separate per client").isNotEqualTo(first.transactionId());
     }

@@ -103,6 +103,22 @@ paths:
         '404': {$ref: '#/components/responses/Error'}
         '429': {$ref: '#/components/responses/Error'}
         '503': {$ref: '#/components/responses/Error'}
+  /api/v1/transactions/{id}/warning:
+    get:
+      operationId: GetCustomerWarning
+      summary: What the customer is told, in English, Hausa and Nigerian Pidgin
+      parameters:
+      - {name: id, in: path, required: true, description: Transaction id, schema: {type: string}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CustomerWarning'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
   /api/v1/cases:
     get:
       operationId: ListCases
@@ -224,11 +240,52 @@ components:
     Scenario:
       type: object
       additionalProperties: false
-      required: [id, title, description]
+      required: [id, texts]
       properties:
         id: {type: string}
+        texts:
+          type: object
+          description: en is English, ha is Hausa, pcm is Nigerian Pidgin
+          additionalProperties: false
+          required: [en, ha, pcm]
+          properties:
+            en: {$ref: '#/components/schemas/Words'}
+            ha: {$ref: '#/components/schemas/Words'}
+            pcm: {$ref: '#/components/schemas/Words'}
+    Words:
+      type: object
+      additionalProperties: false
+      required: [title, description]
+      properties:
         title: {type: string}
         description: {type: string}
+    CustomerWarning:
+      type: object
+      additionalProperties: false
+      properties:
+        warning:
+          type: object
+          description: missing when the payment was approved
+          additionalProperties: false
+          required: [id, to, texts]
+          properties:
+            id: {type: string}
+            to: {type: string, description: Who may see it. After a SIM change that is not the phone number}
+            texts:
+              type: object
+              additionalProperties: false
+              required: [en, ha, pcm]
+              properties:
+                en: {$ref: '#/components/schemas/WarningText'}
+                ha: {$ref: '#/components/schemas/WarningText'}
+                pcm: {$ref: '#/components/schemas/WarningText'}
+    WarningText:
+      type: object
+      additionalProperties: false
+      required: [title, text]
+      properties:
+        title: {type: string}
+        text: {type: string}
     FeedLines:
       type: object
       additionalProperties: false
@@ -263,7 +320,7 @@ components:
             required: [id, type, label, thisPayment]
             properties:
               id: {type: string}
-              type: {type: string, enum: [Card, Device, IPAddress, PhysicalAddress]}
+              type: {type: string, enum: [Card, Account, Device, IPAddress, PhysicalAddress]}
               label: {type: string, enum: [NONE, CONFIRMED, COMPROMISED], description: 'CONFIRMED belongs to a fraudster, COMPROMISED is the card of a victim'}
               thisPayment: {type: boolean}
         edges:
@@ -276,7 +333,7 @@ components:
               from: {type: string}
               to: {type: string}
               relationship: {type: string}
-        hidden: {type: integer, description: cards left out to keep the picture readable}
+        hidden: {type: integer, description: cards and transfers left out to keep the picture readable}
     Assignment:
       type: object
       required: [analystId, expectedVersion]

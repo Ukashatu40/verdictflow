@@ -5,13 +5,13 @@ Related: ADR-009, ADR-016, ADR-019, ADR-024. Source: [regions.yaml](../../config
 
 ## Context
 
-Tier 1 (ingestion, rule engine, risk scoring) has an RPO under 1 minute and an RTO under 5 minutes, with synchronous replication inside a region, asynchronous replication across regions, MirrorMaker 2 with offset translation and DNS failover. It names Mumbai with Singapore as the second region, which RBI data localisation forbids for Indian payments (ADR-019, inconsistency E5).
+Tier 1 (ingestion, rule engine, risk scoring) has an RPO under 1 minute and an RTO under 5 minutes, with synchronous replication inside a region, asynchronous replication across regions, MirrorMaker 2 with offset translation and DNS failover. Payment data of Nigeria must stay in the country (ADR-019), so its second site cannot be a cloud region abroad.
 
 The service levels set 99.99% availability for the decision path: 4.32 minutes of failure in 30 days. A region failover within 5 minutes can use more than the whole month. It was open whether a failover counts against the budget.
 
 ## Decision
 
-1. **Each cell has a second region in the same jurisdiction**: Mumbai to Hyderabad, Singapore to Malaysia (ASSUMED allowed for the markets served), Frankfurt to Ireland.
+1. **Each cell has a second region in the same jurisdiction**: Lagos to Abuja in own data centres, Singapore to Malaysia (ASSUMED allowed for the markets served), Frankfurt to Ireland.
 2. **Warm standby, not active-active.** The second region runs all services at half the smallest number of pods; its stores receive the data; nothing decides there. Active-active would count a card's velocity in two places and allow it twice its limit.
 3. **Every tier-1 service is in tier 1**: every service that answers on the decision path (gateway, anomaly detection, graph analysis, feature store, customer profile). A decision waits for its slowest dependency.
 4. **Automatic failover for tier 1**, when Route 53 sees the region fail 3 checks 10 s apart and PipelineDown fires in the cell for 60 s. Steps: confirm, fence the old region, promote Aurora and Valkey, scale up, switch DNS: 155 s ESTIMATE against 300 s. Tier 2 and 3 follow by runbook.
@@ -24,7 +24,7 @@ The service levels set 99.99% availability for the decision path: 4.32 minutes o
 - **Exclude failovers from the budget.** It would keep 99.99% on paper while customers see 3 minutes of failures. The budget is for customers, so it counts.
 - **Pilot light** (stores only, no pods): restarting the 15 services and warming caches does not fit 5 minutes.
 - **Active-active across regions.** Doubles velocity limits during a split, or needs a global counter that adds a cross-region round trip to every decision (the budget allows 100 ms in total).
-- **Stretched Neo4j cluster.** 1,100 km of latency inside a consensus cluster slows every write; the graph can be rebuilt.
+- **Stretched Neo4j cluster.** The distance between two sites (Lagos to Abuja is more than 500 km) inside a consensus cluster slows every write; the graph can be rebuilt.
 - **Manual failover only.** A person paged at night does not decide within 5 minutes.
 
 ## Consequences

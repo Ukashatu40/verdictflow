@@ -98,7 +98,7 @@ class EvaluatorTest {
     void aFirstTransactionIsUndecidedButNotDegraded() {
         Outcome o = Sample.evaluate(t -> t.getCoreBuilder().setChannel(io.verdictflow.common.v1.Channel.CHANNEL_POS),
                 new HashMap<>(java.util.Collections.singletonMap("prev_present_country", null)));
-        assertThat(o.undecided()).containsExactly("GEO-001");
+        assertThat(o.undecided()).as("no earlier payment, and nobody knows where the terminal belongs").containsExactlyInAnyOrder("AGT-001", "GEO-001");
         assertThat(o.degraded()).isFalse();
     }
 

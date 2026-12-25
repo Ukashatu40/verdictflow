@@ -92,10 +92,10 @@ class ScoreTransactionTest {
 
     private static ScoreRequest request(boolean takeover) {
         Timestamp time = Timestamp.newBuilder().setSeconds(1_795_860_000L).build();
-        EnrichedTransaction.Builder tx = EnrichedTransaction.newBuilder().setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash("c-1").setChannel(Channel.CHANNEL_ECOMMERCE).setMarket("IN")
-                        .setReceivedAt(time).setTransactionTime(time).setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setMcc(takeover ? "5732" : "5411").setCountry("IN")))
-                .setBaseAmount(Money.newBuilder().setAmountMinor(takeover ? 9_000_000 : 90_000).setCurrency("INR"))
-                .setProfile(ProfileSummary.newBuilder().setHomeCountry("IN").setCardAgeDays(900).setAvgAmount90DMinor(100_000).setStddevAmount90DMinor(60_000).addUsualHours(15).addUsualHours(16))
+        EnrichedTransaction.Builder tx = EnrichedTransaction.newBuilder().setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash("c-1").setChannel(Channel.CHANNEL_ECOMMERCE).setMarket("NG")
+                        .setReceivedAt(time).setTransactionTime(time).setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setMcc(takeover ? "5732" : "5411").setCountry("NG")))
+                .setBaseAmount(Money.newBuilder().setAmountMinor(takeover ? 9_000_000 : 90_000).setCurrency("NGN"))
+                .setProfile(ProfileSummary.newBuilder().setHomeCountry("NG").setCardAgeDays(900).setAvgAmount90DMinor(100_000).setStddevAmount90DMinor(60_000).addUsualHours(15).addUsualHours(16))
                 .setDevice(DeviceEnrichment.newBuilder().setIsNewDevice(takeover).setFingerprintMatchScore(takeover ? 0.3f : 0.97f));
         tx.getIpBuilder().setIsVpn(takeover);
         return ScoreRequest.newBuilder().setTransaction(tx).build();

@@ -28,7 +28,7 @@ requirements: # the five obligations of the requirements, each answered by a sec
     }
   - {
       id: A5,
-      text: "Retention per RBI, PCI DSS and GDPR, handled by retaining the trail and pseudonymising identifiers after expiry",
+      text: "Retention per national law, PCI DSS and GDPR, handled by retaining the trail and pseudonymising identifiers after expiry",
       answered_by: [retention, pseudonymisation],
     }
 
@@ -167,9 +167,9 @@ storage:
         from_day: 365,
         to_day: 2555,
         holds: "archive-class segments and a summary index; restore in hours",
-        basis: "RBI: 7 years for transaction records",
+        basis: "design: 7 years; the law in Nigeria asks for at least 5",
       }
-  dr: "Segments of a chain are replicated only to locations inside the region of its jurisdiction when data localisation applies. The second site of the IN chain is in India, not in Singapore as in the requirements, because payment data may only be stored in India (ADR-019)."
+  dr: "Segments of a chain are replicated only to locations inside the region of its jurisdiction when data localisation applies. Both sites of the NG chain are in Nigeria, because payment data of the country must be stored there (ADR-019)."
   residual_risks:
     - {
         risk: "Cloud account or organisation takeover",
@@ -207,14 +207,14 @@ sizing: # ASSUMED volumes and sizes; design volume from docs/03-architecture/sla
     - { type: ADMIN_ACTION, entries_per_day: 20, bytes: 2048 }
 
 retention:
-  pdf_minimum_years: { FRAUD_DECISION: 7, default: 1 } # RBI 7 years for transaction records, PCI DSS 1 year for detailed trails
+  legal_minimum_years: { FRAUD_DECISION: 5, default: 1 } # Nigeria: 5 years (MLPPA 2022, section 8, secondary source). PCI DSS: 1 year for detailed trails
   design_years: 7
   by_jurisdiction: # AuditEvent.jurisdiction drives retention and the chain
-    IN: { years: 7, basis: "RBI minimum for transaction records" }
+    NG: { years: 7, basis: "legal minimum 5 years (MLPPA 2022, section 8); 7 is our choice, so that a late court case still finds the record" }
     default:
       {
         years: 7,
-        basis: "ASSUMED: same as IN until each other jurisdiction has been reviewed. A jurisdiction with a shorter lawful period gets its own chain and object lock period.",
+        basis: "ASSUMED: same as NG until each other jurisdiction has been reviewed. A jurisdiction with a shorter lawful period gets its own chain and object lock period.",
       }
   why_one_period: "Within one chain all types share segments, so retention is per segment and the longest requirement governs. Jurisdictions with different periods are separated by chain, not by entry; per-type deletion would break the chain."
   after_expiry: "Segments are retained and identifiers become unreadable (see pseudonymisation). A review of the storage cost at 10 years is open (ASSUMED)."

@@ -230,8 +230,8 @@ def dr_plan(d):
            "in a real region.", "", "## Cells and regions", ""]
     out += table(["Cell", "Markets", "Primary", "Second region", "Share of volume"],
                  [(c, ", ".join(v["markets"]), f"{v['primary']['city']} ({v['primary']['region']})", f"{v['secondary']['city']} ({v['secondary']['region']})", v["share_of_volume"]) for c, v in g["cells"].items()])
-    out += ["", "The requirements ask for Mumbai with Singapore as the second site. For Indian payments that is not allowed: the RBI requires storage in "
-            "India ([ADR-019](../adr/ADR-019-one-cell-per-jurisdiction.md), inconsistency E5). India fails over to Hyderabad; Singapore runs its own cell.", "",
+    out += ["", "Payment data of Nigeria has to be stored in Nigeria ([ADR-019](../adr/ADR-019-one-cell-per-jurisdiction.md)), so both sites of that cell are data centres in the country and we run the databases "
+            "ourselves. The other cells use a cloud provider. The commands and the AWS facts below are those of a cloud cell; the last column of the store table names what runs in Nigeria.", "",
             f"The second region is a **{g['standby']['mode']} standby**: all services run at {int(g['standby']['pods_share'] * 100)}% of the smallest number of "
             "pods, the stores receive the data, nothing decides. Not active-active: the velocity counters of a card must be counted in one place, or two "
             "regions would each allow the card its full limit.", "", "## Tiers", ""]
@@ -242,15 +242,15 @@ def dr_plan(d):
             "reference-data is tier 2: services load its snapshot at start and keep it. detection-probe is tier 3: it watches, it does not decide. This "
             "finishes the tier assignment left open in [service-decomposition.md](../03-architecture/service-decomposition.md).", "",
             "## Stores", ""]
-    out += table(["Store", "Product", "In the region", "To the second region", "Zone lost", "Region lost", "RPO"],
-                 [(n, s["product"], s["in_region"], s["across"], s["zone_loss"], s["region_failover"], f"{s['rpo_seconds']} s") for n, s in g["stores"].items()])
+    out += table(["Store", "Product in a cloud cell", "Product in Nigeria", "In the region", "To the second region", "Zone lost", "Region lost", "RPO"],
+                 [(n, s["product"], s["product_on_site"], s["in_region"], s["across"], s["zone_loss"], s["region_failover"], f"{s['rpo_seconds']} s") for n, s in g["stores"].items()])
     k = g["stores"]["kafka"]
     out += ["", f"Kafka: {k['brokers']} brokers, two per zone (ESTIMATE). The Kafka design estimated 56 MB/s produced and 169 MB/s written with three copies at the design "
             "peak. AWS recommends about 125 MB/s for three m7g.xlarge brokers with three copies and staying below 80% of it; six give 250 MB/s, 200 MB/s "
             "usable: 3.5 times the peak. Version 4.1 (KRaft; MSK supports it since October 2025); tiered storage keeps the 7 days of retention cheap. This "
             "answers the open points of [kafka-topology.md](../04-events/kafka-topology.md).", "",
             "Neo4j is the one tier-1 dependency without a live copy in the second region: the community edition has none and the enterprise cluster is not "
-            "stretched over 1,100 km. The graph is derived from Kafka, so nothing is lost; until it is restored and replayed (ESTIMATE 45 minutes) "
+            "stretched over two cities. The graph is derived from Kafka, so nothing is lost; until it is restored and replayed (ESTIMATE 45 minutes) "
             "graph-analysis answers with its fallback and decisions are marked degraded.", "",
             "## MirrorMaker 2", ""]
     mm = g["mirrormaker"]
@@ -324,10 +324,11 @@ def runbook(d):
             "replicated stores; Neo4j is restored from the last backup and fraud.transactions.enriched is replayed from the translated offset; analytics restores.",
             f"{n + 2}. **tell**: status page, the issuer, the acquirers (the TTL of {g['dns']['ttl_seconds']} s), the regulator if the outage counts as an incident.", "",
             "Commands, in the order the job runs them (by hand when the job fails):", "", "```",
-            "aws rds failover-global-cluster --global-cluster-identifier fraud-india --target-db-cluster-identifier <hyderabad cluster> --allow-data-loss",
-            "aws elasticache failover-global-replication-group --global-replication-group-id <features> --primary-region ap-south-2 --primary-replication-group-id <hyderabad>",
-            "kubectl --context hyderabad -n fraud-decision scale rollout/rule-engine --replicas=6   # and every tier-1 workload; the HPA keeps them",
-            "aws route53 update-health-check --health-check-id <mumbai> --inverted   # forces the record to Hyderabad when Mumbai half answers",
+            "aws rds failover-global-cluster --global-cluster-identifier fraud-eu --target-db-cluster-identifier <second cluster> --allow-data-loss",
+            "aws elasticache failover-global-replication-group --global-replication-group-id <features> --primary-region eu-west-1 --primary-replication-group-id <second>",
+            "# Nigeria instead of the two lines above: patronictl -c abuja.yml edit-config -s standby_cluster=null --force; redis-cli --cluster call <abuja nodes> CLUSTER FAILOVER TAKEOVER",
+            "kubectl --context second-site -n fraud-decision scale rollout/rule-engine --replicas=6   # and every tier-1 workload; the HPA keeps them",
+            "aws route53 update-health-check --health-check-id <first-site> --inverted   # forces the record to the second site when the first half answers",
             "```", "",
             "## 4. Verification", "",
             "- Payments per second back above 90% of before within 5 minutes (panel Payments per second).",
@@ -388,10 +389,10 @@ def topology(d):
     lines = ["# Deployment topology", "", "Generated by tools/delivery/generate_delivery.py from [regions.yaml](../../configs/delivery/regions.yaml). "
              "Plan: [dr-plan.md](../../docs/13-dr/dr-plan.md).", "", "```mermaid", "flowchart LR"]
     dns = g["dns"]
-    lines.append(f'  C["Acquirers, issuer channels"] -->|"{dns["record"].replace("<cell>", "india")}<br/>Route 53 {dns["routing"]}, TTL {dns["ttl_seconds"]} s"| GW1')
+    lines.append(f'  C["Acquirers, issuer channels"] -->|"{dns["record"].replace("<cell>", "nigeria")}<br/>Route 53 {dns["routing"]}, TTL {dns["ttl_seconds"]} s"| GW1')
     lines.append('  C -.->|"after failover"| GW2')
     for side, key, label in (("1", "primary", "primary, decides"), ("2", "secondary", "warm standby")):
-        r = g["cells"]["india"][key]
+        r = g["cells"]["nigeria"][key]
         lines.append(f'  subgraph R{side}["{r["city"]} {r["region"]}: {label}"]')
         lines.append("    direction TB")
         lines.append(f'    GW{side}["api-gateway<br/>NLB, Envoy + guard"] --> D{side}["Decision path, 3 zones<br/>ingestion, risk-scoring, engines, feature-store"]')
@@ -429,7 +430,7 @@ def failover_diagram(d):
     f = d.regions["failover"]
     lines = ["# Failover of a region", "", "Generated by tools/delivery/generate_delivery.py from [regions.yaml](../../configs/delivery/regions.yaml). "
              "Runbook: [failover-runbook.md](../../docs/13-dr/failover-runbook.md).", "", "```mermaid", "sequenceDiagram",
-             "  participant R53 as Route 53", "  participant J as Failover job", "  participant M as Mumbai", "  participant H as Hyderabad", "  participant C as Clients"]
+             "  participant R53 as Route 53", "  participant J as Failover job", "  participant M as First site (Lagos)", "  participant H as Second site (Abuja)", "  participant C as Clients"]
     t = 0
     for st in f["steps"]:
         t += st["seconds"]

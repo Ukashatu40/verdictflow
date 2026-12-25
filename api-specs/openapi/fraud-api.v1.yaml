@@ -40,7 +40,7 @@ paths:
             examples:
               ecommerce_network_token:
                 summary: Tokenised e-commerce purchase
-                value: {channelReference: PSP-88172, networkToken: tok_9f2c71ab, amount: {amountMinor: '8500000', currency: INR}, channel: CHANNEL_ECOMMERCE, entryMode: ENTRY_MODE_ONLINE, merchant: {merchantId: M-90412, name: ExampleElectronics, mcc: '5732', country: IN, city: Pune}, transactionTime: '2026-11-30T10:15:29Z', market: IN, isCardOnFile: false, deviceFingerprintId: fp-7c2a91, ipAddress: 203.0.113.7}
+                value: {channelReference: PSP-88172, networkToken: tok_9f2c71ab, amount: {amountMinor: '8500000', currency: NGN}, channel: CHANNEL_ECOMMERCE, entryMode: ENTRY_MODE_ONLINE, merchant: {merchantId: M-90412, name: ExampleElectronics, mcc: '5732', country: NG, city: Ikeja}, transactionTime: '2026-11-30T10:15:29Z', market: NG, isCardOnFile: false, deviceFingerprintId: fp-7c2a91, ipAddress: 203.0.113.7}
       responses:
         '200':
           description: Decision returned. Fields with default values are omitted in the JSON.
@@ -88,7 +88,7 @@ paths:
                   value: {transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, decidedAt: '2026-11-30T10:15:30Z'}
                 with_explanation:
                   summary: includeExplanation=true with risk:explain
-                  value: {transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, decidedAt: '2026-11-30T10:15:30Z', explanation: {header: {eventId: 118f7bfc3b9f9f9418ce3b61e2c27f53, eventType: risk_decision_made, occurredAt: '2026-11-30T10:15:30Z', producer: risk-scoring, producerVersion: 0.1.0, traceId: 4bf92f3577b34da6a3ce929d0e0e4736, correlationId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, market: IN}, transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, cardNumberHash: cc1881fa81ac3492474b10407703190689aec0021501ccf05fdc7bf2c0158bf2, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, strategy: AGGREGATION_STRATEGY_WEIGHTED_LINEAR, contributions: [{engine: ENGINE_RULES, score: 520, weight: 0.4, weightedContribution: 208, available: true}, {engine: ENGINE_ML, score: 640, weight: 0.3, weightedContribution: 192, available: true}, {engine: ENGINE_GRAPH, score: 760, weight: 0.3, weightedContribution: 228, available: true}], reasonCodes: [VELOCITY_BURST, NEW_DEVICE_HIGH_AMOUNT, DEVICE_LINKED_TO_FRAUD], thresholdProfileId: IN-ECOM-PLATINUM-v3, market: IN, channel: CHANNEL_ECOMMERCE, cardProduct: PLATINUM, triggeredRules: [{ruleId: VEL-001, ruleVersion: 3, ruleName: More than 5 transactions in 10 minutes, triggered: true, severity: SEVERITY_HIGH, action: RULE_ACTION_TYPE_SCORE_ADJUST, scoreDelta: 250, matchedValues: {txn_count_10m: '6'}, evalMicros: 310}, {ruleId: DEV-001, ruleVersion: 2, ruleName: New device with amount far above average, triggered: true, severity: SEVERITY_HIGH, action: RULE_ACTION_TYPE_STEP_UP_AUTH, scoreDelta: 270, matchedValues: {is_new_device: 'true', amount_zscore_90d: '4.8'}, evalMicros: 280}], topFeatures: [{featureName: amount_zscore_90d, featureValue: '4.8', contribution: 0.21}, {featureName: is_new_device, featureValue: 'true', contribution: 0.17}, {featureName: txn_count_10m, featureValue: '6', contribution: 0.14}, {featureName: is_vpn, featureValue: 'true', contribution: 0.08}, {featureName: mcc_first_time, featureValue: 'true', contribution: 0.05}], graphRelationships: [{fromType: Card, relationship: SHARED_DEVICE, toType: Card, toRefHash: 3958135e8f64bb1de2d30a1737a1150a680901df05490bc022679bcb80c7d406}], hopsToKnownFraud: 2, communitySuspicionScore: 0.71, modelVersion: '12', ruleSetVersion: 2026-11-29.4, decisionLatencyMicros: 41000, decidedAt: '2026-11-30T10:15:30Z', explanationText: 'Score 628 of 1000, manual review. Weighted linear: rules 520 (weight 0.40), ML 640 (0.30), graph 760 (0.30). Rules VEL-001 and DEV-001 triggered. Top ML features: amount_zscore_90d, is_new_device, txn_count_10m. The card is two hops from a confirmed-fraud card through a shared device.'}}
+                  value: {transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, decidedAt: '2026-11-30T10:15:30Z', explanation: {header: {eventId: 118f7bfc3b9f9f9418ce3b61e2c27f53, eventType: risk_decision_made, occurredAt: '2026-11-30T10:15:30Z', producer: risk-scoring, producerVersion: 0.1.0, traceId: 4bf92f3577b34da6a3ce929d0e0e4736, correlationId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, market: NG}, transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, cardNumberHash: cc1881fa81ac3492474b10407703190689aec0021501ccf05fdc7bf2c0158bf2, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, strategy: AGGREGATION_STRATEGY_WEIGHTED_LINEAR, contributions: [{engine: ENGINE_RULES, score: 520, weight: 0.4, weightedContribution: 208, available: true}, {engine: ENGINE_ML, score: 640, weight: 0.3, weightedContribution: 192, available: true}, {engine: ENGINE_GRAPH, score: 760, weight: 0.3, weightedContribution: 228, available: true}], reasonCodes: [VELOCITY_BURST, NEW_DEVICE_HIGH_AMOUNT, DEVICE_LINKED_TO_FRAUD], thresholdProfileId: IN-ECOM-PLATINUM-v3, market: NG, channel: CHANNEL_ECOMMERCE, cardProduct: PLATINUM, triggeredRules: [{ruleId: VEL-001, ruleVersion: 3, ruleName: More than 5 transactions in 10 minutes, triggered: true, severity: SEVERITY_HIGH, action: RULE_ACTION_TYPE_SCORE_ADJUST, scoreDelta: 250, matchedValues: {txn_count_10m: '6'}, evalMicros: 310}, {ruleId: DEV-001, ruleVersion: 2, ruleName: New device with amount far above average, triggered: true, severity: SEVERITY_HIGH, action: RULE_ACTION_TYPE_STEP_UP_AUTH, scoreDelta: 270, matchedValues: {is_new_device: 'true', amount_zscore_90d: '4.8'}, evalMicros: 280}], topFeatures: [{featureName: amount_zscore_90d, featureValue: '4.8', contribution: 0.21}, {featureName: is_new_device, featureValue: 'true', contribution: 0.17}, {featureName: txn_count_10m, featureValue: '6', contribution: 0.14}, {featureName: is_vpn, featureValue: 'true', contribution: 0.08}, {featureName: mcc_first_time, featureValue: 'true', contribution: 0.05}], graphRelationships: [{fromType: Card, relationship: SHARED_DEVICE, toType: Card, toRefHash: 3958135e8f64bb1de2d30a1737a1150a680901df05490bc022679bcb80c7d406}], hopsToKnownFraud: 2, communitySuspicionScore: 0.71, modelVersion: '12', ruleSetVersion: 2026-11-29.4, decisionLatencyMicros: 41000, decidedAt: '2026-11-30T10:15:30Z', explanationText: 'Score 628 of 1000, manual review. Weighted linear: rules 520 (weight 0.40), ML 640 (0.30), graph 760 (0.30). Rules VEL-001 and DEV-001 triggered. Top ML features: amount_zscore_90d, is_new_device, txn_count_10m. The card is two hops from a confirmed-fraud card through a shared device.'}}
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/PermissionDenied'}
@@ -124,7 +124,7 @@ paths:
               schema: {$ref: '#/components/schemas/ListCasesResponse'}
               examples:
                 page:
-                  value: {cases: [{caseId: CASE-10031, status: CASE_STATUS_ASSIGNED, priority: CASE_PRIORITY_HIGH, assigneeId: u-3310, transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, cardMasked: 524181******4417, amount: {amountMinor: '8500000', currency: INR}, merchantName: ExampleElectronics, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, createdAt: '2026-11-30T10:15:30Z', slaDueAt: '2026-11-30T14:15:30Z', version: '3'}], nextPageToken: eyJvIjo1MH0}
+                  value: {cases: [{caseId: CASE-10031, status: CASE_STATUS_ASSIGNED, priority: CASE_PRIORITY_HIGH, assigneeId: u-3310, transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, cardMasked: 524181******4417, amount: {amountMinor: '8500000', currency: NGN}, merchantName: ExampleElectronics, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, createdAt: '2026-11-30T10:15:30Z', slaDueAt: '2026-11-30T14:15:30Z', version: '3'}], nextPageToken: eyJvIjo1MH0}
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/PermissionDenied'}
@@ -162,7 +162,7 @@ paths:
               schema: {$ref: '#/components/schemas/DecideCaseResponse'}
               examples:
                 resolved:
-                  value: {case: {caseId: CASE-10031, status: CASE_STATUS_RESOLVED, priority: CASE_PRIORITY_HIGH, assigneeId: u-3310, transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, cardMasked: 524181******4417, amount: {amountMinor: '8500000', currency: INR}, merchantName: ExampleElectronics, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, createdAt: '2026-11-30T10:15:30Z', slaDueAt: '2026-11-30T14:15:30Z', version: '4', disposition: CASE_DISPOSITION_FALSE_POSITIVE}}
+                  value: {case: {caseId: CASE-10031, status: CASE_STATUS_RESOLVED, priority: CASE_PRIORITY_HIGH, assigneeId: u-3310, transactionId: 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e, cardMasked: 524181******4417, amount: {amountMinor: '8500000', currency: NGN}, merchantName: ExampleElectronics, riskScore: 628, action: DECISION_ACTION_MANUAL_REVIEW, createdAt: '2026-11-30T10:15:30Z', slaDueAt: '2026-11-30T14:15:30Z', version: '4', disposition: CASE_DISPOSITION_FALSE_POSITIVE}}
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/PermissionDenied'}
@@ -266,7 +266,7 @@ paths:
               schema: {$ref: '#/components/schemas/GetDashboardMetricsResponse'}
               examples:
                 fraud_statistics:
-                  value: {view: DASHBOARD_VIEW_FRAUD_STATISTICS, asOf: '2026-11-30T10:15:30Z', fraudStatistics: {buckets: [{bucketStart: '2026-11-30T09:00:00Z', market: IN, channel: CHANNEL_ECOMMERCE, processed: '41800', approved: '40950', stepUp: '610', manualReview: '95', declined: '145'}, {bucketStart: '2026-11-30T10:00:00Z', market: IN, channel: CHANNEL_ECOMMERCE, processed: '43120', approved: '42210', stepUp: '640', manualReview: '102', declined: '168'}]}}
+                  value: {view: DASHBOARD_VIEW_FRAUD_STATISTICS, asOf: '2026-11-30T10:15:30Z', fraudStatistics: {buckets: [{bucketStart: '2026-11-30T09:00:00Z', market: NG, channel: CHANNEL_ECOMMERCE, processed: '41800', approved: '40950', stepUp: '610', manualReview: '95', declined: '145'}, {bucketStart: '2026-11-30T10:00:00Z', market: NG, channel: CHANNEL_ECOMMERCE, processed: '43120', approved: '42210', stepUp: '640', manualReview: '102', declined: '168'}]}}
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/PermissionDenied'}
@@ -455,6 +455,8 @@ components:
         upi: {$ref: '#/components/schemas/UpiPayload'}
         shippingAddress: {$ref: '#/components/schemas/PostalAddress', description: '[PII] online orders with delivery; hashed and discarded like the IP address'}
         paymentAccountReference: {type: string, description: '[PSEUDONYM]'}
+        transfer: {$ref: '#/components/schemas/TransferPayload', description: bank transfer and USSD}
+        agent: {$ref: '#/components/schemas/AgentPayload', description: cash at an agent}
       required: [channelReference, amount, channel, merchant, transactionTime, market]
       oneOf: [{required: [networkToken]}, {required: [pan]}]
       x-proto-message: fraud.services.v1.SubmitTransactionRequest
@@ -474,6 +476,13 @@ components:
         comment: {type: string}
       required: [definition]
       x-proto-message: fraud.services.v1.CreateRuleRequest
+    AgentPayload:
+      type: object
+      properties:
+        agentId: {type: string}
+        terminalLatitude: {type: number, format: double, description: 'Position of the terminal, read when the payment starts. Compared with its registered place, then dropped.'}
+        terminalLongitude: {type: number, format: double}
+      x-proto-message: fraud.services.v1.AgentPayload
     BacklogRow:
       type: object
       properties:
@@ -499,12 +508,22 @@ components:
         slaDueAt: {type: string, format: date-time}
         disposition: {$ref: '#/components/schemas/CaseDisposition'}
         version: {type: string, format: int64, description: for optimistic concurrency}
+        deadlines: {type: array, items: {$ref: '#/components/schemas/CaseDeadline'}, description: transfers only (configs/case-management/deadlines.yaml)}
       x-proto-message: fraud.services.v1.Case
     CaseBacklog:
       type: object
       properties:
         rows: {type: array, items: {$ref: '#/components/schemas/BacklogRow'}}
       x-proto-message: fraud.services.v1.CaseBacklog
+    CaseDeadline:
+      type: object
+      description: A date that a law or a rule sets for this case.
+      properties:
+        id: {type: string}
+        what: {type: string}
+        dueAt: {type: string, format: date-time}
+        source: {type: string, description: the text that sets it}
+      x-proto-message: fraud.services.v1.CaseDeadline
     EngineContribution:
       type: object
       properties:
@@ -579,10 +598,10 @@ components:
       x-proto-message: fraud.services.v1.ModelStat
     Money:
       type: object
-      description: Money in minor units (for example paise) to avoid floating point errors.
+      description: Money in minor units (for example kobo) to avoid floating point errors.
       properties:
         amountMinor: {type: string, format: int64}
-        currency: {type: string, description: 'ISO 4217, for example INR'}
+        currency: {type: string, description: 'ISO 4217, for example NGN'}
       x-proto-message: fraud.common.v1.Money
     PostalAddress:
       type: object
@@ -707,6 +726,14 @@ components:
         templateName: {type: string}
         matchConfidence: {type: number, format: double}
       x-proto-message: fraud.events.v1.TopologyMatch
+    TransferPayload:
+      type: object
+      description: Accounts are named by tokens that the bank issues. An account number (ten digits) is refused, so it can never be  stored here by mistake.
+      properties:
+        payerAccountToken: {type: string, description: '[PII]'}
+        beneficiaryAccountToken: {type: string, description: '[PII]'}
+        beneficiaryBank: {type: string, description: code of the receiving bank}
+      x-proto-message: fraud.services.v1.TransferPayload
     UpiPayload:
       type: object
       description: Raw VPAs as sent by the client; they are hashed on receipt and never stored in clear.
@@ -733,7 +760,7 @@ components:
       x-proto-enum: fraud.services.v1.CaseStatus
     Channel:
       type: string
-      enum: [CHANNEL_POS, CHANNEL_ECOMMERCE, CHANNEL_MOBILE_WALLET, CHANNEL_ATM, CHANNEL_UPI]
+      enum: [CHANNEL_POS, CHANNEL_ECOMMERCE, CHANNEL_MOBILE_WALLET, CHANNEL_ATM, CHANNEL_UPI, CHANNEL_BANK_TRANSFER, CHANNEL_USSD, CHANNEL_AGENT_POS]
       x-proto-enum: fraud.common.v1.Channel
     DashboardView:
       type: string

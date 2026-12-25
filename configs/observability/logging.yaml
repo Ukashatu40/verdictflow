@@ -48,13 +48,13 @@ optional:
   - {name: fraud.rate_tier, type: keyword, meaning: "tier of the rate limit that refused"}
   - {name: fraud.account, type: keyword, meaning: "caller from the token: an API client or the login of an employee, never a cardholder; PCI DSS 10.2 wants the user in audit logs"}
 
-# Never in a log line, in any field [PCI DSS 3.3, 3.4; DPDP Act; GDPR art. 5]. The services do not log them, and the masks below
+# Never in a log line, in any field [PCI DSS 3.3, 3.4; Nigeria Data Protection Act 2023; GDPR art. 5]. The services do not log them, and the masks below
 # catch what slips through: first in the formatter of the service, again in Fluent Bit for every other source.
 forbidden:
   - {what: "card number (PAN)", why: "PCI DSS 3.4: unreadable wherever stored. Our hash (card_number_hash) is allowed"}
   - {what: "card verification code, PIN, track data", why: "PCI DSS 3.3: never stored after authorisation. Not in our API at all"}
   - {what: "name, e-mail, phone, postal address", why: "personal data; the case tool shows them to analysts, logs do not need them"}
-  - {what: "Aadhaar number, income tax PAN", why: "personal identifiers in India"}
+  - {what: "BVN, NIN, account number", why: "identify a person in Nigeria. The platform never asks for a BVN or NIN, and takes a token instead of an account number"}
   - {what: "IP address of a customer, in full", why: "personal data under GDPR; the last part is masked"}
   - {what: "tokens, keys, passwords", why: "a log is read by more people than the vault"}
 
@@ -62,14 +62,14 @@ forbidden:
 masks:
   - {id: card-number, finds: "13 to 19 digits, also with spaces or dashes, that pass the Luhn check", becomes: "[card]", check: luhn,
      pattern: '(?<![0-9])[0-9](?:[ -]?[0-9]){12,18}(?![0-9])'}
-  - {id: aadhaar, finds: "12 digits in groups of 4 that pass the Verhoeff check", becomes: "[aadhaar]", check: verhoeff,
-     pattern: '(?<![0-9])[2-9][0-9]{3}[ -]?[0-9]{4}[ -]?[0-9]{4}(?![0-9])'}
-  - {id: tax-pan, finds: "Indian income tax PAN: 5 letters, 4 digits, 1 letter", becomes: "[tax-id]", check: none,
-     pattern: '(?<![A-Za-z0-9])[A-Z]{3}[ABCFGHLJPT][A-Z][0-9]{4}[A-Z](?![A-Za-z0-9])'}
+  - {id: national-id, finds: "11 digits after the word BVN or NIN", becomes: "\\1 [national-id]", check: none,
+     pattern: '(?i)\b(bvn|nin)\b[ .:=#-]{0,4}(?:no|number)?[ .:=#-]{0,4}[0-9]{11}(?![0-9])'}
+  - {id: account, finds: "10 digits after the word account, acct or NUBAN", becomes: "\\1 [account]", check: none,
+     pattern: '(?i)\b(account|acct|nuban)\b[ .:=#-]{0,4}(?:no|number)?[ .:=#-]{0,4}[0-9]{10}(?![0-9])'}
   - {id: email, finds: "e-mail address", becomes: "[email]", check: none,
      pattern: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'}
-  - {id: phone, finds: "Indian mobile number with +91 or 0091", becomes: "[phone]", check: none,
-     pattern: '(?:\+|00)91[ -]?[6-9][0-9]{4}[ -]?[0-9]{5}(?![0-9])'}
+  - {id: phone, finds: "Nigerian mobile number, with +234, 234 or 0", becomes: "[phone]", check: none,
+     pattern: '(?<![0-9])(?:\+?234[ -]?|0)[789][01][0-9][ -]?[0-9]{3}[ -]?[0-9]{4}(?![0-9])'}
   - {id: token, finds: "JWT or bearer token", becomes: "[token]", check: none,
      pattern: '(?:eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]*|(?i:bearer)\s+[A-Za-z0-9._~+/-]{10,}=*)'}
   - {id: secret, finds: "password, secret or key given as name=value", becomes: "\\1=[secret]", check: none,
@@ -84,11 +84,13 @@ mask_tests:
   - {in: "card 5500005555555559 ok", out: "card [card] ok"}
   - {in: "amount 4111111111111112 is no card", out: "amount 4111111111111112 is no card"} # fails Luhn: an amount or an id stays
   - {in: "event 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e", out: "event 7d2f4c0e-3b1a-4f7e-9c55-1d0a2b3c4d5e"}
-  - {in: "aadhaar 2341 2341 2346", out: "aadhaar [aadhaar]"}
-  - {in: "number 2341 2341 2345", out: "number 2341 2341 2345"} # fails Verhoeff
-  - {in: "tax ABCPE1234F", out: "tax [tax-id]"}
+  - {in: "BVN: 22200000001 checked", out: "BVN [national-id] checked"}
+  - {in: "count 22200000001 stays", out: "count 22200000001 stays"} # neither number has a check digit, so only the name before it gives it away
+  - {in: "nin=12345678901", out: "nin [national-id]"}
+  - {in: "account no. 0000000001 refused", out: "account [account] refused"}
+  - {in: "account 7 of 10", out: "account 7 of 10"}
   - {in: "mail a.b@example.com", out: "mail [email]"}
-  - {in: "call +91 98765 43210", out: "call [phone]"}
+  - {in: "call +234 803 000 0000", out: "call [phone]"}
   - {in: "auth Bearer abcdefghijklmnop", out: "auth [token]"}
   - {in: "jwt eyJhbGciOi.eyJzdWIiOi.c2lnbmF0dXJl", out: "jwt [token]"}
   - {in: "password=hunter2 next", out: "password=[secret] next"}
@@ -96,7 +98,7 @@ mask_tests:
   - {in: "version 1.2.3.4.5 stays", out: "version 1.2.3.4.5 stays"}
   - {in: "ref 12345678901234567890 stays", out: "ref 12345678901234567890 stays"} # 20 digits: no card
   - {in: "API_KEY: abc123", out: "API_KEY=[secret]"}
-  - {in: "to 0091-98765-43210.", out: "to [phone]."}
+  - {in: "to 08030000000.", out: "to [phone]."}
 
 # What each level means. A level is a promise to the reader [runbooks of the monitoring design rely on it].
 levels:
@@ -122,12 +124,12 @@ shipping:
   security_containers: [envoy, istio-proxy, gateway-guard, vault] # their lines go to the security data stream, which the security team reads
   throttle_lines_per_s: 1000
   buffer_gb: 2
-  store: "Elasticsearch, one data stream per service, in the region of the cell (India: Mumbai, copy in Hyderabad). Kibana to read"
+  store: "Elasticsearch, one data stream per service, in the region of the cell (Nigeria: Lagos, copy in Abuja). Kibana to read"
   why_not_from_the_service: "a service that sends its logs itself loses them when it crashes; a file on the node survives the crash"
 
-# Agrees with docs/10-security/compliance.md: 12 months, 3 months online [PCI DSS 10.5.1]; at least 180 days in India [CERT-In 2022].
+# Agrees with docs/10-security/compliance.md: 12 months, 3 months online [PCI DSS 10.5.1].
 retention:
-  - {class: application, what: "logs of the services", hot_days: 7, online_days: 90, kept_days: 365, basis: "PCI DSS 10.5.1: 12 months, 3 months at hand; CERT-In: 180 days in India"}
+  - {class: application, what: "logs of the services", hot_days: 7, online_days: 90, kept_days: 365, basis: "PCI DSS 10.5.1: 12 months, 3 months at hand"}
   - {class: security, what: "gateway access log, refusals, Vault audit, Kubernetes audit", hot_days: 7, online_days: 90, kept_days: 365, basis: "same; the security team reads them during an incident"}
   - {class: debug, what: "lines at DEBUG, only outside production", hot_days: 3, online_days: 3, kept_days: 3, basis: "ASSUMED: needed only while a defect is looked at"}
   # The audit trail is not a log: 7 years in audit-compliance (ADR-009). Traces: see tracing.yaml.

@@ -11,6 +11,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.google.protobuf.DebugFormat;
 import io.verdictflow.card.CardIdentity;
+import io.verdictflow.common.v1.Channel;
 import io.verdictflow.common.v1.DecisionAction;
 import io.verdictflow.common.v1.DeviceEnrichment;
 import io.verdictflow.common.v1.EnrichedTransaction;
@@ -33,6 +34,7 @@ import io.verdictflow.ingestion.application.Validator;
 import io.verdictflow.services.v1.SubmitTransactionRequest;
 import io.verdictflow.services.v1.SubmitTransactionResponse;
 import io.verdictflow.services.v1.TransactionIngestionServiceGrpc;
+import io.verdictflow.services.v1.TransferPayload;
 import io.grpc.Metadata;
 import io.grpc.inprocess.InProcessChannelBuilder;
 import io.grpc.inprocess.InProcessServerBuilder;
@@ -56,25 +58,10 @@ class SubmitTransactionTest {
     private Enrichment enrichment = new NoAnswers();
     private Function<EnrichedTransaction, Optional<RiskDecision>> scoring = tx -> Optional.of(decision(tx, DecisionAction.DECISION_ACTION_AUTO_APPROVE, 120));
 
-    private static class NoAnswers implements Enrichment {
-        @Override
-        public Optional<ProfileSummary> profile(String cardRef) {
-            return Optional.empty();
-        }
-
+    private static class NoAnswers extends NoLookups {
         @Override
         public Optional<DeviceEnrichment> device(String fingerprintId, String ipAddress) {
             throw new IllegalStateException("the provider is down");
-        }
-
-        @Override
-        public Optional<IpEnrichment> location(String ipAddress) {
-            return Optional.empty();
-        }
-
-        @Override
-        public Optional<Money> inBaseCurrency(Money amount) {
-            return Optional.empty();
         }
     }
 
@@ -94,7 +81,7 @@ class SubmitTransactionTest {
 
     private SubmitTransaction service() {
         Path configs = Path.of(System.getProperty("repo.root"), "configs");
-        return new SubmitTransaction(new Validator(Cells.markets(configs, "IN")), new Protection(keys(1), keys(9)), new NoLedger(), enrichment, tx -> {
+        return new SubmitTransaction(new Validator(Cells.markets(configs, "NG")), new Protection(keys(1), keys(9)), new NoLedger(), enrichment, tx -> {
             scored = tx;
             return scoring.apply(tx);
         }, new MicrometerSubmissionObserver(metrics), Executors.newVirtualThreadPerTaskExecutor(), Clock.fixed(NOW, ZoneOffset.UTC));
@@ -133,7 +120,7 @@ class SubmitTransactionTest {
     @Test
     void whatIsNotAllowedIsRefusedBeforeItIsStored() {
         refused(TOKENS_ONLY, r -> r, "only send network tokens");
-        refused(new Client("x", Set.of(), Set.of("IN")), r -> r.setNetworkToken(Payments.TOKEN), "scope");
+        refused(new Client("x", Set.of(), Set.of("NG")), r -> r.setNetworkToken(Payments.TOKEN), "scope");
         refused(TOKENS_ONLY, r -> r.setNetworkToken(Payments.TOKEN).setMarket("DE"), "not registered");
         refused(ACQUIRER, r -> r.setMarket("DE"), "another region");
     }
@@ -143,13 +130,39 @@ class SubmitTransactionTest {
         refused(ACQUIRER, r -> r.setPan("4111111111111112"), "card is missing or not valid");
         refused(ACQUIRER, SubmitTransactionRequest.Builder::clearCard, "card");
         refused(ACQUIRER, r -> r.setChannelReference("a b"), "channel_reference");
-        refused(ACQUIRER, r -> r.setAmount(Money.newBuilder().setCurrency("INR")), "amount");
+        refused(ACQUIRER, r -> r.setAmount(Money.newBuilder().setCurrency("NGN")), "amount");
         refused(ACQUIRER, SubmitTransactionRequest.Builder::clearChannel, "channel");
         refused(ACQUIRER, SubmitTransactionRequest.Builder::clearMerchant, "merchant");
         refused(ACQUIRER, SubmitTransactionRequest.Builder::clearTransactionTime, "transaction_time");
         refused(ACQUIRER, r -> r.setIpAddress("example.org"), "ip_address");
         refused(ACQUIRER, r -> r.setPaymentAccountReference("x"), "payment_account_reference");
         refused(ACQUIRER, r -> r.setDeviceFingerprintId("x".repeat(257)), "device_fingerprint_id");
+    }
+
+    @Test
+    void aTransferNeedsNoCardAndNoTokenIsStoredAsItCame() {
+        service().submit(transfer().build(), ACQUIRER);
+        var core = scored.getCore();
+        assertThat(core.getTransfer().getPayerAccountHash()).isNotEmpty().isNotEqualTo(core.getTransfer().getBeneficiaryAccountHash());
+        assertThat(core.getCardNumberHash()).as("the payer takes the place of the card").isNotEmpty();
+        assertThat(core.getCardBin() + core.getCardLast4()).isEmpty();
+        assertThat(scored.toString()).doesNotContain("tok-payer").doesNotContain("tok-beneficiary");
+        String payer = core.getCardNumberHash();
+        service().submit(transfer().setChannelReference("r-2").build(), ACQUIRER);
+        assertThat(scored.getCore().getCardNumberHash()).as("the same payer is recognised").isEqualTo(payer);
+    }
+
+    @Test
+    void anAccountNumberIsRefusedAndNotRepeated() {
+        assertThatThrownBy(() -> service().submit(transfer().setTransfer(TransferPayload.newBuilder().setPayerAccountToken("0000000001").setBeneficiaryAccountToken("tok-beneficiary-0001")).build(), ACQUIRER))
+                .hasMessageContaining("payer_account_token").hasMessageNotContaining("0000000001");
+        refused(ACQUIRER, r -> r.setChannel(Channel.CHANNEL_BANK_TRANSFER), "transfer");
+        refused(ACQUIRER, r -> r.setChannel(Channel.CHANNEL_AGENT_POS), "agent");
+    }
+
+    private static SubmitTransactionRequest.Builder transfer() {
+        return order("r-1").clearCard().clearUpi().setChannel(Channel.CHANNEL_BANK_TRANSFER)
+                .setTransfer(TransferPayload.newBuilder().setPayerAccountToken("tok-payer-0000001").setBeneficiaryAccountToken("tok-beneficiary-0001").setBeneficiaryBank("BANK-A"));
     }
 
     @Test
@@ -190,7 +203,7 @@ class SubmitTransactionTest {
 
     private static Metadata headers(String scopes) {
         Metadata m = new Metadata();
-        Map.of("x-jwt-client-id", "shop-1", "x-jwt-scope", scopes, "x-jwt-markets", "IN").forEach((k, v) -> m.put(Metadata.Key.of(k, Metadata.ASCII_STRING_MARSHALLER), v));
+        Map.of("x-jwt-client-id", "shop-1", "x-jwt-scope", scopes, "x-jwt-markets", "NG").forEach((k, v) -> m.put(Metadata.Key.of(k, Metadata.ASCII_STRING_MARSHALLER), v));
         return m;
     }
 }

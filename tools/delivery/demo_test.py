@@ -13,7 +13,8 @@ import urllib.error
 import urllib.request
 
 READY_S, MEMORY_MB, DECISION_S = 180, 450, 2.0
-EXPECTED = {"ordinary": "AUTO_APPROVE", "new-phone": "MANUAL_REVIEW", "account-takeover": "AUTO_DECLINE", "card-testing": "AUTO_DECLINE"}
+EXPECTED = {"ordinary": "AUTO_APPROVE", "savings-group": "AUTO_APPROVE", "new-phone": "MANUAL_REVIEW", "sim-swap": "AUTO_DECLINE", "transfer-scam": "STEP_UP_AUTH", "mule-account": "AUTO_DECLINE",
+            "ussd-night": "AUTO_DECLINE", "pos-agent": "AUTO_DECLINE", "account-takeover": "AUTO_DECLINE", "card-testing": "AUTO_DECLINE"}
 
 args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("--image", required=True)

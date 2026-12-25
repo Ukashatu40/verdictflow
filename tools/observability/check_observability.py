@@ -2,7 +2,7 @@
 
 - The SLA numbers per service are those of the service levels (docs/03-architecture/sla.md), and so are the budgets and the budget policy.
 - Every objective names a recording rule and an alert of the monitoring design that exist; the latency limits are those of the alert.
-- Log retention meets the security design (12 months, 3 months online; 180 days for CERT-In).
+- Log retention meets the security design (12 months, 3 months online).
 - The reference masks pass every mask test; no forbidden attribute of the agent is kept in traces.
 - Span attributes are those of SpanAttributes.java; each is set by the services that the standard names.
 - The tail sampler keeps only known attributes and values; its memory holds the design peak; the slow limit is the p95 target.
@@ -115,8 +115,6 @@ def check_logging(o, c):
             continue
         if r["kept_days"] < 365 or r["online_days"] < 90:
             errors.append(f"retention {r['class']}: {r['online_days']} days online, {r['kept_days']} kept; PCI DSS 10.5.1 asks 90 and 365")
-        if r["kept_days"] < 180:
-            errors.append(f"retention {r['class']}: below the 180 days of CERT-In")
         if not r["hot_days"] <= r["online_days"] <= r["kept_days"]:
             errors.append(f"retention {r['class']}: the phases are not in order")
     for p in lg["per_transaction"]:

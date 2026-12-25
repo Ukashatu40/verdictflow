@@ -226,7 +226,7 @@ def data_findings(m):
         if not s.get("url", "").startswith("https://") or not s.get("read"):
             errors.append(f"sources: {name} has no address or no date")
     text = open("configs/security/data-protection.yaml").read()
-    for ref in re.findall(r"\[(rbi-\w+|gdpr-\d+|edpb-\w+|fiu|dpdp)[^\]]*\]", text):
+    for ref in re.findall(r"\[(cbn-\w+|gdpr-\d+|edpb-\w+)[^\]]*\]", text):
         if ref not in d["sources"]:
             errors.append(f"sources: {ref} is not listed")
     for r in d["retention"]:

@@ -33,17 +33,17 @@ final class Sample {
     private Sample() {}
 
     static EnrichedTransaction.Builder transaction() {
-        // 14:30 in India
+        // 10:00 in Nigeria
         Timestamp time = Timestamp.newBuilder().setSeconds(Instant.parse("2026-12-28T09:00:00Z").getEpochSecond()).build();
         return EnrichedTransaction.newBuilder()
                 .setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash("card-1").setChannel(Channel.CHANNEL_ECOMMERCE).setEntryMode(EntryMode.ENTRY_MODE_ONLINE)
-                        .setMarket("IN").setTransactionTime(time).setReceivedAt(time).setDeviceFingerprintHash("dev-1")
-                        .setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setMcc("5411").setCountry("IN")))
-                .setProfile(ProfileSummary.newBuilder().setHomeCountry("IN").setAvgAmount90DMinor(180_000).setStddevAmount90DMinor(140_000).addAllUsualHours(List.of(9, 14, 19)).setCardAgeDays(410))
+                        .setMarket("NG").setTransactionTime(time).setReceivedAt(time).setDeviceFingerprintHash("dev-1")
+                        .setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setMcc("5411").setCountry("NG")))
+                .setProfile(ProfileSummary.newBuilder().setHomeCountry("NG").setAvgAmount90DMinor(1_800_000).setStddevAmount90DMinor(1_400_000).addAllUsualHours(List.of(9, 14, 19)).setCardAgeDays(410))
                 .setDevice(DeviceEnrichment.newBuilder().setFingerprintMatchScore(0.98f).setBrowser("Chrome"))
-                .setIp(IpEnrichment.newBuilder().setIpHash("ip-1").setCountry("IN"))
-                .setCard(CardEnrichment.newBuilder().setProductType("PLATINUM").setNetwork("RUPAY").setIssuingCountry("IN"))
-                .setBaseAmount(Money.newBuilder().setAmountMinor(200_000).setCurrency("INR"));
+                .setIp(IpEnrichment.newBuilder().setIpHash("ip-1").setCountry("NG"))
+                .setCard(CardEnrichment.newBuilder().setProductType("PLATINUM").setNetwork("VERVE").setIssuingCountry("NG"))
+                .setBaseAmount(Money.newBuilder().setAmountMinor(2_000_000).setCurrency("NGN"));
     }
 
     static Map<String, Object> features() {
@@ -51,10 +51,10 @@ final class Sample {
         for (var x : REGISTRY.features()) {
             f.put(x.name(), 1.0);
         }
-        f.put("amount_sum_24h", 2000.0);
-        f.put("amount_min_24h", 2000.0);
+        f.put("amount_sum_24h", 20_000.0);
+        f.put("amount_min_24h", 20_000.0);
         f.put("cash_like_sum_24h", 0.0);
-        f.put("prev_present_country", "IN");
+        f.put("prev_present_country", "NG");
         f.put("prev_present_age_s", 7200.0);
         f.put("is_new_country", false);
         f.put("is_new_mcc", false);

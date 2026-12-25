@@ -1,14 +1,17 @@
 # Where the platform runs and how it survives the loss of a zone or a region.
-# One cell per jurisdiction (ADR-019): each cell is a complete installation with two regions of its own jurisdiction.
+# One cell per jurisdiction (ADR-019): each cell is a complete installation with two sites of its own jurisdiction.
+# The products of the stores are those of a cloud cell. The Nigerian cell runs what product_on_site says; the promises (RPO, RTO)
+# are the same and the times are ASSUMED to be equal until a game day has measured them.
 # Facts of AWS marked [AWS] are from the AWS documentation, read 2026-12-21 (links in docs/13-dr/dr-plan.md).
 # Times marked ESTIMATE are sums of those facts and of our own settings; none was measured in a real region.
 version: 1
 
 cells:
-  india:
-    markets: [IN]
-    primary: { region: ap-south-1, city: Mumbai, zones: 3 }
-    secondary: { region: ap-south-2, city: Hyderabad, zones: 3 } # not Singapore: RBI storage in India (ADR-019, inconsistency E5)
+  nigeria: # data of payments in Nigeria stays there (ADR-019), so both sites are data centres in the country, not cloud regions
+    markets: [NG]
+    hosting: on-site # Kubernetes and the databases are run by us: product_on_site below
+    primary: { region: ng-lagos-1, city: Lagos, zones: 3 } # ASSUMED: three halls with separate power
+    secondary: { region: ng-abuja-1, city: Abuja, zones: 3 }
     share_of_volume: 1.0 # the design peak of 3,000 TPS belongs to this cell
   singapore:
     markets: [SG, MY, TH, ID, PH, VN]
@@ -33,6 +36,7 @@ standby:
 stores:
   postgres:
     product: Aurora PostgreSQL with Global Database
+    product_on_site: "PostgreSQL 18 with Patroni: 3 synchronous copies in 3 zones, asynchronous stream to the second site"
     in_region: "synchronous: 6 copies in 3 zones, a write needs 4 [AWS]"
     across: "asynchronous storage replication, lag typically below 1 s [AWS]; managed RPO stops writes when the lag exceeds 20 s"
     zone_loss: "automatic, no failover of the region"
@@ -41,6 +45,7 @@ stores:
     tier: 1
   redis-features:
     product: ElastiCache (Valkey) cluster mode with Global Datastore
+    product_on_site: "Redis in cluster mode, a replica per shard at the second site"
     in_region: "asynchronous replica in another zone, automatic failover in the region"
     across: "asynchronous, typically below 1 s [AWS]"
     zone_loss: "replica promoted in the region"
@@ -49,6 +54,7 @@ stores:
     tier: 1
   redis-gateway:
     product: ElastiCache (Valkey) cluster mode with Global Datastore
+    product_on_site: "Redis in cluster mode, a replica per shard at the second site"
     in_region: "asynchronous replica in another zone"
     across: "asynchronous, typically below 1 s [AWS]"
     zone_loss: "replica promoted in the region"
@@ -57,6 +63,7 @@ stores:
     tier: 1
   kafka:
     product: Amazon MSK, Apache Kafka 4.1 (KRaft), tiered storage
+    product_on_site: "Apache Kafka 4.1 (KRaft) on own nodes"
     brokers: 6 # 2 per zone, kafka.m7g.xlarge (ESTIMATE below)
     in_region: "replication factor 3 over 3 zones, min.insync.replicas 2, acks=all: synchronous"
     across: "MirrorMaker 2 to the second region, same topic names, consumer offsets translated (below)"
@@ -66,6 +73,7 @@ stores:
     tier: 1
   neo4j:
     product: Neo4j Enterprise cluster, 3 primaries and 1 analytics secondary (ADR-016)
+    product_on_site: "the same"
     in_region: "synchronous: Raft over 3 primaries in 3 zones"
     across: "none live; online backup every hour copied to the second region (S3 replication)"
     zone_loss: "a primary in another zone leads"
@@ -75,6 +83,7 @@ stores:
     tier: 2 # the store; graph-analysis answers with its fallback, so decisions go on without it
   object-storage:
     product: S3 with Replication Time Control
+    product_on_site: "S3-compatible object store with object lock and replication to the second site (product not chosen)"
     in_region: "3 zones"
     across: "replication, 99.99% of objects within 15 minutes [AWS RTC]"
     zone_loss: "none visible"
@@ -83,6 +92,7 @@ stores:
     tier: 2
   timescaledb:
     product: TimescaleDB, self-managed on EBS (analytics; TimescaleDB is not offered by Aurora)
+    product_on_site: "the same, on own disks"
     in_region: "streaming replica in another zone"
     across: "backup every hour to the second region"
     zone_loss: "replica promoted"

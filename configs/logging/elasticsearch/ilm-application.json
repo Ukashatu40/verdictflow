@@ -1,7 +1,7 @@
 {
   "policy": {
     "_meta": {
-      "basis": "PCI DSS 10.5.1: 12 months, 3 months at hand; CERT-In: 180 days in India"
+      "basis": "PCI DSS 10.5.1: 12 months, 3 months at hand"
     },
     "phases": {
       "hot": {

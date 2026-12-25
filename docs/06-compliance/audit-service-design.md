@@ -10,7 +10,7 @@ Generated from configs/audit/audit-design.yaml by tools/audit/generate_audit_doc
 | A2 | Log every decision, rule change, model deployment, threshold change, cardholder data access and configuration change | retention, entry |
 | A3 | Hash every entry and chain it to the previous one so tampering is detectable from the genesis block | chain |
 | A4 | Regulatory query endpoints with hash chain validation | queries, api |
-| A5 | Retention per RBI, PCI DSS and GDPR, handled by retaining the trail and pseudonymising identifiers after expiry | retention, pseudonymisation |
+| A5 | Retention per national law, PCI DSS and GDPR, handled by retaining the trail and pseudonymising identifiers after expiry | retention, pseudonymisation |
 
 ## (a) Audit entry schema
 
@@ -51,7 +51,7 @@ A fraud decision entry carries the complete inputs, all rule results, ML scores,
 - **Anchoring**: The daily root is also written to a second WORM bucket in a separate account (ASSUMED), so one compromised account cannot rewrite both.
 - **Genesis**: Sequence 0, previous_hash of 32 zero bytes, payload is the signed deployment manifest.
 - **Single writer**: One active chain builder per chain holds a lease. The chain head is stored with compare-and-set, so a second writer fails the write instead of forking the chain.
-- **Disaster recovery**: Segments of a chain are replicated only to locations inside the region of its jurisdiction when data localisation applies. The second site of the IN chain is in India, not in Singapore as in the requirements, because payment data may only be stored in India (ADR-019).
+- **Disaster recovery**: Segments of a chain are replicated only to locations inside the region of its jurisdiction when data localisation applies. Both sites of the NG chain are in Nigeria, because payment data of the country must be stored there (ADR-019).
 
 Diagrams: diagrams/audit/01-architecture.md and diagrams/audit/02-hash-chain-structure.md.
 
@@ -73,7 +73,7 @@ Diagrams: diagrams/audit/01-architecture.md and diagrams/audit/02-hash-chain-str
 |---|---|---|---|---:|
 | hot | 0 to 90 | segments and full index | PCI DSS: the most recent 3 months immediately available | 1.8 TB |
 | warm | 90 to 365 | segments and a reduced index | PCI DSS: 1 year of detailed trail | 5.5 TB |
-| cold | 365 to 2555 | archive-class segments and a summary index; restore in hours | RBI: 7 years for transaction records | 43.7 TB |
+| cold | 365 to 2555 | archive-class segments and a summary index; restore in hours | design: 7 years; the law in Nigeria asks for at least 5 | 43.7 TB |
 
 ### Residual risks
 
@@ -110,7 +110,7 @@ API base path /audit/v1. OIDC with the compliance-auditor role. External assesso
 
 | Audit type | Minimum in the requirements | Design retention |
 |---|---|---|
-| FRAUD_DECISION | 7 years | 7 years |
+| FRAUD_DECISION | 5 years | 7 years |
 | CASE_ACTION | 1 years | 7 years |
 | CARDHOLDER_DATA_ACCESS | 1 years | 7 years |
 | RULE_CHANGE | 1 years | 7 years |
@@ -121,8 +121,8 @@ API base path /audit/v1. OIDC with the compliance-auditor role. External assesso
 
 | Jurisdiction (chain) | Retention | Basis |
 |---|---:|---|
-| IN | 7 years | RBI minimum for transaction records |
-| default | 7 years | ASSUMED: same as IN until each other jurisdiction has been reviewed. A jurisdiction with a shorter lawful period gets its own chain and object lock period. |
+| NG | 7 years | legal minimum 5 years (MLPPA 2022, section 8); 7 is our choice, so that a late court case still finds the record |
+| default | 7 years | ASSUMED: same as NG until each other jurisdiction has been reviewed. A jurisdiction with a shorter lawful period gets its own chain and object lock period. |
 
 Within one chain all types share segments, so retention is per segment and the longest requirement governs. Jurisdictions with different periods are separated by chain, not by entry; per-type deletion would break the chain.
 

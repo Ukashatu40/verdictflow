@@ -17,7 +17,9 @@ import io.verdictflow.console.adapter.out.postgres.PostgresCases;
 import io.verdictflow.console.adapter.out.postgres.PostgresDecisions;
 import io.verdictflow.console.adapter.out.rules.CatalogueFiles;
 import io.verdictflow.console.adapter.out.scenarios.SampleScenarios;
+import io.verdictflow.console.adapter.out.texts.TextFiles;
 import io.verdictflow.console.application.CaseStore;
+import io.verdictflow.console.application.CustomerWarnings;
 import io.verdictflow.console.application.DecisionFeed;
 import io.verdictflow.console.application.DecisionStore;
 import io.verdictflow.console.application.History;
@@ -184,8 +186,8 @@ public class ConsoleApplication {
     }
 
     @Bean
-    ReviewCases reviewCases(CaseStore cases, DecisionStore decisions, History history, Clock clock) {
-        return new ReviewCases(cases, decisions, history, clock);
+    ReviewCases reviewCases(@Value("${platform.config-dir}") Path configs, CaseStore cases, DecisionStore decisions, History history, Clock clock) {
+        return new ReviewCases(cases, decisions, history, TextFiles.deadlines(configs), clock);
     }
 
     @Bean
@@ -199,14 +201,19 @@ public class ConsoleApplication {
     }
 
     @Bean
+    CustomerWarnings customerWarnings(@Value("${platform.config-dir}") Path configs) {
+        return TextFiles.warnings(configs);
+    }
+
+    @Bean
     DecisionFeed feed() {
         return new DecisionFeed();
     }
 
     /** The web server starts after this, so the first visitor meets a warm process. */
     @Bean
-    PlayScenario playScenario(Clock clock, History history, ComputeScore score, DecisionStore decisions, ReviewCases cases, DecisionFeed feed, @Value("${console.rehearsals}") int rehearsals) {
-        PlayScenario scenarios = new PlayScenario(new SampleScenarios(clock).all(), history, score, decisions, cases, feed);
+    PlayScenario playScenario(@Value("${platform.config-dir}") Path configs, Clock clock, History history, ComputeScore score, DecisionStore decisions, ReviewCases cases, DecisionFeed feed, @Value("${console.rehearsals}") int rehearsals) {
+        PlayScenario scenarios = new PlayScenario(new SampleScenarios(clock).all(TextFiles.stories(configs)), history, score, decisions, cases, feed);
         for (int i = 0; i < rehearsals; i++) {
             scenarios.rehearse();
         }

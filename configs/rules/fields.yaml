@@ -7,8 +7,8 @@ version: 1
 fields:
   - {path: transaction.id, type: string, source: core.transaction_id}
   - {path: transaction.card, type: string, source: core.card_number_hash}
-  - {path: transaction.amount_inr, type: number, source: base_amount.amount_minor, note: "in rupees"}
-  - {path: transaction.channel, type: string, source: core.channel, values: [POS, ECOMMERCE, MOBILE_WALLET, ATM, UPI]}
+  - {path: transaction.amount, type: number, source: base_amount.amount_minor, note: "in naira"}
+  - {path: transaction.channel, type: string, source: core.channel, values: [POS, ECOMMERCE, MOBILE_WALLET, ATM, UPI, BANK_TRANSFER, USSD, AGENT_POS]}
   - {path: transaction.entry_mode, type: string, source: core.entry_mode, values: [CHIP, MAGNETIC_STRIPE, CONTACTLESS, MANUAL, ONLINE]}
   - {path: transaction.market, type: string, source: core.market}
   - {path: transaction.mcc, type: string, source: core.merchant.mcc}
@@ -17,6 +17,12 @@ fields:
   - {path: transaction.terminal_id, type: string, source: core.merchant.terminal_id}
   - {path: transaction.is_card_on_file, type: boolean, source: core.is_card_on_file}
   - {path: transaction.is_upi_collect, type: boolean, source: core.upi.is_collect_request}
+  - {path: transaction.beneficiary, type: string, source: core.transfer.beneficiary_account_hash}
+  - {path: transaction.agent, type: string, source: core.agent.agent_id}
+  - {path: beneficiary.is_new, type: boolean, source: beneficiary.is_new, note: "this customer never paid this account before; missing when the lookup was skipped"}
+  - {path: beneficiary.account_age_days, type: number, source: beneficiary.account_age_days}
+  - {path: sim.days_since_change, type: number, source: sim.days_since_change, note: "missing when the operator did not answer"}
+  - {path: terminal.meters_from_registered_place, type: number, source: terminal.meters_from_registered_place}
   - {path: profile.home_country, type: string, source: profile.home_country, note: "missing with a default profile"}
   - {path: profile.risk_tier, type: string, source: profile.risk_tier}
   - {path: profile.card_age_days, type: number, source: profile.card_age_days, note: "missing with a default profile"}

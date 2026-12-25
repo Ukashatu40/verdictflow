@@ -111,11 +111,11 @@ experiments:
     executed: false
   - id: CH-08
     name: Region failover (game day)
-    hypothesis: "The India cell moves from Mumbai to Hyderabad within the RTO of 5 minutes, losing no accepted payment beyond the RPO of 1 minute."
+    hypothesis: "The Nigerian cell moves from Lagos to Abuja within the RTO of 5 minutes, losing no accepted payment beyond the RPO of 1 minute."
     inject:
       kind: none
-      how: "Game day, twice a year, announced to the issuer: block the gateway of Mumbai for the Route 53 checkers; run the failover runbook."
-    expected: "Steps and times of configs/delivery/regions.yaml failover; payments resume in Hyderabad; reconciliation finds no gap beyond the RPO."
+      how: "Game day, twice a year, announced to the issuer: block the gateway of Lagos for the health checkers; run the failover runbook."
+    expected: "Steps and times of configs/delivery/regions.yaml failover; payments resume in Abuja; reconciliation finds no gap beyond the RPO."
     validate:
       - { query: 'sum(payments:requests:rate1m)', must: "back above 90% of before within 300 s" }
     alerts: { fire: [PipelineDown], quiet: [] }

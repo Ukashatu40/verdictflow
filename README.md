@@ -1,6 +1,6 @@
 # VerdictFlow
 
-Real-time payment fraud detection that explains its decisions. Every payment goes through rules, machine learning models and a fraud graph; one service turns the three answers into a decision and says why.
+Real-time payment fraud detection that explains its decisions, with Nigeria as its home market: bank transfers, USSD, POS agents and cards. Every payment goes through rules, machine learning models and a fraud graph; one service turns the three answers into a decision and says why.
 
 ```mermaid
 flowchart LR
@@ -23,9 +23,9 @@ flowchart LR
 
 | Part | What it does |
 |---|---|
-| Rules | 20 rules in YAML with versions, shadow mode and a backtest that uses the production evaluator |
+| Rules | 29 rules in YAML, nine of them for transfers and agents in Nigeria, with versions, shadow mode and a backtest that uses the production evaluator |
 | Models | Gradient boosting and an isolation forest in ONNX Runtime, with SHAP reasons, drift checks and challengers in shadow |
-| Graph | Cards, devices, addresses and merchants in Neo4j; distance to known fraud, rings, templates |
+| Graph | Cards, bank accounts, devices, addresses and merchants in Neo4j; distance to known fraud, rings, templates |
 | Decision | Approve, ask for a second factor, review or decline, with the reasons; a stated fallback for every engine that fails |
 | Platform | gRPC with deadlines and circuit breakers, Kafka through an outbox, hashed card numbers, one trace from the gateway to Kafka |
 
@@ -69,4 +69,4 @@ mvn install      # builds and runs all tests
 
 customer-profile, reference-data, case-management, notification, analytics and audit-compliance are specified, not written. The platform has run on a laptop and in a local Kubernetes cluster, never with real payments. The full list is in the [platform README](platform/README.md#not-built).
 
-All cards, people and merchants are invented. Licence: [MIT](LICENSE).
+All cards, accounts, banks, people and merchants are invented. The project has no link with the Central Bank of Nigeria, NIBSS or any bank and does not claim to be compliant: [which Nigerian rules it uses](docs/06-compliance/nigeria.md). Licence: [MIT](LICENSE).

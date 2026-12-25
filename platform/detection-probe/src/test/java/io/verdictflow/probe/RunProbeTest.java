@@ -41,7 +41,7 @@ class RunProbeTest {
     @Test
     void aPlatformThatApprovesEverythingFailsOnEveryAttack() {
         round((s, p) -> Optional.of(Answer.full(DecisionAction.DECISION_ACTION_AUTO_APPROVE)));
-        assertThat(correct(true)).hasSize(6).containsOnly(0.0);
+        assertThat(correct(true)).hasSize(7).containsOnly(0.0);
         assertThat(correct(false)).containsOnly(1.0);
         assertThat(metrics.get("detection_probe_finished_timestamp_seconds").gauge().value()).isEqualTo(NOW.getEpochSecond());
     }
@@ -54,7 +54,7 @@ class RunProbeTest {
             System.gc();
             Thread.sleep(20);
         }
-        assertThat(correct(true)).hasSize(6).containsOnly(1.0);
+        assertThat(correct(true)).hasSize(7).containsOnly(1.0);
         assertThat(correct(false)).containsOnly(0.0);
     }
 

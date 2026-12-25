@@ -289,7 +289,7 @@ alerts:
       - "Logs: delete the index of the hours in question after the security team has a sealed copy."
       - "Add the pattern to the tests of this producer."
     escalation:
-      - "At once: security and compliance. They decide whether card networks, banks and the regulator have to be told, and the time is running: CERT-In asks for 6 hours, GDPR for 72 hours ([all notices](../../10-security/compliance.md))."
+      - "At once: security and compliance. They decide whether card networks, banks and the regulator have to be told, and the time is running: Nigeria and the GDPR ask for 72 hours ([all notices](../../10-security/compliance.md))."
       - "Give compliance the number of cards and the time span, not the cards."
     over: "The search finds nothing more, the source is repaired, and compliance has closed the incident."
   ServiceAccessRefused:

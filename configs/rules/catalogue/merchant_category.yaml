@@ -23,7 +23,7 @@ rules:
   - rule_id: MCC-002
     version: 1
     name: Young card moving money to cash-like merchants
-    description: More than 200,000 INR in 24 hours to cash-like merchants on a card issued less than 120 days ago. Synthetic identities build 90 days of history and then cash out, so the age limit is set above that.
+    description: More than 2,000,000 naira in 24 hours to cash-like merchants on a card issued less than 120 days ago. Synthetic identities build 90 days of history and then cash out, so the age limit is set above that.
     category: merchant_category
     severity: high
     author: rule-analyst-01
@@ -34,10 +34,10 @@ rules:
     when:
       and:
         - {field: profile.card_age_days, operator: lt, value: 120}
-        - field: transaction.amount_inr
+        - field: transaction.amount
           temporal_window: {aggregate: sum, duration: 24h, stream: card_cash_like}
           operator: gt
-          value: 200000
+          value: 2000000
     actions:
       - {type: score_adjust, delta: 450}
       - {type: flag}
@@ -46,7 +46,7 @@ rules:
   - rule_id: MCC-003
     version: 1
     name: Electronics purchase after a card test
-    description: A purchase of 25,000 INR or more at an electronics merchant on a card that also had a payment of at most 100 INR in the last 24 hours. This is the second half of the attack on leaked cards.
+    description: A purchase of 250,000 naira or more at an electronics merchant on a card that also had a payment of at most 1,000 naira in the last 24 hours. This is the second half of the attack on leaked cards.
     category: merchant_category
     severity: high
     author: rule-analyst-01
@@ -58,11 +58,11 @@ rules:
     when:
       and:
         - {field: transaction.mcc, operator: in, value: ["5732", "5045", "5722"]}
-        - {field: transaction.amount_inr, operator: gte, value: 25000}
-        - field: transaction.amount_inr
+        - {field: transaction.amount, operator: gte, value: 250000}
+        - field: transaction.amount
           temporal_window: {aggregate: min, duration: 24h}
           operator: lte
-          value: 100
+          value: 1000
     actions:
       - {type: score_adjust, delta: 400}
       - {type: step_up_auth, method: BIOMETRIC}

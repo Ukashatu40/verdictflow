@@ -2,7 +2,7 @@
 rules:
   - rule_id: AMT-001
     version: 1
-    name: Domestic transaction above 500,000 INR
+    name: Domestic transaction above 5,000,000 naira
     description: Single large domestic transaction. The threshold is a common starting value. Large does not mean fraudulent, so the cardholder is asked to confirm.
     category: amount
     severity: medium
@@ -14,7 +14,7 @@ rules:
     when:
       and:
         - {field: card.is_international, operator: eq, value: false}
-        - {field: transaction.amount_inr, operator: gt, value: 500000}
+        - {field: transaction.amount, operator: gt, value: 5000000}
     actions:
       - {type: score_adjust, delta: 200}
       - {type: step_up_auth, method: OTP}
@@ -22,8 +22,8 @@ rules:
 
   - rule_id: AMT-002
     version: 1
-    name: International transaction above 100,000 INR
-    description: Single large transaction at a merchant outside the issuing country. The threshold is a common starting value, applied to the amount converted to INR.
+    name: International transaction above 1,000,000 naira
+    description: Single large transaction at a merchant outside the issuing country. The threshold is a common starting value, applied to the amount converted to naira.
     category: amount
     severity: high
     author: rule-analyst-01
@@ -34,7 +34,7 @@ rules:
     when:
       and:
         - {field: card.is_international, operator: eq, value: true}
-        - {field: transaction.amount_inr, operator: gt, value: 100000}
+        - {field: transaction.amount, operator: gt, value: 1000000}
     actions:
       - {type: score_adjust, delta: 250}
       - {type: step_up_auth, method: OTP}
@@ -43,7 +43,7 @@ rules:
   - rule_id: AMT-003
     version: 1
     name: Amount far above the cardholder's average
-    description: More than 5 standard deviations above the 90 day mean. The 5,000 INR floor stops the rule from firing on small amounts for people whose spending hardly varies.
+    description: More than 5 standard deviations above the 90 day mean. The 50,000 naira floor stops the rule from firing on small amounts for people whose spending hardly varies.
     category: amount
     severity: high
     author: rule-analyst-01
@@ -54,7 +54,7 @@ rules:
     when:
       and:
         - {field: derived.amount_zscore_90d, operator: gt, value: 5}
-        - {field: transaction.amount_inr, operator: gte, value: 5000}
+        - {field: transaction.amount, operator: gte, value: 50000}
     actions:
       - {type: score_adjust, delta: 250}
     max_evaluation_time_ms: 1

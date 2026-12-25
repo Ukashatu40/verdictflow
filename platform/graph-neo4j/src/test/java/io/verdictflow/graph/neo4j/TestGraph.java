@@ -81,7 +81,7 @@ public final class TestGraph implements AutoCloseable {
             tx.getCoreBuilder().setShippingAddress(AddressRef.newBuilder().setAddressHash(address));
         }
         tx.getProfileBuilder().setCustomerHash("cust-" + n).setAccountHash("acct-" + n).setCardAgeDays(1000);
-        tx.getBaseAmountBuilder().setAmountMinor(100_000).setCurrency("INR");
+        tx.getBaseAmountBuilder().setAmountMinor(100_000).setCurrency("NGN");
         return tx;
     }
 

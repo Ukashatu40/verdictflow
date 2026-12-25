@@ -523,11 +523,11 @@ groups:
         basis: "DESIGN (Target breach of 2013: access of a third party)"
         expr: 'sum by (client_id) (increase(gateway_client_requests_total[10m])) > 5 and on(client_id) client:access_hours:open == 0'
         summary: "{{ $labels.client_id }} reads data outside its usual hours"
-        test: # promtool starts on Thursday 1970-01-01 00:00 UTC. This client works from 02:30, so it may read at 02:40 and not at 01:00
+        test: # promtool starts on Thursday 1970-01-01 00:00 UTC. This client works from 07:00, so it may read at 07:10 and not at 01:00
           at: 60
           fires: { 'gateway_client_requests_total{client_id="issuer-core-1",route="get-risk-score",outcome="ALLOWED"}': "0x40 0+2x20" }
-          silent_at: 160
-          silent: { 'gateway_client_requests_total{client_id="issuer-core-1",route="get-risk-score",outcome="ALLOWED"}': "0x140 0+2x20", 'gateway_client_requests_total{client_id="acquirer-large-1",route="submit-transaction",outcome="ALLOWED"}': "0+200x160" }
+          silent_at: 430
+          silent: { 'gateway_client_requests_total{client_id="issuer-core-1",route="get-risk-score",outcome="ALLOWED"}': "0x410 0+2x20", 'gateway_client_requests_total{client_id="acquirer-large-1",route="submit-transaction",outcome="ALLOWED"}': "0+200x430" }
       - name: ClientProbesPermissions
         severity: P2
         basis: ASSUMED

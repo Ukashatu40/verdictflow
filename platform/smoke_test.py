@@ -105,10 +105,10 @@ def traffic(connect, new_token, card_number):
             if n % 1000 == 999:
                 token = new_token()
             kind, card = rng.random(), card_number(700000 + rng.randrange(20000))
-            wanted = {"amount": {"amountMinor": str(int(rng.lognormvariate(11, 0.8))), "currency": "INR"}, "deviceFingerprintId": f"device-{card}"}
+            wanted = {"amount": {"amountMinor": str(int(rng.lognormvariate(13.3, 0.8))), "currency": "NGN"}, "deviceFingerprintId": f"device-{card}"}
             if kind < 0.02:  # many payments of one card from a new device
                 card = card_number(790000 + worker)
-                wanted = {"amount": {"amountMinor": "9500000", "currency": "INR"}, "merchant": {"merchantId": "m-9", "mcc": "5732", "country": "IN"}, "deviceFingerprintId": f"new-{n}"}
+                wanted = {"amount": {"amountMinor": "95000000", "currency": "NGN"}, "merchant": {"merchantId": "m-9", "mcc": "5732", "country": "NG"}, "deviceFingerprintId": f"new-{n}"}
             try:
                 connection.send("POST", "/api/v1/transactions", None if kind > 0.97 else token, json_order(f"{run_id}-bg-{worker}-{n}", pan=card, **wanted))
             except OSError as e:  # a new connection is opened with the next payment
@@ -127,20 +127,20 @@ def traffic(connect, new_token, card_number):
             t.join(15)
 
 
-def tx(n, card, country="IN", channel=pb.CHANNEL_POS, rupees=500):
+def tx(n, card, country="NG", channel=pb.CHANNEL_POS, naira=5000):
     t = pb.EnrichedTransaction()
-    t.core.transaction_id, t.core.card_number_hash, t.core.channel, t.core.market = f"{run_id}-{card}-{n}", f"{run_id}-{card}", channel, "IN"
+    t.core.transaction_id, t.core.card_number_hash, t.core.channel, t.core.market = f"{run_id}-{card}-{n}", f"{run_id}-{card}", channel, "NG"
     t.core.received_at.FromMilliseconds(run_id * 1000 + n * 1000)
     t.core.transaction_time.CopyFrom(t.core.received_at)
     t.core.merchant.merchant_id, t.core.merchant.mcc, t.core.merchant.country = "m-1", "5411", country
-    t.base_amount.amount_minor, t.base_amount.currency = rupees * 100, "INR"
+    t.base_amount.amount_minor, t.base_amount.currency = naira * 100, "NGN"
     return t
 
 
-def enriched(n, card, takeover=False, rupees=900):
+def enriched(n, card, takeover=False, naira=9000):
     """A payment with everything ingestion adds. A takeover is a large one from a new device behind a VPN."""
-    t = tx(n, card, channel=pb.CHANNEL_ECOMMERCE, rupees=90000 if takeover else rupees)
-    t.profile.home_country, t.profile.card_age_days, t.profile.avg_amount_90d_minor, t.profile.stddev_amount_90d_minor = "IN", 900, 100000, 60000
+    t = tx(n, card, channel=pb.CHANNEL_ECOMMERCE, naira=900000 if takeover else naira)
+    t.profile.home_country, t.profile.card_age_days, t.profile.avg_amount_90d_minor, t.profile.stddev_amount_90d_minor = "NG", 900, 1000000, 600000
     t.profile.usual_hours.extend(range(24))
     t.core.device_fingerprint_hash, t.ip.ip_hash, t.profile.customer_hash, t.profile.account_hash = f"dev-{card}", f"ip-{card}", f"cust-{card}", f"acct-{card}"
     t.device.is_new_device, t.device.fingerprint_match_score, t.ip.is_vpn = takeover, 0.3 if takeover else 0.97, takeover
@@ -215,16 +215,16 @@ try:
         total = sum(sum(divmod(int(d) * (2 - i % 2), 10)) for i, d in enumerate(body))
         return body + str(-total % 10)
 
-    def order(reference, card, device, rupees=900):
-        r = ta.SubmitTransactionRequest(channel_reference=f"{run_id}-{reference}", pan=card_number(card), channel=pb.CHANNEL_ECOMMERCE, market="IN", device_fingerprint_id=device, ip_address="203.0.113.9")
-        r.amount.amount_minor, r.amount.currency = rupees * 100, "INR"
-        r.merchant.merchant_id, r.merchant.mcc, r.merchant.country = "m-1", "5411", "IN"
+    def order(reference, card, device, naira=9000):
+        r = ta.SubmitTransactionRequest(channel_reference=f"{run_id}-{reference}", pan=card_number(card), channel=pb.CHANNEL_ECOMMERCE, market="NG", device_fingerprint_id=device, ip_address="203.0.113.9")
+        r.amount.amount_minor, r.amount.currency = naira * 100, "NGN"
+        r.merchant.merchant_id, r.merchant.mcc, r.merchant.country = "m-1", "5411", "NG"
         r.transaction_time.GetCurrentTime()
         return r
 
     def submit(r, scopes="transactions:submit cards:pan risk:read", client="acquirer-1"):
         """With the headers that the sidecar writes after it has checked the token."""
-        headers = (("x-jwt-client-id", client), ("x-jwt-scope", scopes), ("x-jwt-markets", "IN")) if client else ()
+        headers = (("x-jwt-client-id", client), ("x-jwt-scope", scopes), ("x-jwt-markets", "NG")) if client else ()
         return ingestion.SubmitTransaction(r, timeout=5, metadata=headers)
 
     def pay(r):
@@ -335,7 +335,7 @@ try:
     burst = [settled(tx(i, "burst")) for i in range(7)]
     check("the sixth transaction in ten minutes triggers VEL-001, the fifth does not", [ids(r) for r in burst] == [[]] * 5 + [["VEL-001"]] * 2, str([ids(r) for r in burst]))
     check("a repeated transaction is not counted twice", ids(settled(tx(4, "burst"))) == [])
-    atm = [settled(tx(i, "cosmos", country, pb.CHANNEL_ATM)) for i, country in enumerate(["IN", "TH", "GB"])]
+    atm = [settled(tx(i, "cosmos", country, pb.CHANNEL_ATM)) for i, country in enumerate(["NG", "ZA", "GB"])]
     check("a third ATM country within an hour is blocked", [r.block_requested for r in atm] == [False, False, True] and atm[2].short_circuited)
 
     took, evals, degraded = [], [], 0
@@ -369,20 +369,29 @@ try:
     numbers = iter(range(10**6))
     measure("transaction-ingestion SubmitTransaction, the whole decision path", lambda t: submit(order(f"load-{next(numbers)}", hash(t.core.card_number_hash) % 100000, t.core.device_fingerprint_hash)))
 
-    probe_http, _ = start("detection-probe", RISK_SCORING_TARGET=f"localhost:{rs_rpc}")
-    wait_ready("detection-probe", probe_http)
-    begin = time.monotonic()
+    scenarios = yaml.safe_load((ROOT / "configs/monitoring/detection-probe.yaml").read_text())["scenarios"]
+
     # Wait for the end of the first round: the time it finished is a number (NaN before), and every scenario has a value.
     def finished(state):
         value = next((line.rsplit(" ", 1)[1] for line in state.splitlines() if line.startswith("detection_probe_finished_timestamp_seconds")), "NaN")
         return not math.isnan(float(value)) and sum(line.startswith("detection_probe_correct{") for line in state.splitlines()) == len(scenarios)
-    scenarios = yaml.safe_load((ROOT / "configs/monitoring/detection-probe.yaml").read_text())["scenarios"]
-    while not finished(state := metrics_of(probe_http)) and time.monotonic() - begin < 30:
-        time.sleep(0.2)
-    caught = [line for line in state.splitlines() if line.startswith("detection_probe_correct{")]
-    attacks = [line.endswith(" 1.0") for line in caught if 'fraud="true"' in line]
-    # One may be missed, as in the alert: a feature read beyond its deadline leaves a rule undecided.
-    check("the detection probe finds that known attacks are caught and the honest payment passes", len(attacks) == 6 and sum(attacks) >= 5 and any('fraud="false"' in line and line.endswith(" 1.0") for line in caught), caught)
+
+    # A feature read beyond its deadline can spoil a round, so there are three, each by a new process because the next round of the
+    # same one is 5 minutes away. In production the alert also needs more than one bad round. One attack may be missed, as in the alert.
+    for attempt in range(1, 4):
+        probe_http, _ = start("detection-probe", RISK_SCORING_TARGET=f"localhost:{rs_rpc}")
+        wait_ready("detection-probe", probe_http)
+        begin = time.monotonic()
+        while not finished(state := metrics_of(probe_http)) and time.monotonic() - begin < 30:
+            time.sleep(0.2)
+        caught = [line for line in state.splitlines() if line.startswith("detection_probe_correct{")]
+        attacks = [line.endswith(" 1.0") for line in caught if 'fraud="true"' in line]
+        right = len(attacks) == sum(s["fraud"] for s in scenarios) and sum(attacks) >= len(attacks) - 1 and any('fraud="false"' in line and line.endswith(" 1.0") for line in caught)
+        if right or attempt == 3:
+            break
+        processes["detection-probe"].terminate()
+        processes["detection-probe"].wait(20)
+    check("the detection probe finds that known attacks are caught and the honest payment passes", right, f"round {attempt}: {caught}")
 
     good, bad = complete(enriched(1, "good")), complete(enriched(1, "victim", takeover=True))
     check("an ordinary payment is approved", good.action == pb.DECISION_ACTION_AUTO_APPROVE, f"score {good.risk_score}")

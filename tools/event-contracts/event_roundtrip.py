@@ -48,24 +48,24 @@ TRACE = "4bf92f3577b34da6a3ce929d0e0e4736"
 def header(event_type, producer, cause=""):
     return env.EventHeader(event_id=hashlib.md5((event_type + TXN).encode()).hexdigest(), event_type=event_type,
                            occurred_at=ts(), producer=producer, producer_version="0.1.0", trace_id=TRACE,
-                           correlation_id=TXN, causation_id=cause, market="IN")
+                           correlation_id=TXN, causation_id=cause, market="NG")
 
 
 core = common.TransactionCore(
     transaction_id=TXN, channel_reference="PSP-88172", card_number_hash=CARD, card_bin="524181", card_last4="4417",
-    amount=common.Money(amount_minor=8_500_000, currency="INR"), channel=common.CHANNEL_ECOMMERCE,
+    amount=common.Money(amount_minor=8_500_000, currency="NGN"), channel=common.CHANNEL_ECOMMERCE,
     entry_mode=common.ENTRY_MODE_ONLINE,
-    merchant=common.MerchantRef(merchant_id="M-90412", name="ExampleElectronics", mcc="5732", country="IN", city="Pune"),
-    transaction_time=ts(), received_at=ts(), market="IN", device_fingerprint_hash=hashlib.sha256(b"dev-1").hexdigest())
+    merchant=common.MerchantRef(merchant_id="M-90412", name="ExampleElectronics", mcc="5732", country="NG", city="Ikeja"),
+    transaction_time=ts(), received_at=ts(), market="NG", device_fingerprint_hash=hashlib.sha256(b"dev-1").hexdigest())
 raw = tx.TransactionEvent(header=header("transaction_received", "transaction-ingestion"), core=core, ip_address="203.0.113.7")
 enriched_tx = common.EnrichedTransaction(
     core=core,
     profile=common.ProfileSummary(customer_hash=hashlib.sha256(b"cust-1").hexdigest(), account_hash=hashlib.sha256(b"acct-1").hexdigest(),
-                                  risk_tier="STANDARD", home_country="IN", avg_amount_90d_minor=180_000, stddev_amount_90d_minor=140_000,
+                                  risk_tier="STANDARD", home_country="NG", avg_amount_90d_minor=180_000, stddev_amount_90d_minor=140_000,
                                   top_mcc=["5411", "5812", "4121"], usual_hours=[9, 13, 19, 20], card_age_days=410),
     device=common.DeviceEnrichment(fingerprint_match_score=0.05, is_new_device=True, os="Android 14", browser="Chrome"),
     ip=common.IpEnrichment(ip_hash=hashlib.sha256(b"203.0.113.7").hexdigest(), country="NL", city="Amsterdam", is_vpn=True),
-    card=common.CardEnrichment(issuer="VerdictFlow", network="MASTERCARD", product_type="PLATINUM", issuing_country="IN"))
+    card=common.CardEnrichment(issuer="VerdictFlow", network="MASTERCARD", product_type="PLATINUM", issuing_country="NG"))
 enriched = tx.EnrichedTransactionEvent(header=header("transaction_enriched", "transaction-ingestion"), transaction=enriched_tx)
 
 rules = [
@@ -98,7 +98,7 @@ decision = dec.RiskDecision(
     header=header("risk_decision_made", "risk-scoring"), transaction_id=TXN, card_number_hash=CARD, risk_score=score,
     action=common.DECISION_ACTION_MANUAL_REVIEW, strategy=dec.AGGREGATION_STRATEGY_WEIGHTED_LINEAR, contributions=contribs,
     reason_codes=["VELOCITY_BURST", "NEW_DEVICE_HIGH_AMOUNT", "DEVICE_LINKED_TO_FRAUD"], threshold_profile_id="IN-ECOM-PLATINUM-v3",
-    market="IN", channel=common.CHANNEL_ECOMMERCE, card_product="PLATINUM", triggered_rules=rules, top_features=feats,
+    market="NG", channel=common.CHANNEL_ECOMMERCE, card_product="PLATINUM", triggered_rules=rules, top_features=feats,
     graph_relationships=rels, hops_to_known_fraud=2, community_suspicion_score=0.71, model_version="12", rule_set_version="2026-11-29.4",
     decision_latency_micros=41_000, decided_at=ts(),
     explanation_text=("Score 628 of 1000, manual review. Weighted linear: rules 520 (weight 0.40), ML 640 (0.30), graph 760 (0.30). "
@@ -109,13 +109,13 @@ before.update({"threshold_profile": "IN-ECOM-PLATINUM-v3", "decline_threshold": 
 after.update({"threshold_profile": "IN-ECOM-PLATINUM-v4", "decline_threshold": 780})
 audit = aud.AuditEvent(header=header("audit_event_recorded", "risk-scoring"), event_type=aud.AUDIT_EVENT_TYPE_THRESHOLD_CHANGE, timestamp=ts(),
                        actor_id="u-2291", actor_role="risk-director", resource_type="threshold_profile", resource_id="IN-ECOM-PLATINUM",
-                       action="update", before_state=before, after_state=after, justification="Quarterly calibration", jurisdiction="IN",
+                       action="update", before_state=before, after_state=after, justification="Quarterly calibration", jurisdiction="NG",
                        subject_refs=[], payload_digest=hashlib.sha256(b"canonical-form").digest())
 case_ev = case.CaseEvent(header=header("case_created", "case-management"), case_id="CASE-10031", event_type=case.CASE_EVENT_TYPE_CREATED, transaction_id=TXN,
                          card_number_hash=CARD, customer_hash=enriched_tx.profile.customer_hash, priority=case.CASE_PRIORITY_HIGH)
 notif = note.NotificationRequest(header=header("notification_requested", "case-management"), notification_id="N-5521", recipient_type=note.RECIPIENT_TYPE_CARDHOLDER,
                                  recipient_ref=enriched_tx.profile.customer_hash, channels=[note.NOTIFICATION_CHANNEL_PUSH, note.NOTIFICATION_CHANNEL_SMS],
-                                 template_id="review-pending", locale="en-IN", template_params={"merchant": "ExampleElectronics", "amount": "INR 85,000.00", "card_last4": "4417"},
+                                 template_id="review-pending", locale="en-NG", template_params={"merchant": "ExampleElectronics", "amount": "NGN 85,000.00", "card_last4": "4417"},
                                  reason=note.NOTIFICATION_REASON_REVIEW_PENDING, priority=note.NOTIFICATION_PRIORITY_URGENT, transaction_id=TXN, case_id="CASE-10031",
                                  card_number_hash=CARD)
 status = note.NotificationStatus(header=header("notification_sent", "notification"), notification_id="N-5521", channel=note.NOTIFICATION_CHANNEL_PUSH,

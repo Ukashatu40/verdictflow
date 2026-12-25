@@ -11,7 +11,7 @@ engines: # enabled: false means not deployed. It is left out of the score and is
 aggregation:
   - strategy: bayesian
 weights: # weighted_linear; shared out again when an engine is missing
-  - {market: IN, channel: UPI, rules: 0.4, ml: 0.2, graph: 0.4} # mule accounts show in the graph first
+  - {market: NG, channel: BANK_TRANSFER, rules: 0.4, ml: 0.2, graph: 0.4} # mule accounts show in the graph first
   - {channel: ATM, rules: 0.5, ml: 0.3, graph: 0.2} # no device or IP address, so the model knows less
   - {rules: 0.4, ml: 0.3, graph: 0.3}
 bayesian:
@@ -20,7 +20,9 @@ bayesian:
   trust: {rules: 0.5, ml: 1.0, graph: 0.5}
   # What a score says about the probability of fraud. The ML score is calibrated and needs no table.
   evidence:
-    # Up to 600 MEASURED on synthetic data (decision-study.md, few transactions above 400), above that ASSUMED.
+    # Starting values from the first, card-only synthetic data. The Nigerian data gives 6% for scores of 101 to 300 and about 80%
+    # above 400 (decision-study.md, SIMULATED), so the table is too low at the bottom and a little high at the top. Kept: 1% of genuine
+    # customers are interrupted with it, and new numbers from invented data would not be better proof.
     # A score of 0 is the prior: rules that stay silent are no proof of innocence.
     rules: [[0, 0.01], [150, 0.02], [250, 0.036], [450, 0.9], [600, 0.95], [1000, 0.97]]
     # graph-study.md: all 50 transactions above 600 were fraud. 50 invented cases do not prove certainty, so it stops at 0.95.
@@ -36,7 +38,9 @@ minimum: {graph_step_up_from: 800}
 profiles:
   - {id: DEFAULT-v1, approve_below: 200, review_from: 600, decline_from: 800}
   - {id: ATM-v1, channel: ATM, approve_below: 200, review_from: 500, decline_from: 700, why: "cash cannot be recalled, and a machine cannot ask for a second factor"}
-  - {id: IN-UPI-v1, market: IN, channel: UPI, approve_below: 150, review_from: 600, decline_from: 800, why: "a transfer is final within seconds"}
+  - {id: TRANSFER-v1, channel: BANK_TRANSFER, approve_below: 150, review_from: 600, decline_from: 800, why: "a transfer is final within seconds"}
+  - {id: USSD-v1, channel: USSD, approve_below: 150, review_from: 600, decline_from: 800, why: "as a transfer, and there is no device or IP address to look at"}
+  - {id: AGENT-v1, channel: AGENT_POS, approve_below: 200, review_from: 500, decline_from: 700, why: "cash cannot be recalled"}
   - {id: CORPORATE-v1, product: CORPORATE, approve_below: 250, review_from: 650, decline_from: 850, why: "travel and large amounts are normal"}
 
 # What a missing engine means.

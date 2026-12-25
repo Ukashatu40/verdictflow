@@ -6,7 +6,7 @@
   4. Autoscaling cannot exceed the partitions of the topic it reads; a disruption budget never blocks a drain.
   5. Every secret a pod reads is allowed by the Vault policy of its account.
   6. Images: distroless, user 1000, the size limit, the labels, the modules the agent needs.
-  7. Disaster recovery: tiers, stores within the RPO of their tier, failover steps within the RTO, India stays in India
+  7. Disaster recovery: tiers, stores within the RPO of their tier, failover steps within the RTO, Nigeria stays in Nigeria
      (ADR-019), DNS detection as configured, MirrorMaker keeps names and translates offsets.
   8. Pipeline: the seven stages in order; the budget gate follows the policy of the observability design.
   9. Rendered objects: limits, probes, read-only, non-root, seccomp, namespaces of the security design, no tag latest.
@@ -210,9 +210,10 @@ def check(d, ctx):
     for cell, c in d.regions["cells"].items():
         if c["primary"]["region"] == c["secondary"]["region"]:
             errors.append(f"dr: cell {cell} has one region")
-    india = d.regions["cells"]["india"]
-    if not (india["primary"]["region"].startswith("ap-south-") and india["secondary"]["region"].startswith("ap-south-")):
-        errors.append("dr: the India cell leaves India (ADR-019, RBI storage)")
+    home = d.regions["cells"]["nigeria"]
+    if not all(home[site]["region"].startswith("ng-") for site in ("primary", "secondary")):
+        errors.append("dr: the Nigerian cell leaves Nigeria (ADR-019, data localisation)")
+    errors += [f"dr: {store} has no product for the sites in Nigeria" for store, x in d.regions["stores"].items() if not x.get("product_on_site")]
     f = d.regions["failover"]
     if sum(x["seconds"] for x in f["steps"]) != f["target_seconds"]:
         errors.append("dr: the failover steps do not add up to the target")
@@ -311,7 +312,7 @@ def mistakes():
         ("the agent cannot attach", lambda d: d.image["modules"].remove("java.instrument")),
         ("tier 1 may lose 5 minutes", lambda d: d.src["tiers"][1].update(rpo_minutes=5)),
         ("Redis may lose 2 minutes", lambda d: d.regions["stores"]["redis-features"].update(rpo_seconds=120)),
-        ("India fails over to Singapore", lambda d: d.regions["cells"]["india"]["secondary"].update(region="ap-southeast-1")),
+        ("Nigeria fails over to Ireland", lambda d: d.regions["cells"]["nigeria"]["secondary"].update(region="eu-west-1")),
         ("failover slower than the RTO", lambda d: (d.regions["failover"]["steps"][3].update(seconds=300), d.regions["failover"].update(target_seconds=395))),
         ("detection faster than Route 53 can see", lambda d: d.regions["failover"]["steps"][0].update(seconds=10)),
         ("MirrorMaker renames topics", lambda d: d.regions["mirrormaker"].update(replication_policy="org.apache.kafka.connect.mirror.DefaultReplicationPolicy")),

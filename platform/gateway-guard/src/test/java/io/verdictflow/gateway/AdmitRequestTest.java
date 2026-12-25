@@ -43,13 +43,13 @@ class AdmitRequestTest {
     private static final String KEY = "k-0123456789";
     private static final String PAN = "4000000000000002";
     private static final String PAYMENT = """
-            {"channelReference":"r-1","%s":"%s","amount":{"amountMinor":"1000","currency":"INR"},"channel":"CHANNEL_ECOMMERCE",
-             "merchant":{"merchantId":"m-1","mcc":"5411","country":"IN"},"transactionTime":"2026-12-20T10:00:00Z","market":"IN"}""";
+            {"channelReference":"r-1","%s":"%s","amount":{"amountMinor":"1000","currency":"NGN"},"channel":"CHANNEL_ECOMMERCE",
+             "merchant":{"merchantId":"m-1","mcc":"5411","country":"NG"},"transactionTime":"2026-12-20T10:00:00Z","market":"NG"}""";
 
     private final List<String> events = new ArrayList<>();
     private final List<String> answered = new ArrayList<>();
     private final Clients clients = new Clients(List.of(new Client("large", "large-acquirer", Set.of(), Optional.empty()), new Client("issuer", "issuer-core", Set.of(), Optional.empty()),
-            new Client("old", "legacy", Set.of("IN"), Optional.of(new ApiKey(Clients.sha256(KEY), List.of("198.51.100.0/24"), LocalDate.parse("2026-12-31"))))));
+            new Client("old", "legacy", Set.of("NG"), Optional.of(new ApiKey(Clients.sha256(KEY), List.of("198.51.100.0/24"), LocalDate.parse("2026-12-31"))))));
     private final Clock clock = Clock.fixed(NOW, ZoneOffset.UTC);
     private final AdmitRequest admit = admit(clock);
 
@@ -80,11 +80,11 @@ class AdmitRequestTest {
     }
 
     private static Map<String, Object> machine(String id, String scope) {
-        return Map.of("sub", id, "client_id", id, "scope", scope, "markets", "IN");
+        return Map.of("sub", id, "client_id", id, "scope", scope, "markets", "NG");
     }
 
     private static Map<String, Object> person(String scope) {
-        return Map.of("sub", "p-1", "roles", List.of("some-role"), "scope", scope, "markets", "IN");
+        return Map.of("sub", "p-1", "roles", List.of("some-role"), "scope", scope, "markets", "NG");
     }
 
     private static Map<String, Object> bound(Map<String, Object> claims, String print) {
@@ -197,7 +197,7 @@ class AdmitRequestTest {
 
     @Test
     void aWrongBodyIsExplainedWithoutItsValues() {
-        String body = PAYMENT.formatted("networkToken", "t").replace("\"IN\"}", "\"IN\",\"cvv\":\"123\",\"" + PAN + "\":\"x\"}").replace("CHANNEL_ECOMMERCE", PAN).replace("\"currency\":\"INR\"", "\"currency\":\"INR\",\"note\":\"" + PAN + "\"");
+        String body = PAYMENT.formatted("networkToken", "t").replace("\"NG\"}", "\"NG\",\"cvv\":\"123\",\"" + PAN + "\":\"x\"}").replace("CHANNEL_ECOMMERCE", PAN).replace("\"currency\":\"NGN\"", "\"currency\":\"NGN\",\"note\":\"" + PAN + "\"");
         Refused r = (Refused) admit.admit(post(body, machine("large", "transactions:submit"), null));
         assertThat(r.reason()).isEqualTo(Refusal.INVALID);
         assertThat(r.message()).contains("unknown field cvv", "/channel: not one of the allowed values", "/amount: unknown field note").doesNotContain(PAN).doesNotContain("123");

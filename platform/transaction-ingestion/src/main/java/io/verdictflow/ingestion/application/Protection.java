@@ -6,7 +6,9 @@ import io.verdictflow.card.CardNumber;
 import io.verdictflow.card.Keyring;
 import io.verdictflow.card.PersonalValues;
 import io.verdictflow.common.v1.AddressRef;
+import io.verdictflow.common.v1.AgentDetails;
 import io.verdictflow.common.v1.TransactionCore;
+import io.verdictflow.common.v1.TransferDetails;
 import io.verdictflow.common.v1.UpiDetails;
 import io.verdictflow.ingestion.application.Refused.Reason;
 import io.verdictflow.services.v1.SubmitTransactionRequest;
@@ -33,13 +35,13 @@ public final class Protection {
         this.persons = new PersonalValues(personKeys);
     }
 
-    public Ledger.Intake protect(SubmitTransactionRequest r, CardNumber card, Client client, Instant now) {
+    public Ledger.Intake protect(SubmitTransactionRequest r, Optional<CardNumber> card, Client client, Instant now) {
         boolean token = r.getCardCase() != CardCase.PAN;
-        TransactionCore.Builder core = TransactionCore.newBuilder().setTransactionId(UUID.randomUUID().toString()).setChannelReference(r.getChannelReference()).setCardBin(card.bin()).setAmount(r.getAmount())
+        TransactionCore.Builder core = TransactionCore.newBuilder().setTransactionId(UUID.randomUUID().toString()).setChannelReference(r.getChannelReference()).setCardBin(card.map(CardNumber::bin).orElse("")).setAmount(r.getAmount())
                 .setChannel(r.getChannel()).setEntryMode(r.getEntryMode()).setMerchant(r.getMerchant()).setTransactionTime(r.getTransactionTime())
                 .setReceivedAt(Timestamp.newBuilder().setSeconds(now.getEpochSecond()).setNanos(now.getNano())).setMarket(r.getMarket()).setIsCardOnFile(r.getIsCardOnFile());
         if (!token) {
-            core.setCardLast4(card.lastFour()); // the last digits of a token are not those on the card
+            card.ifPresent(c -> core.setCardLast4(c.lastFour())); // the last digits of a token are not those on the card
         }
         if (!r.getDeviceFingerprintId().isBlank()) {
             core.setDeviceFingerprintHash(persons.device(r.getDeviceFingerprintId()));
@@ -47,13 +49,21 @@ public final class Protection {
         if (r.hasUpi()) {
             core.setUpi(UpiDetails.newBuilder().setPayerVpaHash(hashedVpa(r.getUpi().getPayerVpa())).setPayeeVpaHash(hashedVpa(r.getUpi().getPayeeVpa())).setIsCollectRequest(r.getUpi().getIsCollectRequest()));
         }
+        if (r.hasTransfer()) {
+            core.setTransfer(TransferDetails.newBuilder().setPayerAccountHash(persons.account(r.getTransfer().getPayerAccountToken()))
+                    .setBeneficiaryAccountHash(persons.account(r.getTransfer().getBeneficiaryAccountToken())).setBeneficiaryBank(r.getTransfer().getBeneficiaryBank()));
+        }
+        if (r.hasAgent()) {
+            core.setAgent(AgentDetails.newBuilder().setAgentId(r.getAgent().getAgentId()));
+        }
         if (r.hasShippingAddress()) {
             var a = r.getShippingAddress();
             core.setShippingAddress(AddressRef.newBuilder().setAddressHash(persons.address(a.getLine1(), a.getLine2(), a.getPostalCode(), a.getCountry())).setCity(a.getCity()).setState(a.getState())
                     .setCountry(a.getCountry()).setPostalCode(a.getPostalCode()));
         }
         Optional<String> accountReference = Optional.of(r.getPaymentAccountReference()).filter(s -> !s.isEmpty());
-        return new Ledger.Intake(client.id(), contentHashes(r), core.build(), r.getIpAddress(), cards.candidates(card, token, accountReference));
+        return new Ledger.Intake(client.id(), contentHashes(r), core.build(), r.getIpAddress(),
+                card.map(c -> cards.candidates(c, token, accountReference)).orElseGet(() -> cards.candidates(r.getTransfer().getPayerAccountToken())));
     }
 
     public String ipHash(String address) {

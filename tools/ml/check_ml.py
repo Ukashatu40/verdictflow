@@ -12,7 +12,7 @@ import jsonschema
 
 from ml_lib import STUDY, load, study_fingerprint, study_rows, training_fingerprint, twelve_services
 
-GROUPS = {"transaction", "cardholder", "velocity", "distance", "device_network", "derived"}  #
+GROUPS = {"transaction", "cardholder", "velocity", "distance", "device_network", "derived", "transfer"}
 
 
 def collect():
@@ -29,7 +29,7 @@ def problems(c):
     names = [f["name"] for f in features]
     store = {f["name"] for f in c["windows"]["features"]} | {f["name"] for f in c["windows"]["batch"]}
     need(len(names) == len(set(names)), "a model feature is listed twice")
-    need({f["group"] for f in features} == GROUPS, "the six feature categories are not all covered")
+    need({f["group"] for f in features} == GROUPS, "the feature categories are not all covered")
     for f in features:
         if f["tier"] in ("realtime", "batch"):
             for n in f.get("needs", [f["name"]]):

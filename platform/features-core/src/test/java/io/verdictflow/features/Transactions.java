@@ -14,7 +14,18 @@ final class Transactions {
 
     private Transactions() {}
 
-    static EnrichedTransaction tx(String id, String card, long second, double inr, Channel channel, String merchant, String country) {
+    /** A transfer or a payout at an agent, without a card number, device or address. */
+    static EnrichedTransaction transfer(String id, String payer, String beneficiary, long second, double naira, Channel channel) {
+        EnrichedTransaction.Builder tx = tx(id, payer, second, naira, channel, "agent-1", "NG").toBuilder();
+        if (channel == Channel.CHANNEL_AGENT_POS) {
+            tx.getCoreBuilder().getAgentBuilder().setAgentId("agent-1");
+        } else {
+            tx.getCoreBuilder().getTransferBuilder().setPayerAccountHash(payer).setBeneficiaryAccountHash(beneficiary);
+        }
+        return tx.build();
+    }
+
+    static EnrichedTransaction tx(String id, String card, long second, double naira, Channel channel, String merchant, String country) {
         long at = T0 + second * 1000;
         Timestamp time = Timestamp.newBuilder().setSeconds(at / 1000).build();
         return EnrichedTransaction.newBuilder()
@@ -22,7 +33,7 @@ final class Transactions {
                         .setDeviceFingerprintHash("dev-" + card)
                         .setMerchant(MerchantRef.newBuilder().setMerchantId(merchant).setCountry(country).setMcc("5411")))
                 .setIp(IpEnrichment.newBuilder().setIpHash("ip-1"))
-                .setBaseAmount(Money.newBuilder().setAmountMinor(Math.round(inr * 100)).setCurrency("INR"))
+                .setBaseAmount(Money.newBuilder().setAmountMinor(Math.round(naira * 100)).setCurrency("NGN"))
                 .build();
     }
 }

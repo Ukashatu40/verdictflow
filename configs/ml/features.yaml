@@ -1,5 +1,5 @@
 # Input features of the fraud models, in the order of the model input.
-# group: the six categories of the requirements. tier: where the value comes from at decision time.
+# group: the kind of evidence. tier: where the value comes from at decision time.
 #   request   calculated from the enriched transaction
 #   profile   part of the transaction, from customer-profile (90 day aggregates)
 #   realtime  window in feature-store, recorded during the decision (ADR-010)
@@ -9,9 +9,12 @@
 # The code that calculates these values is the same for training and for serving.
 version: 1
 features:
-  - {name: amount_inr, group: transaction, tier: request}
+  - {name: amount, group: transaction, tier: request}
   - {name: is_ecommerce, group: transaction, tier: request}
   - {name: is_atm, group: transaction, tier: request}
+  - {name: is_transfer, group: transaction, tier: request}
+  - {name: is_ussd, group: transaction, tier: request}
+  - {name: is_agent_pos, group: transaction, tier: request}
   - {name: is_cash_like_mcc, group: transaction, tier: request}
   - {name: is_electronics_mcc, group: transaction, tier: request}
   - {name: local_hour, group: transaction, tier: request, drift: false} # the clock does not drift
@@ -49,7 +52,18 @@ features:
   - {name: amount_zscore_90d, group: derived, tier: profile}
   - {name: amount_ratio_90d, group: derived, tier: profile}
   - {name: seconds_since_previous, group: derived, tier: realtime}
-# Named by the requirements, not in version 1 of the model.
+  - {name: is_new_beneficiary, group: transfer, tier: request}
+  - {name: beneficiary_age_days, group: transfer, tier: request}
+  - {name: beneficiary_payers_60m, group: transfer, tier: realtime}
+  - {name: beneficiary_payers_24h, group: transfer, tier: realtime}
+  - {name: transfer_sum_24h, group: transfer, tier: realtime}
+  - {name: ussd_count_60m, group: transfer, tier: realtime}
+  - {name: near_limit_count_24h, group: transfer, tier: realtime}
+  - {name: days_since_sim_change, group: device_network, tier: request}
+  - {name: meters_from_registered_place, group: distance, tier: request}
+  - {name: cash_out_sum_24h, group: velocity, tier: realtime}
+  - {name: agent_cash_out_sum_24h, group: velocity, tier: realtime}
+# Wanted, not in version 1 of the model.
 later:
   - {name: is_holiday, why: "needs a holiday calendar per market in reference-data"}
   - {name: preferred_merchants, why: "top 10 merchants per card; the synthetic data has no merchant loyalty"}

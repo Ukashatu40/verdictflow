@@ -9,7 +9,7 @@ marks properties beyond the core model. All identifiers are hashes: the graph ho
 | Node | Key | Properties | Filled from |
 |---|---|---|---|
 | Card | card_hash | card_hash , bin , issuer , product_type , created_at  | fraud.transactions.enriched |
-| Account | account_id | account_id , type , status , opened_at  | fraud.transactions.enriched (profile and UPI) |
+| Account | account_id | account_id , type , status , opened_at  | fraud.transactions.enriched (profile, bank transfers and instant payment apps) |
 | Customer | customer_hash | customer_hash , risk_tier  | fraud.transactions.enriched, fraud.profiles.updates |
 | Device | device_fingerprint | device_fingerprint , os , browser , first_seen  | fraud.transactions.enriched |
 | IPAddress | ip_hash | ip_hash , country , city , is_vpn , is_proxy , is_tor  | fraud.transactions.enriched |
@@ -32,7 +32,7 @@ Every node can also have
 
 | Edge | Between | Properties | Removed |
 |---|---|---|---|
-| TRANSACTED_WITH | Card -> Merchant | timestamp (datetime, last payment), amount (float, last payment in INR), channel (string, last payment), first_at (datetime ), transactions (integer ) | 180 days after the last event |
+| TRANSACTED_WITH | Card -> Merchant | timestamp (datetime, last payment), amount (float, last payment in naira), channel (string, last payment), first_at (datetime ), transactions (integer ) | 180 days after the last event |
 | SHARED_DEVICE | Card -> Device | first_shared_at (datetime), last_shared_at (datetime) | 180 days after the last event |
 | SHARED_ADDRESS | Card -> PhysicalAddress<br>Merchant -> PhysicalAddress<br>Customer -> PhysicalAddress | relationship_type (string: shipping, ships_to, home), first_at (datetime ), last_at (datetime ) | 180 days after the last event, except home: when the registration ends, or with its owner |
 | SAME_BENEFICIARY | Account -> Account | transfer_count (integer), first_at (datetime ), last_at (datetime ) | 180 days after the last event |

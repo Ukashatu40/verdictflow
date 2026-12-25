@@ -28,13 +28,13 @@ def ago(**kw):
 
 def payment(n, merchant, at, device=None, address=None, ip=None, opened=2000, payer=None, payee=None, name=None):
     return {"card": f"card-{n}", "card_created_at": NOW - dt.timedelta(days=opened), "bin": "431940", "issuer": "Sample Bank", "product": "CLASSIC", "merchant": merchant, "merchant_name": name, "mcc": "5732", "at": at,
-            "amount": 1500.0, "channel": "ECOMMERCE" if device else "UPI" if payer else "POS", "device": device, "os": "Android", "browser": "Chrome", "ip": ip, "ip_country": "IN", "ip_city": "Pune", "is_vpn": False, "is_proxy": False,
-            "is_tor": False, "address": address, "city": "Pune", "state": "MH", "address_country": "IN", "zip": "411001", "customer": f"cust-{n}", "account": f"acct-{n}", "risk_tier": "MEDIUM", "payer": payer, "payee": payee}
+            "amount": 1500.0, "channel": "ECOMMERCE" if device else "UPI" if payer else "POS", "device": device, "os": "Android", "browser": "Chrome", "ip": ip, "ip_country": "NG", "ip_city": "Ikeja", "is_vpn": False, "is_proxy": False,
+            "is_tor": False, "address": address, "city": "Ikeja", "state": "Lagos State", "address_country": "NG", "zip": "100271", "customer": f"cust-{n}", "account": f"acct-{n}", "risk_tier": "MEDIUM", "payer": payer, "payee": payee}
 
 
 def identity(n, phone, home):
-    return {"customer": f"cust-{n}", "at": ago(days=60), "phones": [{"ref": phone, "carrier": "sample", "country": "IN"}], "emails": [{"ref": f"mail-{n}", "domain": "mail.example", "disposable": False}],
-            "addresses": [{"ref": home, "city": "Pune", "state": "MH", "country": "IN", "zip": "411001"}]}
+    return {"customer": f"cust-{n}", "at": ago(days=60), "phones": [{"ref": phone, "carrier": "sample", "country": "NG"}], "emails": [{"ref": f"mail-{n}", "domain": "mail.example", "disposable": False}],
+            "addresses": [{"ref": home, "city": "Ikeja", "state": "Lagos State", "country": "NG", "zip": "100271"}]}
 
 
 # People 1-2 are a family. 3 and 4 are victims whose cards a thief uses. 11-14 are invented customers. 21-33 order with one

@@ -14,7 +14,7 @@ import java.util.Map;
 public final class Derived {
 
     /** Issuing markets of VerdictFlow. */
-    private static final Map<String, ZoneId> ZONES = Map.of("IN", ZoneId.of("Asia/Kolkata"), "SG", ZoneId.of("Asia/Singapore"), "AE", ZoneId.of("Asia/Dubai"));
+    private static final Map<String, ZoneId> ZONES = Map.of("NG", ZoneId.of("Africa/Lagos"), "GH", ZoneId.of("Africa/Accra"), "KE", ZoneId.of("Africa/Nairobi"));
 
     private Derived() {}
 
@@ -26,9 +26,22 @@ public final class Derived {
         return tx.hasDevice() && !tx.getDevice().getLookupSkipped();
     }
 
-    /** In rupees. */
+    /** In naira. */
     public static Double amount(EnrichedTransaction tx) {
         return tx.hasBaseAmount() ? tx.getBaseAmount().getAmountMinor() / 100.0 : null;
+    }
+
+    public static boolean hasBeneficiary(EnrichedTransaction tx) {
+        return tx.hasBeneficiary() && !tx.getBeneficiary().getLookupSkipped();
+    }
+
+    /** Null when the payment does not depend on a phone, or the operator did not answer. */
+    public static Double daysSinceSimChange(EnrichedTransaction tx) {
+        return tx.hasSim() && !tx.getSim().getLookupSkipped() ? (double) tx.getSim().getDaysSinceChange() : null;
+    }
+
+    public static Double metersFromRegisteredPlace(EnrichedTransaction tx) {
+        return tx.hasTerminal() && !tx.getTerminal().getLookupSkipped() ? (double) tx.getTerminal().getMetersFromRegisteredPlace() : null;
     }
 
     public static Double amountZScore(EnrichedTransaction tx) {

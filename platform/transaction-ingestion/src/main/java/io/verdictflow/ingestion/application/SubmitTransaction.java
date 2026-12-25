@@ -1,12 +1,15 @@
 package io.verdictflow.ingestion.application;
 
 import io.verdictflow.card.CardNumber;
+import io.verdictflow.common.v1.BeneficiaryEnrichment;
 import io.verdictflow.common.v1.CardEnrichment;
 import io.verdictflow.common.v1.DecisionAction;
 import io.verdictflow.common.v1.DeviceEnrichment;
 import io.verdictflow.common.v1.EnrichedTransaction;
 import io.verdictflow.common.v1.IpEnrichment;
 import io.verdictflow.common.v1.ProfileSummary;
+import io.verdictflow.common.v1.SimEnrichment;
+import io.verdictflow.common.v1.TerminalEnrichment;
 import io.verdictflow.common.v1.TransactionCore;
 import io.verdictflow.events.v1.RiskDecision;
 import io.verdictflow.ingestion.application.Ledger.Accepted;
@@ -73,7 +76,7 @@ public final class SubmitTransaction {
 
     private Answer process(SubmitTransactionRequest request, Client client) {
         Instant now = clock.instant();
-        CardNumber card = validator.check(request, client, now);
+        Optional<CardNumber> card = validator.check(request, client, now);
         String ipHash = request.getIpAddress().isEmpty() ? "" : protection.ipHash(request.getIpAddress());
         Accepted accepted = ledger.accept(protection.protect(request, card, client, now));
         TransactionCore core = accepted.core();
@@ -98,6 +101,11 @@ public final class SubmitTransaction {
         var profile = ask(() -> enrichment.profile(core.getCardNumberHash()));
         var device = ask(() -> request.getDeviceFingerprintId().isBlank() ? Optional.empty() : enrichment.device(request.getDeviceFingerprintId(), request.getIpAddress()));
         var location = ask(() -> request.getIpAddress().isEmpty() ? Optional.empty() : enrichment.location(request.getIpAddress()));
+        boolean transfer = core.hasTransfer();
+        boolean located = request.getAgent().hasTerminalLatitude();
+        var beneficiary = ask(() -> transfer ? enrichment.beneficiary(core.getCardNumberHash(), core.getTransfer().getBeneficiaryAccountHash()) : Optional.empty());
+        var sim = ask(() -> transfer ? enrichment.sim(core.getCardNumberHash()) : Optional.empty());
+        var terminal = ask(() -> located ? enrichment.terminal(core.getMerchant().getTerminalId(), request.getAgent().getTerminalLatitude(), request.getAgent().getTerminalLongitude()) : Optional.empty());
         EnrichedTransaction.Builder tx = EnrichedTransaction.newBuilder().setCore(core)
                 .setCard(CardEnrichment.newBuilder().setIssuingCountry(core.getMarket()).setIsInternational(!core.getMarket().equals(core.getMerchant().getCountry())));
         tx.setProfile(profile.join().orElseGet(() -> missing(tx, "profile", ProfileSummary.newBuilder().setIsDefaultProfile(true).build())));
@@ -106,6 +114,13 @@ public final class SubmitTransaction {
         }
         if (!ipHash.isEmpty()) {
             tx.setIp(location.join().orElseGet(() -> missing(tx, "geo", IpEnrichment.getDefaultInstance())).toBuilder().setIpHash(ipHash));
+        }
+        if (transfer) {
+            tx.setBeneficiary(beneficiary.join().orElseGet(() -> missing(tx, "beneficiary", BeneficiaryEnrichment.newBuilder().setLookupSkipped(true).build())));
+            tx.setSim(sim.join().orElseGet(() -> missing(tx, "sim", SimEnrichment.newBuilder().setLookupSkipped(true).build())));
+        }
+        if (core.hasAgent()) {
+            tx.setTerminal(terminal.join().orElseGet(() -> missing(tx, "terminal", TerminalEnrichment.newBuilder().setLookupSkipped(true).build())));
         }
         enrichment.inBaseCurrency(core.getAmount()).ifPresentOrElse(tx::setBaseAmount, () -> missing(tx, "fx", null));
         return tx.build();

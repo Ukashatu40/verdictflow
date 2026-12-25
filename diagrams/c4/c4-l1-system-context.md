@@ -21,7 +21,7 @@ flowchart LR
   CBS["Core banking system<br/>[External system]"]:::ext
   APP["Customer mobile app<br/>[External system]"]:::ext
   TPE["Third-party enrichment services<br/>[Device fingerprint, IP geolocation, velocity data]"]:::ext
-  REG["Regulatory reporting systems<br/>[RBI, FIU-IND, others]"]:::ext
+  REG["Regulatory reporting systems<br/>[CBN, NFIU, others]"]:::ext
   LEG["Legacy monolith<br/>[Java, migration period]"]:::ext
   CBK["Chargeback systems<br/>[ASSUMED]"]:::ext
   CMS["Issuer card management system<br/>[ASSUMED]"]:::ext

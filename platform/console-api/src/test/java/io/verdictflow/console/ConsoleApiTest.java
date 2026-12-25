@@ -7,6 +7,7 @@ import com.networknt.schema.Schema;
 import com.networknt.schema.SchemaRegistry;
 import com.networknt.schema.SpecificationVersion;
 import io.verdictflow.console.application.CaseStore;
+import io.verdictflow.console.application.Deadlines;
 import io.verdictflow.console.application.DecisionStore;
 import io.verdictflow.services.v1.Case;
 import io.verdictflow.services.v1.CaseStatus;
@@ -16,10 +17,13 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
@@ -64,7 +68,7 @@ class ConsoleApiTest {
 
     @Test
     void storiesAreDecidedByAllThreeEnginesAndStored() throws Exception {
-        assertThat(get("/api/v1/scenarios", "/scenarios", 200).get("scenarios")).hasSizeGreaterThanOrEqualTo(3);
+        assertThat(get("/api/v1/scenarios", "/scenarios", 200).get("scenarios")).hasSize(10);
         assertThat(play("ordinary").get("action").asString()).isEqualTo("DECISION_ACTION_AUTO_APPROVE");
         JsonNode takeover = play("account-takeover");
         assertThat(takeover.get("action").asString()).isEqualTo("DECISION_ACTION_AUTO_DECLINE");
@@ -82,6 +86,52 @@ class ConsoleApiTest {
         assertThat(picture.get("nodes")).hasSize(1 + 2 + 24); // the card, its device and address, and as many other cards as are drawn
         assertThat(picture.get("hidden").asInt()).isEqualTo(20);
         assertThat(get("/api/v1/decisions?limit=1", "/decisions", 200).get("decisions").get(0).get("transactionId").asString()).isNotEmpty();
+    }
+
+    /** Story, decision, a rule that must be among the reasons, and the warning of the customer. */
+    @ParameterizedTest(name = "{0}")
+    @CsvSource({
+            "ordinary, AUTO_APPROVE, , ",
+            "savings-group, AUTO_APPROVE, , ",
+            "new-phone, MANUAL_REVIEW, DEV-001, payment-stopped",
+            "sim-swap, AUTO_DECLINE, TRF-001, sim-changed",
+            "transfer-scam, STEP_UP_AUTH, TRF-002, transfer-warning",
+            "mule-account, AUTO_DECLINE, TRF-004, risky-account",
+            "ussd-night, AUTO_DECLINE, TRF-003, ussd-night",
+            "pos-agent, AUTO_DECLINE, AGT-001, pos-moved",
+            "account-takeover, AUTO_DECLINE, DEV-002, payment-stopped",
+            "card-testing, AUTO_DECLINE, VEL-005, payment-stopped"})
+    void everyStoryEndsAsItsTextSays(String story, String action, String rule, String warning) throws Exception {
+        JsonNode decision = play(story);
+        List<String> rules = decision.path("triggeredRules").valueStream().map(r -> r.get("ruleId").asString()).toList();
+        assertThat(decision.get("action").asString()).as(rules + " " + decision.path("riskScore")).isEqualTo("DECISION_ACTION_" + action);
+        JsonNode told = get("/api/v1/transactions/" + decision.get("transactionId").asString() + "/warning", "/transactions/{id}/warning", 200).path("warning");
+        if (rule == null) {
+            assertThat(told.isMissingNode()).isTrue();
+        } else {
+            assertThat(rules).contains(rule);
+            assertThat(told.get("id").asString()).isEqualTo(warning);
+            assertThat(told.get("texts").properties()).hasSize(3);
+        }
+    }
+
+    @Test
+    void aMuleAccountIsSeenInTheGraph() throws Exception {
+        JsonNode decision = play("mule-account");
+        assertThat(decision.get("topologyMatches").valueStream().map(m -> m.get("templateId").asString())).contains("GT-03");
+        JsonNode picture = get("/api/v1/transactions/" + decision.get("transactionId").asString() + "/graph", "/transactions/{id}/graph", 200);
+        assertThat(picture.get("nodes").valueStream().filter(n -> n.get("type").asString().equals("Account"))).as("8 payers, the mule, and where the money goes").hasSize(10);
+    }
+
+    /** Payment on Friday. 14 working days later is a Thursday. */
+    @Test
+    void deadlinesCountWorkingDaysAndStartWithTheComplaint() throws Exception {
+        assertThat(Deadlines.addWorkingDays(Instant.parse("2026-12-25T09:00:00Z"), 14)).isEqualTo(Instant.parse("2027-01-14T09:00:00Z"));
+        String payment = play("sim-swap").get("transactionId").asString();
+        String id = openCase(payment);
+        post("/api/v1/cases/" + id + "/assignment", "{\"analystId\":\"analyst-1\",\"expectedVersion\":1}", 200);
+        JsonNode decided = post("/api/v1/cases/" + id + "/decision", "{\"disposition\":\"CASE_DISPOSITION_CONFIRMED_FRAUD\",\"justification\":\"CUSTOMER_DENIED_PAYMENT\",\"expectedVersion\":2}", 200);
+        assertThat(decided.at("/case/deadlines").valueStream().map(d -> d.get("id").asString())).containsExactly("notify-other-bank", "conclude-investigation", "refund");
     }
 
     @Test

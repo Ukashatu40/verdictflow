@@ -67,7 +67,7 @@ class Intake(Exception):
     pass
 
 class Chain:
-    def __init__(self, chain_id="IN"):
+    def __init__(self, chain_id="NG"):
         self.chain_id = chain_id
         self.records, self.segments, self.pending = [], [], []
         self.head = ZERO
@@ -132,10 +132,10 @@ def check(name, ok, detail=""):
     results.append(ok)
     print(f"  {'PASS' if ok else 'FAIL'}  {name}{(': ' + detail) if detail else ''}")
 
-chain = Chain("IN")
+chain = Chain("NG")
 for i in range(1000):
     customer = f"customer-{i % 7}"
-    event = {"event_type": "FRAUD_DECISION", "jurisdiction": "IN", "actor_id": "risk-scoring", "resource_type": "transaction",
+    event = {"event_type": "FRAUD_DECISION", "jurisdiction": "NG", "actor_id": "risk-scoring", "resource_type": "transaction",
              "resource_id": f"tx-{i}", "action": "decide", "trace_id": f"t{i}", "subject_refs": [chain.token(customer), chain.token(f"device-{i % 5}")],
              "after_state": {"score": 100 + i % 700, "action": "APPROVE", "device": chain.token(f"device-{i % 5}")}}
     chain.append(event, payload_digest(event), f"2026-12-18T10:{i // 60 % 60:02d}:{i % 60:02d}Z")
@@ -198,7 +198,7 @@ proof = merkle_proof(hs, 37)
 check("an inclusion proof verifies against the signed segment root", verify_proof(hs[37], proof, chain.segments[0]["root"]), f"{len(proof)} hashes")
 check("the proof fails for a different entry", not verify_proof(hs[38], proof, chain.segments[0]["root"]))
 
-bad = {"event_type": "CONFIGURATION_CHANGE", "jurisdiction": "IN", "after_state": {"note": "contact a@b.example"}}
+bad = {"event_type": "CONFIGURATION_CHANGE", "jurisdiction": "NG", "after_state": {"note": "contact a@b.example"}}
 for name, ev, dg in (("an event whose digest does not match", {"event_type": "RULE_CHANGE"}, b"\x01" * 32),
                      ("an event with an email address in a state field", bad, payload_digest(bad)),
                      ("an event with a card number in a state field", {"after_state": {"pan": "4111 1111 1111 1111"}}, payload_digest({"after_state": {"pan": "4111 1111 1111 1111"}}))):

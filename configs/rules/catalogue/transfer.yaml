@@ -1,0 +1,132 @@
+# Rules for bank transfers and USSD. Sources: docs/06-compliance/nigeria.md.
+rules:
+  - rule_id: TRF-001
+    version: 1
+    name: Transfer shortly after a SIM change
+    description: The SIM card was replaced less than 3 days ago and more than 20,000 naira leaves the account. After a SIM swap the thief receives the codes, so the check must not be a code by SMS. 20,000 naira is the amount from which the CBN framework for USSD of 2018 asks for a second factor (6.10); 3 days is ASSUMED.
+    category: transfer
+    severity: critical
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: cardholder
+    applies_to: {channels: [BANK_TRANSFER, USSD]}
+    priority: 700
+    when:
+      and:
+        - {field: sim.days_since_change, operator: lt, value: 3}
+        - {field: transaction.amount, operator: gt, value: 20000}
+    actions:
+      - {type: score_adjust, delta: 450}
+      - {type: step_up_auth, method: BIOMETRIC}
+      - {type: flag}
+    max_evaluation_time_ms: 1
+
+  - rule_id: TRF-002
+    version: 1
+    name: Unusually large first payment to a beneficiary
+    description: The customer never paid this account before, and the amount is at least 50,000 naira and more than 3 standard deviations above the usual. Typical when somebody is talked into a payment. The customer sees a warning before the money leaves. Both limits are ASSUMED.
+    category: transfer
+    severity: high
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: cardholder
+    applies_to: {channels: [BANK_TRANSFER, USSD]}
+    priority: 710
+    when:
+      and:
+        - {field: beneficiary.is_new, operator: eq, value: true}
+        - {field: transaction.amount, operator: gte, value: 50000}
+        - {field: derived.amount_zscore_90d, operator: gt, value: 3}
+    actions:
+      - {type: score_adjust, delta: 260}
+      - {type: step_up_auth, method: CHALLENGE}
+      - {type: notify, channel: IN_APP, template: transfer-warning}
+    max_evaluation_time_ms: 1
+
+  - rule_id: TRF-003
+    version: 1
+    name: Account emptied over USSD at night
+    description: A third USSD transfer within an hour between midnight and 05:59. USSD needs no internet and no unlocked phone, so a stolen phone or SIM card is enough together with the PIN. The number is ASSUMED.
+    category: transfer
+    severity: high
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: cardholder
+    applies_to: {channels: [USSD]}
+    priority: 720
+    when:
+      and:
+        - {field: derived.local_hour, operator: between, value: [0, 5]}
+        - {field: transaction.id, temporal_window: {aggregate: count, duration: 60m, stream: card_ussd}, operator: gte, value: 3}
+    actions:
+      - {type: score_adjust, delta: 400}
+      - {type: flag}
+    max_evaluation_time_ms: 1
+
+  - rule_id: TRF-004
+    version: 1
+    name: Young account collects from many payers
+    description: More than 5 people pay the same account within an hour, and that account is less than 90 days old. This is how an account collects the money of a scam before it is passed on. Savings groups and collections for a wedding also have many payers, but rarely a new account. The numbers are ASSUMED.
+    category: transfer
+    severity: high
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: beneficiary
+    applies_to: {channels: [BANK_TRANSFER, USSD]}
+    priority: 730
+    when:
+      and:
+        - {field: beneficiary.account_age_days, operator: lt, value: 90}
+        - {field: transaction.card, temporal_window: {aggregate: count, distinct: true, duration: 60m, stream: beneficiary_all}, operator: gt, value: 5}
+    actions:
+      - {type: score_adjust, delta: 450}
+      - {type: flag}
+    max_evaluation_time_ms: 1
+
+  - rule_id: TRF-005
+    version: 1
+    name: Repeated payments just below a limit
+    description: Three payments of 90,000 to 100,000 naira within a day. Splitting an amount to stay below a limit is a sign of money laundering. The numbers are ASSUMED.
+    category: transfer
+    severity: medium
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: cardholder
+    applies_to: {channels: [BANK_TRANSFER, USSD]}
+    priority: 740
+    when:
+      field: transaction.id
+      temporal_window: {aggregate: count, duration: 24h, stream: card_near_limit}
+      operator: gte
+      value: 3
+    actions:
+      - {type: score_adjust, delta: 250}
+      - {type: flag}
+    max_evaluation_time_ms: 1
+
+  - rule_id: TRF-006
+    version: 1
+    name: USSD above the daily limit
+    description: More than 100,000 naira over USSD within 24 hours. The limit per customer and day is in the CBN framework for USSD of 2018 (6.9); a customer who signed an indemnity may have a higher one. Measured over 24 hours, not per calendar day.
+    category: transfer
+    severity: medium
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: cardholder
+    applies_to: {channels: [USSD]}
+    priority: 750
+    when:
+      field: transaction.amount
+      temporal_window: {aggregate: sum, duration: 24h, stream: card_ussd}
+      operator: gt
+      value: 100000
+    actions:
+      - {type: score_adjust, delta: 200}
+      - {type: step_up_auth, method: CHALLENGE}
+    max_evaluation_time_ms: 1

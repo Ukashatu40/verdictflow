@@ -117,7 +117,7 @@ spec:
     - vault/*
     - monitoring/*
     - istio-egress/*
-    - ./objects.ap-south-1.example
+    - ./objects.ng-lagos-1.example
 ---
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter

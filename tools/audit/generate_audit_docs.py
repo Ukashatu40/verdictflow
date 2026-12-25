@@ -133,7 +133,7 @@ rt = d["retention"]
 L += ["", "## (d) Retention and pseudonymisation", "",
       "| Audit type | Minimum in the requirements | Design retention |", "|---|---|---|"]
 for s in d["sizing"]["per_type"]:
-    mn = rt["pdf_minimum_years"].get(s["type"], rt["pdf_minimum_years"]["default"])
+    mn = rt["legal_minimum_years"].get(s["type"], rt["legal_minimum_years"]["default"])
     L.append(f"| {s['type']} | {mn} years | {rt['design_years']} years |")
 ps = d["pseudonymisation"]
 L += ["", "| Jurisdiction (chain) | Retention | Basis |", "|---|---:|---|"]

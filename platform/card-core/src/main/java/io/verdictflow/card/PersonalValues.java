@@ -22,6 +22,11 @@ public final class PersonalValues {
         return keys.hash("vpa", address.strip().toLowerCase(Locale.ROOT));
     }
 
+    /** Payer and beneficiary use the same hash, so that money can be followed through an account. */
+    public String account(String token) {
+        return keys.hash("account", token.strip());
+    }
+
     public String device(String id) {
         return keys.hash("device", id.strip());
     }

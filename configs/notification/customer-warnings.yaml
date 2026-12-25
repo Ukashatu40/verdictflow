@@ -1,0 +1,44 @@
+# What the customer is told when a payment is not simply approved: English (en), Hausa (ha), Nigerian Pidgin (pcm).
+# The first entry with a rule that was triggered is used; the last one has no rules and fits every other case.
+# A text never says which rule was triggered: that would teach a thief how to do better next time.
+# to: who may see it. After a SIM change the phone number may belong to the thief, so no SMS goes there.
+# STATUS: Hausa and Pidgin are drafts until a native speaker has approved them.
+version: 1
+languages: [en, ha, pcm]
+warnings:
+  - id: sim-changed
+    rules: [TRF-001]
+    to: "the app on the phone that the customer has used before, email or branch; never an SMS"
+    en: { title: "We stopped a transfer", text: "The SIM card of your number was replaced a short time ago, so we stopped this transfer. If you did not replace it, tell your bank and your mobile network now. We will not send you a code by SMS about this." }
+    ha: { title: "Mun dakatar da tura kuɗi", text: "An sauya layin SIM na lambarku kwanan nan, don haka mun dakatar da wannan tura kuɗin. Idan ba ku ne kuka sauya shi ba, ku sanar da bankinku da kamfanin layin wayarku yanzu. Ba za mu aiko muku da wata lamba ta SMS a kan wannan ba." }
+    pcm: { title: "We don stop one transfer", text: "Dem change the SIM for your number not too long ago, so we stop this transfer. If no be you change am, tell your bank and your network now now. We no go send you any code by SMS for this matter." }
+  - id: ussd-night
+    rules: [TRF-003]
+    to: "a call from the bank, email or branch: the phone may be stolen"
+    en: { title: "Many transfers from your phone tonight", text: "Several USSD transfers left your account within an hour, and we stopped the last one. If it was not you, call your bank now and block the account." }
+    ha: { title: "An yi ta tura kuɗi daga wayarku a daren nan", text: "An tura kuɗi sau da yawa ta USSD daga asusunku cikin awa ɗaya, kuma mun dakatar da na ƙarshe. Idan ba ku ba ne, ku kira bankinku yanzu a toshe asusun." }
+    pcm: { title: "Plenty transfer don comot from your phone this night", text: "Plenty USSD transfer comot from your account inside one hour, and we stop the last one. If no be you, call your bank now make dem block the account." }
+  - id: risky-account
+    rules: [TRF-004]
+    to: "the screen of the payment"
+    en: { title: "This account looks risky", text: "Many people sent money to this new account within the last hour. This is how scammers collect money. Only send if you know the owner personally." }
+    ha: { title: "Wannan asusu yana da alamar haɗari", text: "Mutane da yawa sun tura kuɗi zuwa wannan sabon asusu cikin awa ɗaya da ta wuce. Haka 'yan damfara suke tara kuɗi. Ku tura ne kawai idan kun san mai asusun da kanku." }
+    pcm: { title: "This account no look safe", text: "Plenty people don send money enter this new account inside one hour. Na so scammers dey collect money. Send only if you know the owner well well." }
+  - id: transfer-warning
+    rules: [TRF-002]
+    to: "the screen of the payment"
+    en: { title: "Stop and check before you send", text: "You have never paid this account before, and the amount is larger than usual for you. The bank will never call you to ask for your PIN, your password or a transfer. If somebody on the phone is telling you to send this money, end the call and ring the number on the back of your card." }
+    ha: { title: "Ku dakata, ku bincika kafin ku tura", text: "Ba ku taɓa tura kuɗi zuwa wannan asusu ba, kuma adadin ya fi wanda kuka saba turawa. Banki ba zai taɓa kiran ku ya nemi PIN ɗinku, kalmar sirrinku ko ku tura kuɗi ba. Idan wani yana gaya muku ta waya ku tura kuɗin nan, ku kashe wayar, ku kira lambar da ke bayan katinku." }
+    pcm: { title: "Wait, check am before you send", text: "You never send money go this account before, and the money big pass wetin you dey normally send. Bank no go ever call you ask for your PIN, your password or make you transfer money. If person dey tell you for phone make you send this money, cut the call and call the number wey dey back of your card." }
+  - id: pos-moved
+    rules: [AGT-001]
+    to: "the screen and the receipt of the terminal"
+    en: { title: "No cash from this POS", text: "This POS terminal is not where it is registered. Take your card back and use another agent. Never tell an agent your PIN." }
+    ha: { title: "Ba za a cire kuɗi a wannan POS ba", text: "Wannan na'urar POS ba ta inda aka yi mata rajista. Ku karɓi katinku, ku je wurin wani wakili. Kada ku taɓa gaya wa wakili PIN ɗinku." }
+    pcm: { title: "No cash from this POS", text: "This POS no dey where dem register am. Collect your card back, go meet another agent. No ever tell agent your PIN." }
+  - id: payment-stopped
+    rules: []
+    to: "the screen of the payment"
+    en: { title: "We are checking this payment", text: "It does not look like your usual payments, so it has not gone through. No money has left your account. If it was not you, call your bank." }
+    ha: { title: "Muna duba wannan biyan kuɗi", text: "Bai yi kama da yadda kuka saba biya ba, don haka bai wuce ba. Babu kuɗin da ya fita daga asusunku. Idan ba ku ba ne, ku kira bankinku." }
+    pcm: { title: "We dey check this payment", text: "E no resemble how you dey normally pay, so e never go through. Money never comot from your account. If no be you, call your bank." }

@@ -53,8 +53,8 @@ final class Rows {
         row.put("customer", known ? tx.getProfile().getCustomerHash() : null);
         row.put("account", known ? tx.getProfile().getAccountHash() : null);
         row.put("risk_tier", text(tx.getProfile().getRiskTier()));
-        row.put("payer", text(core.getUpi().getPayerVpaHash()));
-        row.put("payee", text(core.getUpi().getPayeeVpaHash()));
+        row.put("payer", text(core.hasTransfer() ? core.getTransfer().getPayerAccountHash() : core.getUpi().getPayerVpaHash()));
+        row.put("payee", text(core.hasTransfer() ? core.getTransfer().getBeneficiaryAccountHash() : core.getUpi().getPayeeVpaHash()));
         return row;
     }
 

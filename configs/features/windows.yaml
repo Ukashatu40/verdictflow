@@ -11,14 +11,22 @@ version: 1
 streams:
   - {id: card_all, scope: cardholder, retention: 24h, cap: 500}
   - {id: card_atm, scope: cardholder, retention: 60m, cap: 100, filter: {channel: [ATM]}}
-  - {id: card_present, scope: cardholder, retention: 24h, cap: 100, filter: {channel: [POS, ATM]}}
+  - {id: card_present, scope: cardholder, retention: 24h, cap: 100, filter: {channel: [POS, ATM, AGENT_POS]}}
   - {id: card_ecommerce, scope: cardholder, retention: 24h, cap: 200, filter: {channel: [ECOMMERCE]}}
   - {id: card_cash_like, scope: cardholder, retention: 24h, cap: 100, filter: {mcc: ["7995", "4829", "6051", "6050"]}}
   - {id: device_all, scope: device, retention: 60m, cap: 200}
   - {id: network_all, scope: network, retention: 10m, cap: 500}
   - {id: terminal_all, scope: terminal, retention: 60m, cap: 500}
   # Filtered to small e-commerce payments, otherwise one large merchant would fill its set within a second.
-  - {id: merchant_low_value, scope: merchant, retention: 10m, cap: 1000, filter: {channel: [ECOMMERCE], max_amount_inr: 100}}
+  - {id: merchant_low_value, scope: merchant, retention: 10m, cap: 1000, filter: {channel: [ECOMMERCE], max_amount: 1000}}
+
+  - {id: card_transfer, scope: cardholder, retention: 24h, cap: 200, filter: {channel: [BANK_TRANSFER, USSD]}}
+  - {id: card_ussd, scope: cardholder, retention: 24h, cap: 100, filter: {channel: [USSD]}}
+  - {id: card_cash_out, scope: cardholder, retention: 7d, cap: 200, filter: {channel: [AGENT_POS]}}
+  # Payments of 90% to 100% of the daily USSD limit of 100,000 naira. A change of the limit needs a change here.
+  - {id: card_near_limit, scope: cardholder, retention: 24h, cap: 50, filter: {channel: [BANK_TRANSFER, USSD], min_amount: 90000, max_amount: 100000}}
+  - {id: beneficiary_all, scope: beneficiary, retention: 24h, cap: 1000}
+  - {id: agent_cash_out, scope: agent, retention: 24h, cap: 2000, filter: {channel: [AGENT_POS]}}
 
 # aggregate: count, count_distinct, sum, avg, min, max include the current transaction.
 # previous and previous_age_s describe the transaction before it.
@@ -32,22 +40,31 @@ features:
   - {name: distinct_merchants_60m, stream: card_all, aggregate: count_distinct, of: transaction.merchant_id, duration: 60m}
   - {name: distinct_countries_24h, stream: card_all, aggregate: count_distinct, of: transaction.merchant_country, duration: 24h}
   - {name: seconds_since_previous, stream: card_all, aggregate: previous_age_s, of: transaction.id, duration: 24h}
-  - {name: amount_sum_1h, stream: card_all, aggregate: sum, of: transaction.amount_inr, duration: 1h}
-  - {name: amount_sum_6h, stream: card_all, aggregate: sum, of: transaction.amount_inr, duration: 6h}
-  - {name: amount_sum_12h, stream: card_all, aggregate: sum, of: transaction.amount_inr, duration: 12h}
-  - {name: amount_sum_24h, stream: card_all, aggregate: sum, of: transaction.amount_inr, duration: 24h}
-  - {name: amount_min_24h, stream: card_all, aggregate: min, of: transaction.amount_inr, duration: 24h}
-  - {name: amount_max_24h, stream: card_all, aggregate: max, of: transaction.amount_inr, duration: 24h}
-  - {name: amount_avg_24h, stream: card_all, aggregate: avg, of: transaction.amount_inr, duration: 24h}
+  - {name: amount_sum_1h, stream: card_all, aggregate: sum, of: transaction.amount, duration: 1h}
+  - {name: amount_sum_6h, stream: card_all, aggregate: sum, of: transaction.amount, duration: 6h}
+  - {name: amount_sum_12h, stream: card_all, aggregate: sum, of: transaction.amount, duration: 12h}
+  - {name: amount_sum_24h, stream: card_all, aggregate: sum, of: transaction.amount, duration: 24h}
+  - {name: amount_min_24h, stream: card_all, aggregate: min, of: transaction.amount, duration: 24h}
+  - {name: amount_max_24h, stream: card_all, aggregate: max, of: transaction.amount, duration: 24h}
+  - {name: amount_avg_24h, stream: card_all, aggregate: avg, of: transaction.amount, duration: 24h}
   - {name: atm_distinct_countries_60m, stream: card_atm, aggregate: count_distinct, of: transaction.merchant_country, duration: 60m}
   - {name: ecom_count_24h, stream: card_ecommerce, aggregate: count, of: transaction.id, duration: 24h}
-  - {name: cash_like_sum_24h, stream: card_cash_like, aggregate: sum, of: transaction.amount_inr, duration: 24h}
+  - {name: cash_like_sum_24h, stream: card_cash_like, aggregate: sum, of: transaction.amount, duration: 24h}
   - {name: prev_present_country, stream: card_present, aggregate: previous, of: transaction.merchant_country, duration: 24h}
   - {name: prev_present_age_s, stream: card_present, aggregate: previous_age_s, of: transaction.id, duration: 24h}
   - {name: device_distinct_cards_60m, stream: device_all, aggregate: count_distinct, of: transaction.card, duration: 60m}
   - {name: ip_distinct_cards_10m, stream: network_all, aggregate: count_distinct, of: transaction.card, duration: 10m}
   - {name: terminal_distinct_cards_60m, stream: terminal_all, aggregate: count_distinct, of: transaction.card, duration: 60m}
   - {name: merchant_low_value_cards_10m, stream: merchant_low_value, aggregate: count_distinct, of: transaction.card, duration: 10m}
+  - {name: transfer_sum_24h, stream: card_transfer, aggregate: sum, of: transaction.amount, duration: 24h}
+  - {name: ussd_count_60m, stream: card_ussd, aggregate: count, of: transaction.id, duration: 60m}
+  - {name: ussd_sum_24h, stream: card_ussd, aggregate: sum, of: transaction.amount, duration: 24h}
+  - {name: cash_out_sum_24h, stream: card_cash_out, aggregate: sum, of: transaction.amount, duration: 24h}
+  - {name: cash_out_sum_7d, stream: card_cash_out, aggregate: sum, of: transaction.amount, duration: 7d}
+  - {name: near_limit_count_24h, stream: card_near_limit, aggregate: count, of: transaction.id, duration: 24h}
+  - {name: beneficiary_payers_60m, stream: beneficiary_all, aggregate: count_distinct, of: transaction.card, duration: 60m}
+  - {name: beneficiary_payers_24h, stream: beneficiary_all, aggregate: count_distinct, of: transaction.card, duration: 24h}
+  - {name: agent_cash_out_sum_24h, stream: agent_cash_out, aggregate: sum, of: transaction.amount, duration: 24h}
 
 # Batch features, computed daily per card.
 batch:

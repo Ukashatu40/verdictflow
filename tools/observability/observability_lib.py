@@ -49,14 +49,7 @@ _P = [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4], [5, 8, 0, 
       [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1], [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]]
 
 
-def verhoeff(digits):
-    c = 0
-    for i, d in enumerate(reversed(digits)):
-        c = _D[c][_P[i % 8][int(d)]]
-    return c == 0
-
-
-CHECKS = {"luhn": luhn, "verhoeff": verhoeff, "none": lambda digits: True}
+CHECKS = {"luhn": luhn, "none": lambda digits: True}
 
 
 def mask(text, masks):
@@ -273,7 +266,7 @@ def logging_md(o):
         "## 4. Masking", "",
         "Services do not log such data. Masking is the net below, in two places: the formatter of every Java service, and Fluent Bit for all lines of the node "
         "(Envoy, Kafka, Neo4j and PostgreSQL write their own formats). Both pass the same test lines; so does the reference in "
-        "[observability_lib.py](../../tools/observability/observability_lib.py). A number is taken for a card or an Aadhaar number only when its check digit fits, "
+        "[observability_lib.py](../../tools/observability/observability_lib.py). A number is taken for a card only when its check digit fits, and for a BVN, NIN or account number only after that word, "
         "so most ids and amounts stay readable.", "",
         _table(["Order", "Mask", "Finds", "Becomes", "Check"], [[i + 1, m["id"], m["finds"], f"`{m['becomes']}`", m["check"]] for i, m in enumerate(lg["masks"])]), "",
         "Test lines (all three implementations):", "",

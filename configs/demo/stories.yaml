@@ -1,0 +1,46 @@
+# The stories of the simulator, in English (en), Hausa (ha) and Nigerian Pidgin (pcm). What happens in a story is in
+# SampleScenarios.java, under the same id. The service does not start when a story or a language is missing.
+# Everything is invented: no bank, agent, shop, account or person in here exists.
+version: 1
+languages: [en, ha, pcm]
+stories:
+  - id: ordinary
+    en: { title: "An ordinary purchase", description: "A customer buys food online with the phone they always use." }
+    ha: { title: "Sayayya ta yau da kullum", description: "Kwastoma ya sayi abinci a intanet da wayar da ya saba amfani da ita." }
+    pcm: { title: "Normal shopping", description: "Customer dey buy food online with the phone wey dem dey always use." }
+  - id: savings-group
+    en: { title: "Savings group (esusu, ajo)", description: "Twelve members pay their share to the collector, as every month. Nothing is wrong, and nobody should be stopped." }
+    ha: { title: "Kuɗin adashe", description: "Mutane goma sha biyu suna biyan kasonsu ga mai karɓar adashe, kamar kowane wata. Babu wata matsala, kuma bai kamata a hana kowa ba." }
+    pcm: { title: "Esusu, ajo contribution", description: "Twelve members dey pay their share give the person wey dey collect, like every month. Nothing do am, and nobody suppose stop am." }
+  - id: new-phone
+    en: { title: "A large purchase from a new phone", description: "A new phone spends more than three times the usual amount. It may be the customer, so a person checks it." }
+    ha: { title: "Babbar sayayya daga sabuwar waya", description: "Sabuwar waya ta kashe kuɗi fiye da ninki uku na yadda aka saba. Mai yiwuwa kwastoman ne, don haka ma'aikaci zai duba." }
+    pcm: { title: "Big buying from new phone", description: "New phone spend pass three times the money wey customer dey normally spend. E fit be the customer, so person go check am." }
+  - id: sim-swap
+    en: { title: "SIM swap", description: "A thief gets a new SIM card with the customer's number. The next day the money starts to leave the account." }
+    ha: { title: "Sauya layin waya (SIM swap)", description: "Ɓarawo ya karɓi sabon layin SIM mai lambar kwastoma. Washegari kuɗi suka fara fita daga asusun." }
+    pcm: { title: "SIM swap", description: "Thief collect new SIM with the customer number. Next day, money begin comot from the account." }
+  - id: transfer-scam
+    en: { title: "Talked into a transfer", description: "Somebody pretends to be from the bank and talks the customer into sending far more than usual to a new account." }
+    ha: { title: "Yaudara don a tura kuɗi", description: "Wani ya yi ƙaryar cewa shi ma'aikacin banki ne, ya rinjayi kwastoma ya tura kuɗi masu yawa zuwa sabon asusu." }
+    pcm: { title: "Dem use sweet mouth collect money", description: "Person form say e be bank staff, come convince customer make e send big money go new account." }
+  - id: mule-account
+    en: { title: "Mule account", description: "Within half an hour, eight people pay into an account that was opened three weeks ago." }
+    ha: { title: "Asusun tara kuɗin damfara", description: "Cikin rabin awa, mutane takwas sun tura kuɗi zuwa asusun da aka buɗe makonni uku da suka wuce." }
+    pcm: { title: "Account wey dem dey use collect scam money", description: "Inside thirty minutes, eight people send money enter account wey dem open three weeks ago." }
+  - id: ussd-night
+    en: { title: "Account emptied at night", description: "A stolen phone sends the fourth USSD transfer within half an hour, at two o'clock in the morning." }
+    ha: { title: "Kwashe asusu da dare", description: "An yi amfani da wayar da aka sata wajen tura kuɗi ta USSD karo na huɗu cikin rabin awa, da ƙarfe biyu na dare." }
+    pcm: { title: "Dem dey empty account for night", description: "Stolen phone don do USSD transfer four times inside thirty minutes, for 2 o'clock for night." }
+  - id: pos-agent
+    en: { title: "POS agent in the wrong place", description: "One card takes out cash again and again at a POS terminal that is two kilometres from its registered place." }
+    ha: { title: "Wakilin POS ba a wurinsa ba", description: "Ana ta cire kuɗi da kati ɗaya a na'urar POS da ke nisan kilomita biyu daga inda aka yi mata rajista." }
+    pcm: { title: "POS agent no dey him correct place", description: "One card dey withdraw cash again and again for POS wey dey two kilometres from where dem register am." }
+  - id: account-takeover
+    en: { title: "Account takeover", description: "A new phone that hides where it is spends ten times the usual amount." }
+    ha: { title: "Ƙwace asusu", description: "Sabuwar waya da ke ɓoye inda take ta kashe kuɗi ninki goma na yadda aka saba." }
+    pcm: { title: "Thief don enter person account", description: "New phone wey dey hide where e dey spend ten times the normal money." }
+  - id: card-testing
+    en: { title: "Card testing", description: "A computer program tries stolen cards with tiny payments at one shop." }
+    ha: { title: "Gwajin katunan sata", description: "Manhaja tana gwada katunan da aka sata da ƙananan kuɗi a shago ɗaya." }
+    pcm: { title: "Dem dey test stolen cards", description: "Computer program dey try stolen cards with small small money for one shop." }

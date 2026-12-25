@@ -1,0 +1,65 @@
+# Rules for cash at agents and for the place of POS terminals. Sources: docs/06-compliance/nigeria.md.
+rules:
+  - rule_id: AGT-001
+    version: 1
+    name: Terminal outside its registered area
+    description: The POS terminal is more than 70 metres from its registered place. The radius is in the CBN circular PSS/DIR/PUB/CIR/001/003 of 29 May 2026, enforced from 1 August 2026.
+    category: agent_banking
+    severity: high
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: terminal
+    applies_to: {channels: [POS, AGENT_POS]}
+    priority: 800
+    when:
+      field: terminal.meters_from_registered_place
+      operator: gt
+      value: 70
+    actions:
+      - {type: score_adjust, delta: 300}
+      - {type: flag}
+    max_evaluation_time_ms: 1
+
+  - rule_id: AGT-002
+    version: 1
+    name: Customer above the cash-out limit
+    description: More than 100,000 naira in 24 hours or 500,000 naira in 7 days at agents. Both limits are in the CBN guidelines for agent banking of 6 October 2025 (section 11). The customer's bank must enforce them; here they show that a card is being emptied. Measured over 24 hours and 7 days, not per calendar day and week.
+    category: agent_banking
+    severity: medium
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: cardholder
+    applies_to: {channels: [AGENT_POS]}
+    priority: 810
+    when:
+      or:
+        - {field: transaction.amount, temporal_window: {aggregate: sum, duration: 24h, stream: card_cash_out}, operator: gt, value: 100000}
+        - {field: transaction.amount, temporal_window: {aggregate: sum, duration: 7d, stream: card_cash_out}, operator: gt, value: 500000}
+    actions:
+      - {type: score_adjust, delta: 250}
+      - {type: flag}
+    max_evaluation_time_ms: 1
+
+  - rule_id: AGT-003
+    version: 1
+    name: Agent above the daily cash-out limit
+    description: One agent pays out more than 1,200,000 naira in 24 hours. The limit is in the CBN guidelines for agent banking of 6 October 2025 (section 11). Points to an agent who cashes out for fraudsters or lends the terminal. The customer is usually not at fault, so the score rises little.
+    category: agent_banking
+    severity: medium
+    author: rule-analyst-01
+    created_at: "2026-12-25T09:00:00Z"
+    effective_date: "2026-12-28"
+    entity_scope: agent
+    applies_to: {channels: [AGENT_POS]}
+    priority: 820
+    when:
+      field: transaction.amount
+      temporal_window: {aggregate: sum, duration: 24h}
+      operator: gt
+      value: 1200000
+    actions:
+      - {type: score_adjust, delta: 100}
+      - {type: flag}
+    max_evaluation_time_ms: 1

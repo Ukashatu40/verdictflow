@@ -33,7 +33,7 @@ Bayesian, in log-odds, where logit(p) = ln(p / (1 - p)) and the prior is 1%, log
 
 -4.595 + 3.542 + 5.170 + 2.930 = 7.047, which is a probability of 99.9%. Three independent warnings are far stronger than one. Weighted linear averages them and sees a medium risk.
 
-Weights depend on market and channel, for example more weight on the graph for UPI in India, where mule accounts matter most.
+Weights depend on market and channel, for example more weight on the graph for bank transfers, where mule accounts matter most.
 
 ## Limits
 

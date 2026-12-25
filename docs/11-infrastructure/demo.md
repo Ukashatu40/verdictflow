@@ -17,6 +17,8 @@ MEASURED on 2026-12-25 on a laptop, in the image that is deployed, with Docker l
 
 With 2 processors, 18,468 card-testing stories (35 cards each) were played in 45 s. That is far more cards than the in-memory limit of 20,000, so the history was dropped many times. Memory reached 278 MB and nothing failed.
 
+MEASURED again on the same day with the ten stories for Nigeria and 0.1 processor: ready after 72 s, the first decision took 1.40 s, every later one at most 0.29 s, and memory reached 196 MB.
+
 The first version was ready after 54 s, but its first decision took 4.25 s. Now every story is decided three times before the web server starts.
 
 ## Limits

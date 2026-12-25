@@ -99,9 +99,9 @@ class RuleEngineServiceTest {
 
     private static EnrichedTransaction tx(String card) {
         Timestamp time = Timestamp.newBuilder().setSeconds(1_798_448_400L).build();
-        return EnrichedTransaction.newBuilder().setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash(card).setChannel(Channel.CHANNEL_ECOMMERCE).setMarket("IN")
-                        .setReceivedAt(time).setTransactionTime(time).setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setMcc("5411").setCountry("IN")))
-                .setBaseAmount(Money.newBuilder().setAmountMinor(50_000).setCurrency("INR")).build();
+        return EnrichedTransaction.newBuilder().setCore(TransactionCore.newBuilder().setTransactionId("t-1").setCardNumberHash(card).setChannel(Channel.CHANNEL_ECOMMERCE).setMarket("NG")
+                        .setReceivedAt(time).setTransactionTime(time).setMerchant(MerchantRef.newBuilder().setMerchantId("m-1").setMcc("5411").setCountry("NG")))
+                .setBaseAmount(Money.newBuilder().setAmountMinor(50_000).setCurrency("NGN")).build();
     }
 
     private EvaluateResponse evaluate(EnrichedTransaction tx) {

@@ -1,0 +1,13 @@
+# Deadlines that a case shows as countdowns, for customers who were talked into a transfer or robbed by one.
+# Source of all entries: CBN, "Draft Guidelines for Handling Authorised Push Payment Fraud", November 2025. It is an
+# EXPOSURE DRAFT: no final text was found on 2026-12-25. Counsel decides what applies. Sections in brackets.
+# from: payment (when the money left) or complaint (when the customer said it was fraud).
+# Working days are Monday to Friday in Lagos. Public holidays are not known to the platform, so a real deadline can be later.
+version: 1
+status: DRAFT
+channels: [BANK_TRANSFER, USSD]
+deadlines:
+  - { id: customer-report, from: payment, hours: 72, what: "Last moment for the customer to report the fraud", source: "CBN draft, November 2025, 7.0 (iii) and (xii)" }
+  - { id: notify-other-bank, from: complaint, minutes: 30, what: "Tell the bank that received the money", source: "CBN draft, November 2025, 8.0 (iii)" }
+  - { id: conclude-investigation, from: complaint, working_days: 14, what: "Finish the investigation and tell the customer the result", source: "CBN draft, November 2025, 7.0 (ix)" }
+  - { id: refund, from: complaint, working_days: 16, what: "Refund the customer, if the case qualifies and more than one bank is involved", source: "CBN draft, November 2025, 8.0 (vi)" }

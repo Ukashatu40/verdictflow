@@ -1,5 +1,5 @@
 # The unit of activation: every pod switches to a whole rule set or stays on the old one.
 rule_set_version: "2026-12-28.1"
 active_from: "2026-12-28T00:00:00Z"
-active: [WL-001@1, GEO-002@1, WL-002@1, VEL-001@1, VEL-002@1, VEL-003@1, VEL-004@1, VEL-005@1, AMT-001@1, AMT-002@1, AMT-003@1, GEO-001@1, GEO-003@1, MCC-001@1, MCC-002@1, MCC-003@1, BEH-001@1, DEV-001@1, DEV-002@1]
-shadow: [BEH-002@1]
+active: [WL-001@1, GEO-002@1, WL-002@1, VEL-001@1, VEL-002@1, VEL-003@1, VEL-004@1, VEL-005@1, AMT-001@1, AMT-002@1, AMT-003@1, GEO-001@1, GEO-003@1, MCC-001@1, MCC-002@1, MCC-003@1, BEH-001@1, DEV-001@1, DEV-002@1, TRF-001@1, TRF-002@1, TRF-003@1, TRF-004@1, TRF-005@1, AGT-001@1, AGT-002@1, AGT-003@1]
+shadow: [BEH-002@1, TRF-006@1] # TRF-006: the bank enforces this limit. As a sign of fraud it was wrong 19 times out of 20 and found nothing new (backtest of 2026-12-25)

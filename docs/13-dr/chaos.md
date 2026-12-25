@@ -160,11 +160,11 @@ Rules: staging first, with the load test running; production game days only afte
 
 ## CH-08 Region failover (game day)
 
-**Hypothesis.** The India cell moves from Mumbai to Hyderabad within the RTO of 5 minutes, losing no accepted payment beyond the RPO of 1 minute.
+**Hypothesis.** The Nigerian cell moves from Lagos to Abuja within the RTO of 5 minutes, losing no accepted payment beyond the RPO of 1 minute.
 
-**Injection.** Game day, twice a year, announced to the issuer: block the gateway of Mumbai for the Route 53 checkers; run the failover runbook.
+**Injection.** Game day, twice a year, announced to the issuer: block the gateway of Lagos for the health checkers; run the failover runbook.
 
-**Expected.** Steps and times of configs/delivery/regions.yaml failover; payments resume in Hyderabad; reconciliation finds no gap beyond the RPO.
+**Expected.** Steps and times of configs/delivery/regions.yaml failover; payments resume in Abuja; reconciliation finds no gap beyond the RPO.
 
 **Validation.**
 

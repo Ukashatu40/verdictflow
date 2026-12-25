@@ -80,7 +80,7 @@ class ModelPackageTest {
         ModelPackage model = ModelPackage.load(directory, ASSEMBLER.names());
         try (ModelScorer scorer = new ModelScorer(model, new OnnxRunner(directory), ASSEMBLER.names())) {
             FeatureAssembler.Input input = ASSEMBLER.assemble(EnrichedTransaction.getDefaultInstance(), Map.of(), Set.of("txn_count_10m"));
-            assertThat(input.unavailable()).contains("txn_count_10m", "amount_inr", "avg_amount_90d").doesNotContain("txn_count_5m", "device_match_score");
+            assertThat(input.unavailable()).contains("txn_count_10m", "amount", "avg_amount_90d").doesNotContain("txn_count_5m", "device_match_score");
             ModelScorer.Prediction p = scorer.score(input);
             int count10 = ASSEMBLER.names().indexOf("txn_count_10m");
             assertThat(p.input()[count10]).isEqualTo(model.defaults()[count10]);

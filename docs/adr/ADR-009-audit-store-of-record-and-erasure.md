@@ -5,7 +5,7 @@ Related: ADR-005 (event format and delivery), configs/audit/audit-design.yaml
 
 ## Context
 
-The requirements require an audit store that no application, administrator or database superuser can modify or delete, hash-chained entries, 7 year retention for transaction records (RBI), and GDPR erasure handled by pseudonymising identifiers after retention. Amazon QLDB, which the requirements names, ended support on 31 July 2025. A database cannot guarantee that a superuser cannot modify it, and a hash chain inside a mutable database proves nothing if the attacker can recompute it. The contract of the Kafka design already defines AuditEvent (producer, with jurisdiction, subject_refs and payload_digest) and AuditRecord (stored form, with chain_id and sequence_number).
+The requirements require an audit store that no application, administrator or database superuser can modify or delete, hash-chained entries, retention of transaction records for 7 years (the law in Nigeria asks for 5), and GDPR erasure handled by pseudonymising identifiers after retention. Amazon QLDB, which the requirements names, ended support on 31 July 2025. A database cannot guarantee that a superuser cannot modify it, and a hash chain inside a mutable database proves nothing if the attacker can recompute it. The contract of the Kafka design already defines AuditEvent (producer, with jurisdiction, subject_refs and payload_digest) and AuditRecord (stored form, with chain_id and sequence_number).
 
 ## Decision
 
@@ -30,4 +30,4 @@ The requirements require an audit store that no application, administrator or da
 
 - About 51 TB compressed over 7 years at design volume (ASSUMED sizes), dominated by decision entries of about 4 KB.
 - The chain proves order and integrity, not truth: a compromised chain builder could append false entries. Since the security design the contract has a signature of the producer ([encryption](../10-security/encryption.md)); a producer that is taken over can still sign false statements. The intake guard catches card numbers and email addresses only.
-- Open: the IN chain is replicated inside India only ([ADR-019](ADR-019-one-cell-per-jurisdiction.md)); legal review of the erasure reading; the PAN lookup operation; the contract for the audit API (part 3c).
+- Open: the NG chain is replicated inside Nigeria only ([ADR-019](ADR-019-one-cell-per-jurisdiction.md)); legal review of the erasure reading; the PAN lookup operation; the contract for the audit API (part 3c).

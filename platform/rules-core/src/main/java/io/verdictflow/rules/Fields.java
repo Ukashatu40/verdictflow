@@ -16,7 +16,7 @@ final class Fields {
     static {
         ALL.put("transaction.id", f -> text(f.tx.getCore().getTransactionId()));
         ALL.put("transaction.card", f -> text(f.tx.getCore().getCardNumberHash()));
-        ALL.put("transaction.amount_inr", f -> Derived.amount(f.tx));
+        ALL.put("transaction.amount", f -> Derived.amount(f.tx));
         ALL.put("transaction.channel", f -> f.tx.getCore().getChannel() == Channel.CHANNEL_UNSPECIFIED ? null : f.tx.getCore().getChannel().name().substring(8));
         ALL.put("transaction.entry_mode", f -> f.tx.getCore().getEntryMode() == EntryMode.ENTRY_MODE_UNSPECIFIED ? null : f.tx.getCore().getEntryMode().name().substring(11));
         ALL.put("transaction.market", f -> text(f.tx.getCore().getMarket()));
@@ -27,6 +27,12 @@ final class Fields {
         ALL.put("transaction.is_card_on_file", f -> f.tx.getCore().getIsCardOnFile());
         ALL.put("transaction.is_upi_collect", f -> f.tx.getCore().hasUpi() ? f.tx.getCore().getUpi().getIsCollectRequest() : null);
 
+        ALL.put("transaction.beneficiary", f -> text(f.tx.getCore().getTransfer().getBeneficiaryAccountHash()));
+        ALL.put("transaction.agent", f -> text(f.tx.getCore().getAgent().getAgentId()));
+        ALL.put("beneficiary.is_new", f -> Derived.hasBeneficiary(f.tx) ? f.tx.getBeneficiary().getIsNew() : null);
+        ALL.put("beneficiary.account_age_days", f -> Derived.hasBeneficiary(f.tx) ? (double) f.tx.getBeneficiary().getAccountAgeDays() : null);
+        ALL.put("sim.days_since_change", f -> Derived.daysSinceSimChange(f.tx));
+        ALL.put("terminal.meters_from_registered_place", f -> Derived.metersFromRegisteredPlace(f.tx));
         ALL.put("profile.home_country", f -> known(f) ? text(f.tx.getProfile().getHomeCountry()) : null);
         ALL.put("profile.risk_tier", f -> text(f.tx.getProfile().getRiskTier()));
         ALL.put("profile.card_age_days", f -> known(f) ? (double) f.tx.getProfile().getCardAgeDays() : null);
