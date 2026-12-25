@@ -4,10 +4,11 @@ import io.verdictflow.common.v1.EnrichedTransaction;
 import io.verdictflow.features.FeatureReader;
 import io.verdictflow.rules.Facts;
 import io.verdictflow.rules.ReferenceData;
-import io.verdictflow.rules.RuleEvaluator;
 import io.verdictflow.rules.RuleEvaluator.Outcome;
+import io.verdictflow.rules.RuleEvaluator;
 import io.verdictflow.rules.RuleSet;
 import io.verdictflow.rules.RuleSetHolder;
+import io.verdictflow.services.v1.EvaluateResponse;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.HashSet;
@@ -22,7 +23,15 @@ import java.util.concurrent.RejectedExecutionException;
 public final class EvaluateTransaction {
 
     /** {@code shadowWork} starts the shadow rules. The caller runs it after it has sent the answer. */
-    public record Result(String ruleSetVersion, Outcome outcome, Runnable shadowWork) {}
+    public record Result(String ruleSetVersion, Outcome outcome, Runnable shadowWork) {
+
+        public EvaluateResponse toResponse() {
+            Outcome o = outcome;
+            return EvaluateResponse.newBuilder().setRuleScore(o.score()).addAllResults(o.results()).setRulesEvaluated(o.rulesEvaluated()).setRuleSetVersion(ruleSetVersion)
+                    .setShortCircuited(o.shortCircuited()).setTotalEvalMicros((int) (o.nanos() / 1000)).setBlockRequested(o.blockRequested()).setStepUpRequested(o.stepUpRequested())
+                    .setDegraded(o.degraded()).addAllMissingFeatures(o.missingFeatures()).build();
+        }
+    }
 
     private final RuleSetHolder rules;
     private final ReferenceData reference;

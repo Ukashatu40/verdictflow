@@ -53,7 +53,7 @@ entry: # the contract is fraud.events.v1 AuditEvent (producer) and AuditRecord (
   hash_algorithm: SHA-256
   producer_digest: "payload_digest is the SHA-256 of the canonical form of AuditEvent fields 2 to 13, set by the producer. The chain builder recomputes it on intake and rejects a mismatch."
   hash_rule: "hash = SHA-256(0x00 || payload_digest || previous_hash || sequence_number || chain_id || recorded_at)"
-  rule_note: "The the Kafka design comment on AuditRecord.hash covers only the event digest and previous_hash, which would leave sequence_number, chain_id and recorded_at editable without detection. They are added to the hash."
+  rule_note: "The Kafka design comment on AuditRecord.hash covers only the event digest and previous_hash, which would leave sequence_number, chain_id and recorded_at editable without detection. They are added to the hash."
   fields: # where each mandatory field lives in the protobuf schemas
     - {
         name: event_type,

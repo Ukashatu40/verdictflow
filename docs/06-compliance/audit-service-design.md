@@ -14,7 +14,7 @@ Generated from configs/audit/audit-design.yaml by tools/audit/generate_audit_doc
 
 ## (a) Audit entry schema
 
-Hash rule: `hash = SHA-256(0x00 || payload_digest || previous_hash || sequence_number || chain_id || recorded_at)`. The the Kafka design comment on AuditRecord.hash covers only the event digest and previous_hash, which would leave sequence_number, chain_id and recorded_at editable without detection. They are added to the hash.
+Hash rule: `hash = SHA-256(0x00 || payload_digest || previous_hash || sequence_number || chain_id || recorded_at)`. The Kafka design comment on AuditRecord.hash covers only the event digest and previous_hash, which would leave sequence_number, chain_id and recorded_at editable without detection. They are added to the hash.
 
 payload_digest is the SHA-256 of the canonical form of AuditEvent fields 2 to 13, set by the producer. The chain builder recomputes it on intake and rejects a mismatch.
 

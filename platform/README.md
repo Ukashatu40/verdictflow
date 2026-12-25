@@ -1,6 +1,6 @@
 # Running platform
 
-The decision path in code, built day by day next to the design. It uses the same files as the design: contracts from `api-specs/protobuf`, rules and windows from `configs`.
+The decision path in code. It uses the same files as the design: contracts from `api-specs/protobuf`, rules and windows from `configs`.
 
 ## Modules
 
@@ -29,6 +29,7 @@ The decision path in code, built day by day next to the design. It uses the same
 | gateway-guard | decides about every request at the edge, next to Envoy: scopes, limits, schema, API keys, 5 s cache | grpc-support |
 | detection-probe | operations tool: replays known attacks against risk-scoring every 5 minutes, for the alert on the detection rate ([ADR-024](../docs/adr/ADR-024-detection-rate-alert.md)) | grpc-support |
 | transaction-ingestion | service: accepts a payment, protects card and personal data, stores it, looks up, asks for the decision, publishes | card-core, grpc-client, grpc-support |
+| console-api | service: the API of the analyst console; in demo mode the whole decision path in one process ([ADR-030](../docs/adr/ADR-030-one-process-demo.md)) | the use cases of the four decision services, rules-core, ml-onnx, graph-core, risk-core |
 
 Structure inside a service ([ADR-012](../docs/adr/ADR-012-ports-and-adapters.md)):
 

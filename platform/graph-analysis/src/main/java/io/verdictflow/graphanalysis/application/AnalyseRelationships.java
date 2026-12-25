@@ -1,12 +1,16 @@
 package io.verdictflow.graphanalysis.application;
 
+import com.google.protobuf.Timestamp;
 import io.verdictflow.common.v1.EnrichedTransaction;
-import io.verdictflow.graph.GraphReader;
 import io.verdictflow.graph.GraphReader.Match;
-import io.verdictflow.graph.GraphScorer;
+import io.verdictflow.graph.GraphReader;
 import io.verdictflow.graph.GraphScorer.Findings;
+import io.verdictflow.graph.GraphScorer;
 import io.verdictflow.graph.Neighbour;
+import io.verdictflow.services.v1.AnalyseRelationshipsResponse;
+import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.Executor;
@@ -17,7 +21,18 @@ import java.util.concurrent.Executor;
  */
 public final class AnalyseRelationships {
 
-    public record Result(Findings findings, boolean degraded) {}
+    public record Result(Findings findings, boolean degraded) {
+
+        /** {@code asOf}: time of the newest event in the graph. */
+        public AnalyseRelationshipsResponse toResponse(Optional<Instant> asOf) {
+            Findings f = findings;
+            AnalyseRelationshipsResponse.Builder response = AnalyseRelationshipsResponse.newBuilder().setGraphScore(f.score()).setCommunityId(f.communityId()).setCommunitySuspicionScore(f.communitySuspicion())
+                    .setCentralityRank(f.centralityRank()).setNewConnections7D(f.newConnections()).addAllTopologyMatches(f.matches()).addAllRelationships(f.relationships()).setDegraded(degraded).setCardUsedByFraudsterBefore(f.usedByFraudsterBefore());
+            f.hopsToFraud().ifPresent(response::setHopsToKnownFraud);
+            asOf.ifPresent(t -> response.setGraphAsOf(Timestamp.newBuilder().setSeconds(t.getEpochSecond()).setNanos(t.getNano())));
+            return response.build();
+        }
+    }
 
     private final GraphReader graph;
     private final GraphScorer scorer;

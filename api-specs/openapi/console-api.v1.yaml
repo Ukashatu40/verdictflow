@@ -1,0 +1,303 @@
+openapi: 3.0.3
+info:
+  title: VerdictFlow Console API
+  version: 1.0.0
+  description: |-
+    The API of the analyst console, served by console-api. It is open to everybody, so it takes no card number, no personal
+    data and no free text. Paths and messages that the public API has too are the same as there (fraud-api.v1.yaml).
+    The simulator, the live stream and the graph exist only here. The demo keeps one day of data.
+
+    Limits per address: 240 reads and 30 changes per minute (ASSUMED).
+servers:
+- url: http://localhost:8090
+security: []
+paths:
+  /api/v1/scenarios:
+    get:
+      operationId: ListScenarios
+      summary: The stories that can be played
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Scenarios'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/scenarios/{id}/runs:
+    post:
+      operationId: PlayScenario
+      summary: Play a story and decide its payment
+      parameters:
+      - {name: id, in: path, required: true, description: Scenario id, schema: {type: string}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/RiskDecision'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/decisions:
+    get:
+      operationId: ListDecisions
+      summary: The newest decisions
+      parameters:
+      - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 200, default: 50}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/FeedLines'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/decisions/stream:
+    get:
+      operationId: WatchDecisions
+      summary: New decisions as they are made
+      description: 'Server-sent events named "decision". The data of each is a FeedLine. The stream ends after 10 minutes and the browser connects again.'
+      responses:
+        '200':
+          description: The stream
+          content:
+            text/event-stream:
+              schema: {$ref: '#/components/schemas/FeedLine'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/transactions/{id}/risk-score:
+    get:
+      operationId: GetRiskScore
+      summary: One decision, with its reasons when asked
+      parameters:
+      - {name: id, in: path, required: true, description: Transaction id, schema: {type: string}}
+      - {name: includeExplanation, in: query, schema: {type: boolean, default: false}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/GetRiskScoreResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/transactions/{id}/graph:
+    get:
+      operationId: GetNeighbourhood
+      summary: What the payment used, and who else used it
+      parameters:
+      - {name: id, in: path, required: true, description: Transaction id, schema: {type: string}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Picture'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/cases:
+    get:
+      operationId: ListCases
+      summary: The review queue, undecided and urgent cases first
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/ListCasesResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/cases/{id}/assignment:
+    post:
+      operationId: AssignCase
+      summary: Take a case
+      parameters:
+      - {name: id, in: path, required: true, description: Case id, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Assignment'}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/DecideCaseResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /api/v1/cases/{id}/decision:
+    post:
+      operationId: DecideCase
+      summary: Decide a case
+      parameters:
+      - {name: id, in: path, required: true, description: Case id, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Verdict'}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/DecideCaseResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /api/v1/rules:
+    get:
+      operationId: ListRules
+      summary: The active rules
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/ListRulesResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/rules/{id}:
+    get:
+      operationId: GetRule
+      summary: One rule with its conditions and actions, as written in configs/rules/catalogue
+      parameters:
+      - {name: id, in: path, required: true, description: Rule id, schema: {type: string}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RuleDefinition'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+  /api/v1/dashboard/metrics:
+    get:
+      operationId: GetDashboardMetrics
+      summary: The last 24 hours
+      parameters:
+      - {name: view, in: query, required: true, description: 'All views but the map', schema: {$ref: './fraud-api.v1.yaml#/components/schemas/DashboardView'}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: './fraud-api.v1.yaml#/components/schemas/GetDashboardMetricsResponse'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+components:
+  responses:
+    Error:
+      description: The code of gRPC and a message
+      content:
+        application/json:
+          schema: {$ref: './fraud-api.v1.yaml#/components/schemas/ErrorResponse'}
+  schemas:
+    Scenarios:
+      type: object
+      additionalProperties: false
+      required: [scenarios]
+      properties:
+        scenarios: {type: array, items: {$ref: '#/components/schemas/Scenario'}}
+    Scenario:
+      type: object
+      additionalProperties: false
+      required: [id, title, description]
+      properties:
+        id: {type: string}
+        title: {type: string}
+        description: {type: string}
+    FeedLines:
+      type: object
+      additionalProperties: false
+      required: [decisions]
+      properties:
+        decisions: {type: array, items: {$ref: '#/components/schemas/FeedLine'}}
+    FeedLine:
+      type: object
+      additionalProperties: false
+      required: [transactionId, decidedAt, amountMinor, currency, channel, merchantName, city, action, riskScore, reasonCodes]
+      properties:
+        transactionId: {type: string}
+        decidedAt: {type: string, format: date-time}
+        amountMinor: {type: string, format: int64}
+        currency: {type: string}
+        channel: {$ref: './fraud-api.v1.yaml#/components/schemas/Channel'}
+        merchantName: {type: string}
+        city: {type: string}
+        action: {$ref: './fraud-api.v1.yaml#/components/schemas/DecisionAction'}
+        riskScore: {type: integer, format: int32}
+        reasonCodes: {type: array, items: {type: string}}
+    Picture:
+      type: object
+      additionalProperties: false
+      required: [nodes, edges, hidden]
+      properties:
+        nodes:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, type, label, thisPayment]
+            properties:
+              id: {type: string}
+              type: {type: string, enum: [Card, Device, IPAddress, PhysicalAddress]}
+              label: {type: string, enum: [NONE, CONFIRMED, COMPROMISED], description: 'CONFIRMED belongs to a fraudster, COMPROMISED is the card of a victim'}
+              thisPayment: {type: boolean}
+        edges:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [from, to, relationship]
+            properties:
+              from: {type: string}
+              to: {type: string}
+              relationship: {type: string}
+        hidden: {type: integer, description: cards left out to keep the picture readable}
+    Assignment:
+      type: object
+      required: [analystId, expectedVersion]
+      properties:
+        analystId: {type: string, enum: [analyst-1, analyst-2, analyst-3]}
+        expectedVersion: {type: integer, format: int64}
+    Verdict:
+      type: object
+      required: [disposition, justification, expectedVersion]
+      properties:
+        disposition: {type: string, enum: [CASE_DISPOSITION_CONFIRMED_FRAUD, CASE_DISPOSITION_FALSE_POSITIVE, CASE_DISPOSITION_ESCALATED]}
+        justification: {type: string, description: A code from this list and never free text, enum: [CUSTOMER_CONFIRMED_PAYMENT, CUSTOMER_DENIED_PAYMENT, KNOWN_FRAUD_PATTERN, USUAL_BEHAVIOUR, NEEDS_SPECIALIST]}
+        expectedVersion: {type: integer, format: int64}
+    RuleDefinition:
+      type: object
+      required: [rule_id, version, name, description, when, actions]
+      additionalProperties: true
+      properties:
+        rule_id: {type: string}
+        version: {type: integer}
+        name: {type: string}
+        description: {type: string}
+        when: {type: object, additionalProperties: true}
+        actions: {type: array, items: {type: object, additionalProperties: true}}

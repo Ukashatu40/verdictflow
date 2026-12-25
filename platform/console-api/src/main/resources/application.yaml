@@ -1,0 +1,23 @@
+spring.application.name: console-api
+server.port: ${PORT:${HTTP_PORT:8090}} # PORT is set by Render
+platform.config-dir: ${CONFIG_DIR:../configs}
+console:
+  model-dir: ${MODEL_DIR:models}
+  warm-up-calls: ${WARM_UP_CALLS:200}
+  rehearsals: ${REHEARSALS:3} # times every scenario is decided before the first visitor
+  traffic-every: 4s # a payment for the live feed, only while somebody watches
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173} # the address of the console
+  limits: # requests per minute (ASSUMED)
+    reads: 240
+    changes: 30
+    changes-of-all: 120
+    largest-body: 2048 # bytes
+    address-header: ${CLIENT_ADDRESS_HEADER:} # only behind a proxy that overwrites it
+  # On a tenth of a processor the process is paused for up to 90 ms at a time, so the 5 ms of the rule engine would report
+  # every decision as degraded.
+  rule-budget: 2s
+  postgres-uri: ${POSTGRES_URI:jdbc:postgresql://localhost:5432/console}
+  postgres-user: ${POSTGRES_USER:console}
+  postgres-password: ${POSTGRES_PASSWORD:}
+spring.threads.virtual.enabled: true
+server.tomcat.accept-count: 50

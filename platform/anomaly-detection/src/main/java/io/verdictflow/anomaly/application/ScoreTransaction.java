@@ -7,8 +7,9 @@ import io.verdictflow.events.v1.ModelScore;
 import io.verdictflow.features.FeatureReader;
 import io.verdictflow.ml.Deployment;
 import io.verdictflow.ml.FeatureAssembler;
-import io.verdictflow.ml.ModelScorer;
 import io.verdictflow.ml.ModelScorer.Prediction;
+import io.verdictflow.ml.ModelScorer;
+import io.verdictflow.services.v1.ScoreResponse;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executor;
@@ -21,7 +22,13 @@ import java.util.concurrent.RejectedExecutionException;
 public final class ScoreTransaction {
 
     /** The caller runs {@code shadowWork} after it has sent the answer. */
-    public record Result(int score, List<ModelScore> modelScores, List<FeatureContribution> contributions, List<String> unavailable, long nanos, Runnable shadowWork) {}
+    public record Result(int score, List<ModelScore> modelScores, List<FeatureContribution> contributions, List<String> unavailable, long nanos, Runnable shadowWork) {
+
+        public ScoreResponse toResponse() {
+            return ScoreResponse.newBuilder().setMlScore(score).addAllModelScores(modelScores).addAllTopContributions(contributions).setExplanationMethod("SHAP")
+                    .addAllMissingFeatures(unavailable).setInferenceMicros((int) (nanos / 1000)).build();
+        }
+    }
 
     private static final int TOP = 5;
 

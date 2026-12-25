@@ -25,7 +25,7 @@ Option a. Each external RPC carries a google.api.http annotation. configs/gatewa
 - Six extra gRPC services exist only to sit behind routes; they are hosted by the owning service.
 - JSON uses proto3 conventions (lowerCamelCase names, int64 as strings, enums as strings). The OpenAPI document must say so.
 - Errors are google.rpc.Status JSON. A client wanting RFC 9457 would need a response transformation at the gateway; not planned.
-- The the service levels L3 diagrams change: REST controllers become gRPC services.
+- The service levels L3 diagrams change: REST controllers become gRPC services.
 
 ## How this will be validated
 

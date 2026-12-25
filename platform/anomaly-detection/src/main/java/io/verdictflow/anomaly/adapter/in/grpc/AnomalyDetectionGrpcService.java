@@ -28,8 +28,7 @@ public final class AnomalyDetectionGrpcService extends AnomalyDetectionServiceGr
         }
         ScoreTransaction.Result r = useCase.score(request.getTransaction());
         r.modelScores().stream().filter(m -> m.getRole() == ModelRole.MODEL_ROLE_CHAMPION).findFirst().ifPresent(m -> SpanAttributes.set(SpanAttributes.MODEL_VERSION, m.getModelVersion()));
-        observer.onNext(ScoreResponse.newBuilder().setMlScore(r.score()).addAllModelScores(r.modelScores()).addAllTopContributions(r.contributions()).setExplanationMethod("SHAP")
-                .addAllMissingFeatures(r.unavailable()).setInferenceMicros((int) (r.nanos() / 1000)).build());
+        observer.onNext(r.toResponse());
         observer.onCompleted();
         r.shadowWork().run();
     }

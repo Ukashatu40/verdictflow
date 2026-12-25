@@ -3,6 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <parent><groupId>io.verdictflow</groupId><artifactId>platform</artifactId><version>0.1.0</version></parent>
   <artifactId>risk-scoring</artifactId>
+  <properties><application.jar>package</application.jar></properties>
   <dependencies>
     <dependency><groupId>io.verdictflow</groupId><artifactId>grpc-support</artifactId></dependency>
     <dependency><groupId>io.verdictflow</groupId><artifactId>grpc-client</artifactId></dependency>

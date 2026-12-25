@@ -5,12 +5,12 @@ Related: ADR-005 (event format and delivery), configs/audit/audit-design.yaml
 
 ## Context
 
-The requirements require an audit store that no application, administrator or database superuser can modify or delete, hash-chained entries, 7 year retention for transaction records (RBI), and GDPR erasure handled by pseudonymising identifiers after retention. Amazon QLDB, which the requirements names, ended support on 31 July 2025. A database cannot guarantee that a superuser cannot modify it, and a hash chain inside a mutable database proves nothing if the attacker can recompute it. The the contract of the Kafka design already defines AuditEvent (producer, with jurisdiction, subject_refs and payload_digest) and AuditRecord (stored form, with chain_id and sequence_number).
+The requirements require an audit store that no application, administrator or database superuser can modify or delete, hash-chained entries, 7 year retention for transaction records (RBI), and GDPR erasure handled by pseudonymising identifiers after retention. Amazon QLDB, which the requirements names, ended support on 31 July 2025. A database cannot guarantee that a superuser cannot modify it, and a hash chain inside a mutable database proves nothing if the attacker can recompute it. The contract of the Kafka design already defines AuditEvent (producer, with jurisdiction, subject_refs and payload_digest) and AuditRecord (stored form, with chain_id and sequence_number).
 
 ## Decision
 
 1. The store of record is a set of signed, hash-chained segments in WORM object storage under compliance-mode object lock. PostgreSQL holds only a rebuildable query index. Kafka is a buffer with infinite retention, not the record.
-2. One chain per jurisdiction (chain_id equals AuditEvent.jurisdiction), one active writer per chain with a lease and compare-and-set. hash = SHA-256(0x00 || payload_digest || previous_hash || sequence_number || chain_id || recorded_at). The the Kafka design comment covered only the digest and previous_hash, which left three stored fields editable without detection.
+2. One chain per jurisdiction (chain_id equals AuditEvent.jurisdiction), one active writer per chain with a lease and compare-and-set. hash = SHA-256(0x00 || payload_digest || previous_hash || sequence_number || chain_id || recorded_at). The Kafka design comment covered only the digest and previous_hash, which left three stored fields editable without detection.
 3. On intake the chain builder recomputes payload_digest, rejects an unknown jurisdiction and scans state fields for card numbers and email addresses.
 4. Each segment has a Merkle root signed by a non-exportable KMS key, and a daily root is anchored in a second account.
 5. Retention follows the jurisdiction: a chain has one period, the longest requirement of its types governs, and a jurisdiction with a different lawful period gets its own chain.

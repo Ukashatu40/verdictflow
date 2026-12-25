@@ -19,7 +19,7 @@ The security design first split every release between two subsets of an Istio ro
    - anomaly-detection: canary through the Istio route of the security design (subsets stable and canary), 5, 25, 50, 100% with 30-minute pauses. Four analyses run in the background: errors, p99 latency, model time, and the share of high scores, new pods against old ones. One failed measurement aborts the release.
    - rule-engine: blue-green. The new colour starts behind rule-engine-preview; it must answer and have its rule set loaded; a person promotes (four eyes, as for rules). The Service switches in one step, and the old colour stays 30 minutes for an instant switch back.
    - All others: rolling with maxSurge 25% and maxUnavailable 0; a preStop sleep and the drain of ContainerDefaults finish calls in flight.
-4. **The the security design route of the rule engine has no subsets any more.** Blue-green switches the Service selector, so one route with one destination is right. check_security now rejects a route that splits the rule engine's calls.
+4. **The security design route of the rule engine has no subsets any more.** Blue-green switches the Service selector, so one route with one destination is right. check_security now rejects a route that splits the rule engine's calls.
 5. **Prometheus keeps the pod template hash** of Argo Rollouts as a label, so every analysis compares new pods with old pods in the same query.
 6. **An error budget gate** runs before every change to production: canary only above 50% of the budget used, rollbacks and approved fixes only above 100%, nothing when the budget cannot be read.
 

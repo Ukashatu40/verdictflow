@@ -145,6 +145,7 @@ start "Kubernetes files" kubernetes_files
 start "error budget gate" python tools/delivery/budget_gate_test.py
 start "gRPC contracts" python tools/api-contracts/check_grpc_contracts.py "$DESC" $POLICIES $ROUTES
 start "OpenAPI" python -W ignore tools/api-contracts/check_openapi.py "$DESC" api-specs/openapi/fraud-api.v1.yaml $ROUTES $POLICIES
+start "OpenAPI of the console" python -W ignore -m openapi_spec_validator api-specs/openapi/console-api.v1.yaml
 start "event round trip" python tools/event-contracts/event_roundtrip.py
 start "Mermaid syntax" mermaid
 start "C4 level 2" python tools/event-model/check_c4.py diagrams/c4/c4-l2-container.md $POLICIES $TOPICS

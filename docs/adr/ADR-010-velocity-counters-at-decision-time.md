@@ -5,7 +5,7 @@ Related: ADR-004 (critical path), CR-02 in configs/events/read-models.yaml
 
 ## Context
 
-Velocity rules must see a burst while it happens. The the event design design updated the counters from Kafka with up to 2 seconds of delay, and let the rule engine keep its own counter for that gap. An automated attack sends many transactions within 2 seconds. Two counters for one fact also drift apart, and the model needs the same values.
+Velocity rules must see a burst while it happens. The event design design updated the counters from Kafka with up to 2 seconds of delay, and let the rule engine keep its own counter for that gap. An automated attack sends many transactions within 2 seconds. Two counters for one fact also drift apart, and the model needs the same values.
 
 ## Decision
 

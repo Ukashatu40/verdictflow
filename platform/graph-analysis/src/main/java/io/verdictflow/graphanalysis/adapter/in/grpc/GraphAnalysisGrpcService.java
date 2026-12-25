@@ -1,8 +1,6 @@
 package io.verdictflow.graphanalysis.adapter.in.grpc;
 
-import com.google.protobuf.Timestamp;
 import io.verdictflow.common.v1.TransactionCore;
-import io.verdictflow.graph.GraphScorer.Findings;
 import io.verdictflow.graphanalysis.application.AnalyseRelationships;
 import io.verdictflow.observe.SpanAttributes;
 import io.verdictflow.services.v1.AnalyseRelationshipsRequest;
@@ -44,13 +42,8 @@ public final class GraphAnalysisGrpcService extends GraphAnalysisServiceGrpc.Gra
             observer.onError(Status.UNAVAILABLE.withDescription("the graph did not answer").asRuntimeException());
             return;
         }
-        Findings f = result.findings();
-        SpanAttributes.set(SpanAttributes.GRAPH_PATTERNS, f.matches().stream().map(m -> m.getTemplateId()).toList());
-        AnalyseRelationshipsResponse.Builder response = AnalyseRelationshipsResponse.newBuilder().setGraphScore(f.score()).setCommunityId(f.communityId()).setCommunitySuspicionScore(f.communitySuspicion())
-                .setCentralityRank(f.centralityRank()).setNewConnections7D(f.newConnections()).addAllTopologyMatches(f.matches()).addAllRelationships(f.relationships()).setDegraded(result.degraded()).setCardUsedByFraudsterBefore(f.usedByFraudsterBefore());
-        f.hopsToFraud().ifPresent(response::setHopsToKnownFraud);
-        asOf.get().ifPresent(t -> response.setGraphAsOf(Timestamp.newBuilder().setSeconds(t.getEpochSecond()).setNanos(t.getNano())));
-        observer.onNext(response.build());
+        SpanAttributes.set(SpanAttributes.GRAPH_PATTERNS, result.findings().matches().stream().map(m -> m.getTemplateId()).toList());
+        observer.onNext(result.toResponse(asOf.get()));
         observer.onCompleted();
     }
 }

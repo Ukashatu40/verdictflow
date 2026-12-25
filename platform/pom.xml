@@ -37,10 +37,12 @@
     <module>transaction-ingestion</module>
     <module>gateway-guard</module>
     <module>detection-probe</module>
+    <module>console-api</module>
   </modules>
 
   <properties>
     <java.version>25</java.version>
+    <application.jar>none</application.jar> <!-- "package" in a service that also offers its use cases as a jar -->
     <repo.root>${maven.multiModuleProjectDirectory}/..</repo.root>
     <re2j.version>1.9</re2j.version>
     <json-schema-validator.version>3.0.9</json-schema-validator.version>
@@ -98,6 +100,20 @@
           <configuration>
             <systemPropertyVariables><repo.root>${repo.root}</repo.root></systemPropertyVariables>
           </configuration>
+        </plugin>
+        <plugin>
+          <!-- The use cases of a service without its transport, for console-api, which runs them in one process (ADR-030).
+               The runnable jar of Spring Boot cannot be a dependency. -->
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <executions>
+            <execution>
+              <id>application</id>
+              <phase>${application.jar}</phase>
+              <goals><goal>jar</goal></goals>
+              <configuration><classifier>application</classifier><includes><include>**/application/**</include></includes></configuration>
+            </execution>
+          </executions>
         </plugin>
       </plugins>
     </pluginManagement>

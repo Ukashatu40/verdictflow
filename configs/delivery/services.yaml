@@ -55,6 +55,17 @@ tiers:
 #   Prometheus Adapter from kafka_consumergroup_lag of the monitoring design); the alert of the monitoring design starts at 1,000 for the group.
 # disruption: how many pods a drain or an upgrade may take at a time (PodDisruptionBudget).
 # config: values that differ per environment (ConfigMap). secrets: where they come from (ADR-028).
+demo: # one small server and no cluster (ADR-030). Not part of the platform: no Kubernetes files
+  console-api:
+    port: 8080 # Render says which port to use in PORT, and the application prefers that
+    native: true
+    native_libraries: { jar: 'onnxruntime-.*\.jar', property: onnxruntime.native.path }
+    models: true
+    # Render free: 512 MB and 0.1 processor. One simple collector and one compiler, and fixed sizes instead of a percentage,
+    # because the memory outside of the heap is as large as the heap. Measured: docs/11-infrastructure/demo.md
+    jvm: ["-Xmx160m", "-Xss512k", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-XX:MaxMetaspaceSize=140m", "-XX:ReservedCodeCacheSize=48m",
+      "-XX:+ExitOnOutOfMemoryError", "-XX:+DisableAttachMechanism", "--enable-native-access=ALL-UNNAMED"]
+
 services:
   api-gateway:
     tier: 1

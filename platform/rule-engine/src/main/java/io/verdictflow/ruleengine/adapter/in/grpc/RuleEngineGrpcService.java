@@ -3,7 +3,6 @@ package io.verdictflow.ruleengine.adapter.in.grpc;
 import io.verdictflow.common.v1.TransactionCore;
 import io.verdictflow.observe.SpanAttributes;
 import io.verdictflow.ruleengine.application.EvaluateTransaction;
-import io.verdictflow.rules.RuleEvaluator.Outcome;
 import io.verdictflow.services.v1.EvaluateRequest;
 import io.verdictflow.services.v1.EvaluateResponse;
 import io.verdictflow.services.v1.RuleEngineServiceGrpc;
@@ -31,15 +30,8 @@ public final class RuleEngineGrpcService extends RuleEngineServiceGrpc.RuleEngin
         EvaluateTransaction.Result result = useCase.evaluate(request.getTransaction(), receivedAt);
         SpanAttributes.set(SpanAttributes.RULE_SET_VERSION, result.ruleSetVersion());
         SpanAttributes.set(SpanAttributes.RULES_TRIGGERED, result.outcome().results().stream().filter(r -> r.getTriggered()).map(r -> r.getRuleId()).toList());
-        observer.onNext(response(result));
+        observer.onNext(result.toResponse());
         observer.onCompleted();
         result.shadowWork().run();
-    }
-
-    private static EvaluateResponse response(EvaluateTransaction.Result result) {
-        Outcome o = result.outcome();
-        return EvaluateResponse.newBuilder().setRuleScore(o.score()).addAllResults(o.results()).setRulesEvaluated(o.rulesEvaluated()).setRuleSetVersion(result.ruleSetVersion())
-                .setShortCircuited(o.shortCircuited()).setTotalEvalMicros((int) (o.nanos() / 1000)).setBlockRequested(o.blockRequested()).setStepUpRequested(o.stepUpRequested())
-                .setDegraded(o.degraded()).addAllMissingFeatures(o.missingFeatures()).build();
     }
 }

@@ -135,9 +135,10 @@ class Delivery:
 
 # ---------------------------------------------------------------- images
 def dockerfile(d, name):
-    s, img = d.services[name], d.image
+    demo = d.src["demo"].get(name)
+    s, img = demo or d.services[name], d.image
     runtime = img["runtime_native"] if s.get("native") else img["runtime"]
-    ports = d.ports(name)
+    ports = {"http": demo["port"]} if demo else d.ports(name)
     extra = [f"COPY {f}/ /app/{f}/" for f in s.get("files", [])]
     env = {"HTTP_PORT": ports["http"], **({"GRPC_PORT": ports["grpc"]} if "grpc" in ports else {}), "CONFIG_DIR": "/app/configs"}
     if s.get("models"):
@@ -145,7 +146,7 @@ def dockerfile(d, name):
         env["MODEL_DIR"] = "/app/models"
     drop = " ".join(f"/jre/lib/{f}" for f in img["drop_from_runtime"])
     trim = "".join(f" --shrink '{j}'" for j in img.get("shrink_jars", []) + s.get("shrink_jars", []))
-    jvm = list(img["jvm"])
+    jvm = list(s.get("jvm", img["jvm"]))
     native = s.get("native_libraries")
     if native:
         trim += f" --extract '{native['jar']}=/native'"
@@ -594,7 +595,7 @@ def workflow(d):
 
 def render(d):
     files = {}
-    for name in d.built():
+    for name in [*d.built(), *d.src["demo"]]:
         files[f"platform/{name}/Dockerfile"] = dockerfile(d, name)
     for name in d.workloads():
         files[f"deploy/kubernetes/base/{name}.yaml"] = service_file(d, name)
