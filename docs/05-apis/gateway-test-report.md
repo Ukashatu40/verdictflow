@@ -50,8 +50,8 @@ Written by [gateway_test.py](../../tools/gateway/gateway_test.py). Two gateways,
 
 | Way | p50 | p99 |
 |---|---|---|
-| service alone | 0.4 ms | 0.7 ms |
-| through the gateway | 4.4 ms | 12.1 ms |
+| service alone | 0.4 ms | 0.9 ms |
+| through the gateway | 3.7 ms | 8.5 ms |
 
 The budget of the gateway is p50 3 ms, p95 7 ms, p99 10 ms ([latency budget](../03-architecture/latency-budget.md)), a TARGET. On this laptop Envoy runs in a virtual machine and the guard outside of it, so each request crosses that border four times. In the cluster both are in one pod.
 

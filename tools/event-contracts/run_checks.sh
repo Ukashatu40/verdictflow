@@ -43,7 +43,7 @@ buf_lint() {
 
 mermaid() {
   [ -d tools/event-model/node_modules/mermaid ] || { skip "run: npm ci --prefix tools/event-model"; return; }
-  node tools/event-model/check_mermaid.mjs diagrams docs
+  node tools/event-model/check_mermaid.mjs README.md diagrams docs
 }
 
 docker_runs() {

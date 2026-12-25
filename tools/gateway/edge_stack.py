@@ -192,6 +192,11 @@ class Edge:
         with urllib.request.urlopen(f"http://127.0.0.1:{self.http}/actuator/prometheus", timeout=5) as r:
             return sum(float(line.rsplit(" ", 1)[1]) for line in r.read().decode().splitlines() if line.startswith(name))
 
+    def guard_errors(self):
+        """Requests that Envoy refused with 503 because the guard gave no answer within its time."""
+        with urllib.request.urlopen(f"http://127.0.0.1:{self.stats}/stats/prometheus", timeout=5) as r:
+            return int(sum(float(line.rsplit(" ", 1)[1]) for line in r.read().decode().splitlines() if line.startswith("envoy_cluster_ext_authz_error{")))
+
     def stop(self):
         self.guard.terminate()
         subprocess.run(["docker", "rm", "-f", self.container], capture_output=True)

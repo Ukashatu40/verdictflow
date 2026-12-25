@@ -9,14 +9,14 @@ flowchart LR
   ing --> risk[risk-scoring]
   risk --> rules[rule-engine]
   risk --> ml[anomaly-detection]
-  risk --> graph[graph-analysis]
+  risk --> links[graph-analysis]
   rules --> fs[feature-store]
   ml --> fs
   fs --> redis[(Redis)]
   ing --> pg[(PostgreSQL)]
   ing -- outbox --> kafka[[Kafka]]
-  kafka --> graph
-  graph --> neo[(Neo4j)]
+  kafka --> links
+  links --> neo[(Neo4j)]
 ```
 
 ## What runs
