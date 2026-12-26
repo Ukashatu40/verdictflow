@@ -31,6 +31,14 @@ test('a sleeping server that holds the request is announced, then live', async (
   expect(seen).toEqual(['connecting', 'waking', 'live']);
 });
 
+test('a network that swallows every request is not called a sleeping server for ever', async () => {
+  const { connection, seen } = watched(server(() => new Promise<never>(() => {})));
+  void connection.start();
+  await vi.advanceTimersByTimeAsync(TIMING.giveUpMs + TIMING.retryMs);
+  expect(seen).toEqual(['connecting', 'waking', 'down']);
+  connection.stop();
+});
+
 test('one lost request does not hide a server that is awake', async () => {
   const lost = new Promise<never>(() => {});
   const asked = vi.fn<ConsoleApi['scenarios']>(() => Promise.resolve([])).mockReturnValueOnce(lost);

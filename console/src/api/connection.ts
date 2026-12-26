@@ -9,13 +9,13 @@ export type Status = 'connecting' | 'waking' | 'live' | 'down' | 'recorded';
 export interface Timing {
   /** After this long without an answer the recording is shown. */
   patienceMs: number;
-  /** After this long the server counts as down. */
+  /** After this long the server counts as down. It wakes in about a minute. */
   giveUpMs: number;
   /** Between two requests, also while the first has no answer: a phone that changes its network loses a request without noticing. */
   retryMs: number;
 }
 
-export const TIMING: Timing = { patienceMs: 1_500, giveUpMs: 240_000, retryMs: 5_000 };
+export const TIMING: Timing = { patienceMs: 1_500, giveUpMs: 120_000, retryMs: 5_000 };
 
 /** Finds out whether the server answers, and keeps asking until it does. Notifies on every change. */
 export class Connection {
@@ -45,6 +45,7 @@ export class Connection {
     const begin = Date.now();
     this.#change(this.#status === 'down' ? 'waking' : 'connecting');
     const patience = setTimeout(() => attempt === this.#attempt && this.#status === 'connecting' && this.#change('waking'), this.#timing.patienceMs);
+    const late = () => Date.now() - begin >= this.#timing.giveUpMs;
     const ask = async (live: ConsoleApi) => {
       try {
         await live.scenarios();
@@ -52,13 +53,14 @@ export class Connection {
         if (attempt === this.#attempt) this.#change('live');
       } catch (error) {
         if (!(error instanceof ApiError)) throw error;
-        if (attempt === this.#attempt && this.#status !== 'live') this.#change(Date.now() - begin > this.#timing.giveUpMs ? 'down' : 'waking');
+        if (attempt === this.#attempt && this.#status !== 'live') this.#change(late() ? 'down' : 'waking');
       }
     };
     while (attempt === this.#attempt && this.#status !== 'live') {
       const pause = new Promise((resolve) => setTimeout(resolve, this.#timing.retryMs));
       const live = ask(this.#live).then(() => this.#status !== 'live' && pause); // after an error, not at once again
       await Promise.race([live, pause]);
+      if (attempt === this.#attempt && this.#status === 'waking' && late()) this.#change('down'); // some networks swallow requests without an error
     }
   };
 

@@ -6,7 +6,7 @@ const WORDS: Record<Status, [short: string, long: string]> = {
   connecting: ['Connecting', ''],
   live: ['Live', 'The server answers. What you see is happening now.'],
   waking: ['Waking up', 'The free server is waking up, which takes about a minute. Until then you see recorded decisions.'],
-  down: ['No server', 'The server does not answer. You see recorded decisions.'],
+  down: ['No server', 'The server cannot be reached from this connection. Another network may help. You see recorded decisions.'],
   recorded: ['Recorded', 'You see recorded decisions. This copy of the console has no server.'],
 };
 
