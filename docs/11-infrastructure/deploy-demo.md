@@ -31,7 +31,7 @@ A copy of this repository needs its own console address in `ALLOWED_ORIGINS` in 
 2. **Settings**, **Secrets and variables**, **Actions**, tab **Variables**, **New repository variable**. Name `CONSOLE_API_URL`, value the address of the API, for example `https://<name>.onrender.com`. It is no secret.
 3. **Actions**, **console**, **Run workflow**. The address of the page is shown when it is done: `https://<user>.github.io/verdictflow/`.
 
-From now on every push that passes the checks is published.
+From now on every push that passes the checks is published. The API is built again only when its files changed (`buildFilter` in `render.yaml`). SEEN once, on 2026-12-26: two commits were pushed together, only the first changed the API, and Render built nothing. Then press **Manual Deploy**, **Deploy latest commit**.
 
 ## After the first deployment
 

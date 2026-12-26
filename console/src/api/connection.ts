@@ -11,7 +11,7 @@ export interface Timing {
   patienceMs: number;
   /** After this long the server counts as down. */
   giveUpMs: number;
-  /** Between two attempts after an error. */
+  /** Between two requests, also while the first has no answer: a phone that changes its network loses a request without noticing. */
   retryMs: number;
 }
 
@@ -45,18 +45,20 @@ export class Connection {
     const begin = Date.now();
     this.#change(this.#status === 'down' ? 'waking' : 'connecting');
     const patience = setTimeout(() => attempt === this.#attempt && this.#status === 'connecting' && this.#change('waking'), this.#timing.patienceMs);
-    while (attempt === this.#attempt) {
+    const ask = async (live: ConsoleApi) => {
       try {
-        await this.#live.scenarios();
+        await live.scenarios();
         clearTimeout(patience);
         if (attempt === this.#attempt) this.#change('live');
-        return;
       } catch (error) {
         if (!(error instanceof ApiError)) throw error;
-        if (attempt !== this.#attempt) return;
-        this.#change(Date.now() - begin > this.#timing.giveUpMs ? 'down' : 'waking');
-        await new Promise((resolve) => setTimeout(resolve, this.#timing.retryMs));
+        if (attempt === this.#attempt && this.#status !== 'live') this.#change(Date.now() - begin > this.#timing.giveUpMs ? 'down' : 'waking');
       }
+    };
+    while (attempt === this.#attempt && this.#status !== 'live') {
+      const pause = new Promise((resolve) => setTimeout(resolve, this.#timing.retryMs));
+      const live = ask(this.#live).then(() => this.#status !== 'live' && pause); // after an error, not at once again
+      await Promise.race([live, pause]);
     }
   };
 
