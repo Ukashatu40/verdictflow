@@ -1,0 +1,6 @@
+{
+  "plugins": ["react", "jsx-a11y", "typescript", "import", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": { "react/react-in-jsx-scope": "off", "react/exhaustive-deps": "error", "react/rules-of-hooks": "error", "import/no-unassigned-import": "off", "import/no-cycle": "error", "jsx-a11y/prefer-tag-over-role": "off" },
+  "ignorePatterns": ["dist", "src/generated"]
+}

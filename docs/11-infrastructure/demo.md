@@ -19,6 +19,8 @@ With 2 processors, 18,468 card-testing stories (35 cards each) were played in 45
 
 MEASURED again on the same day with the ten stories for Nigeria and 0.1 processor: ready after 72 s, the first decision took 1.40 s, every later one at most 0.29 s, and memory reached 196 MB.
 
+CORRECTED on 2026-12-26: that run was during the day. Between 20:30 and 08:30 in Lagos two stories ended differently, because the models know the hour. Each story now happens at its own hour. Checked at all 24 hours of three days: the same decision every time.
+
 The first version was ready after 54 s, but its first decision took 4.25 s. Now every story is decided three times before the web server starts.
 
 ## Limits
@@ -36,3 +38,5 @@ The first version was ready after 54 s, but its first decision took 4.25 s. Now 
 - The statistics are counted from the stored decisions on each request, up to 5,000. With a full day of data this is not measured yet.
 - Which header holds the address of the visitor behind the proxy of the server: decided at the first deployment (`CLIENT_ADDRESS_HEADER`). Until then all visitors behind one proxy share a limit.
 - The mode with the real services over gRPC.
+
+How to put it online: [deploy-demo.md](deploy-demo.md).

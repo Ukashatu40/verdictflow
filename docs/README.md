@@ -18,6 +18,7 @@ Start with the first three. The rest is reference.
 | Events | [Kafka](04-events/kafka-topology.md), [schemas](04-events/event-schemas.md), [sagas](04-events/sagas.md) | |
 | API and gateway | [gateway](05-apis/gateway-design.md), [limits](05-apis/rate-limiting.md), [sign-in](05-apis/auth.md) | [gateway test](05-apis/gateway-test-report.md) |
 | Security | [mesh](10-security/service-mesh.md), [encryption](10-security/encryption.md), [data rules](10-security/compliance.md) | [mesh test](10-security/mesh-test-report.md) |
+| Demo and console | [put it online](11-infrastructure/deploy-demo.md), [console](adr/ADR-032-console.md) | [fits a free server](11-infrastructure/demo.md) |
 | Delivery | [deployment](11-infrastructure/deployment.md), [pipeline](11-infrastructure/cicd.md), [disaster recovery](13-dr/dr-plan.md) | [images](11-infrastructure/images.md) |
 | Operations | [monitoring](12-observability/monitoring-design.md), [alerts](12-observability/alerts.md), [runbooks](12-observability/runbooks/README.md), [service levels](12-observability/sla.md) | [alert test](12-observability/alerting-test-report.md) |
 

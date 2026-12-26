@@ -1,0 +1,29 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button[aria-disabled='true'] {
+  cursor: progress;
+}
+.main {
+  background: var(--sign);
+  color: var(--on-sign);
+}
+.main:hover {
+  background: var(--sign-deep);
+}
+.quiet {
+  background: transparent;
+  border-color: var(--line-strong);
+}
+.quiet:hover {
+  background: var(--surface);
+}

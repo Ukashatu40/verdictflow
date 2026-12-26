@@ -13,6 +13,7 @@ import io.verdictflow.console.adapter.out.graph.InMemoryGraph;
 import io.verdictflow.console.adapter.out.memory.PlatformHistory;
 import io.verdictflow.console.adapter.out.models.ModelFacts;
 import io.verdictflow.console.adapter.out.postgres.Database;
+import io.verdictflow.console.adapter.out.postgres.PostgresAddress;
 import io.verdictflow.console.adapter.out.postgres.PostgresCases;
 import io.verdictflow.console.adapter.out.postgres.PostgresDecisions;
 import io.verdictflow.console.adapter.out.rules.CatalogueFiles;
@@ -158,11 +159,12 @@ public class ConsoleApplication {
     /** Creates or updates the tables before the first connection is used. */
     @Bean(destroyMethod = "close")
     HikariDataSource database(@Value("${console.postgres-uri}") String uri, @Value("${console.postgres-user}") String user, @Value("${console.postgres-password}") String password) {
-        Flyway.configure().dataSource(uri, user, password).load().migrate();
+        PostgresAddress address = PostgresAddress.of(uri, user, password);
+        Flyway.configure().dataSource(address.jdbcUrl(), address.user(), address.password()).load().migrate();
         HikariConfig config = new HikariConfig();
-        config.setJdbcUrl(uri);
-        config.setUsername(user);
-        config.setPassword(password);
+        config.setJdbcUrl(address.jdbcUrl());
+        config.setUsername(address.user());
+        config.setPassword(address.password());
         config.setMaximumPoolSize(3);
         config.setMinimumIdle(0); // a free database sleeps when nobody is connected
         return new HikariDataSource(config);

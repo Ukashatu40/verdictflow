@@ -1,0 +1,127 @@
+/* Payments as traffic: sign blue, night road, and one road sign per verdict. */
+@layer base;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --ground: #eef1f7;
+    --surface: #ffffff;
+    --ink: #131b3f;
+    --ink-soft: #4a5378;
+    --line: #d3d9e8;
+    --line-strong: #7b86a8;
+    --link: #1f3a93;
+    --sign: #1f3a93;
+    --sign-deep: #172c72;
+    --on-sign: #ffffff;
+
+    --approve: #1c7c4a;
+    --extra-check: #a06400;
+    --review: #c24a0a;
+    --decline: #b3212f;
+    --on-verdict: #ffffff;
+
+    /* The three engines. Only on the road, which is dark in both themes. Checked for colour blindness as a set. */
+    --rules: #6079ee;
+    --models: #2cb3a4;
+    --graph: #b0438c;
+
+    --small: 0.875rem;
+    --body: 1rem;
+    --large: 1.25rem;
+    --title: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+    --radius: 6px;
+    --measure: 62ch;
+  }
+
+  /* public/theme.js always sets the theme. A part of the page can be dark on its own, as the road is. */
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --ground: #0e1533;
+    --surface: #172047;
+    --ink: #e9edfa;
+    --ink-soft: #a8b2d6;
+    --line: #2c3768;
+    --line-strong: #6c7ab0;
+    --link: #9db0ff;
+    --sign: #2a48b0;
+    --sign-deep: #213a93;
+    --approve: #4cc38a;
+    --extra-check: #f0b429;
+    --review: #f58549;
+    --decline: #ff6b75;
+    --on-verdict: #0e1533;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 var(--body) / 1.5 'Overpass Variable', 'Noto Sans', sans-serif;
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul,
+  dl,
+  dd {
+    margin: 0;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  h1 {
+    font-size: var(--title);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: var(--large);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+  }
+  button,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

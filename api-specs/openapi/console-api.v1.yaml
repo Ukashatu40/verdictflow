@@ -70,6 +70,22 @@ paths:
             text/event-stream:
               schema: {$ref: '#/components/schemas/FeedLine'}
         '503': {$ref: '#/components/responses/Error'}
+  /api/v1/transactions/{id}:
+    get:
+      operationId: GetPayment
+      summary: What was paid, where and how it was decided
+      parameters:
+      - {name: id, in: path, required: true, description: Transaction id, schema: {type: string}}
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/FeedLine'}
+        '400': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
   /api/v1/transactions/{id}/risk-score:
     get:
       operationId: GetRiskScore

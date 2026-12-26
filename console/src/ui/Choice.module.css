@@ -1,0 +1,35 @@
+.choice {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.option {
+  position: relative;
+  display: flex;
+}
+.option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.option span {
+  padding: 0.35rem 0.8rem;
+  border-radius: 4px;
+  min-height: 2.25rem;
+  display: grid;
+  place-items: center;
+}
+.option input:checked + span {
+  background: var(--sign);
+  color: var(--on-sign);
+  font-weight: 700;
+}
+.option input:focus-visible + span {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}

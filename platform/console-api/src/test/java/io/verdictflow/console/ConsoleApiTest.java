@@ -80,6 +80,9 @@ class ConsoleApiTest {
         assertThat(testing.has("degraded")).isFalse();
 
         String id = testing.get("transactionId").asString();
+        JsonNode payment = get("/api/v1/transactions/" + id, "/transactions/{id}", 200);
+        assertThat(payment.get("amountMinor").asString()).isEqualTo("5000");
+        assertThat(payment.get("merchantName").asString()).isEqualTo("Example Gifts");
         assertThat(get("/api/v1/transactions/" + id + "/risk-score", "/transactions/{id}/risk-score", 200).has("explanation")).isFalse();
         assertThat(get("/api/v1/transactions/" + id + "/risk-score?includeExplanation=true", "/transactions/{id}/risk-score", 200).get("explanation")).isEqualTo(testing);
         JsonNode picture = get("/api/v1/transactions/" + id + "/graph", "/transactions/{id}/graph", 200);

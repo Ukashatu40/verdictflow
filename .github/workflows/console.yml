@@ -1,0 +1,67 @@
+# Checks the console and publishes it to GitHub Pages. It is published only when the repository variable CONSOLE_API_URL
+# holds the address of the API (docs/11-infrastructure/deploy-demo.md), so a copy of this repository stays green without it.
+name: console
+
+on:
+  push:
+    branches: [main]
+    paths: [console/**, api-specs/openapi/**, configs/**, .github/workflows/console.yml]
+  pull_request:
+    paths: [console/**, api-specs/openapi/**, configs/**, .github/workflows/console.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: console-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: console
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: console/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
+
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CONSOLE_API_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: console/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_API_URL: ${{ vars.CONSOLE_API_URL }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: console/dist
+      - id: pages
+        uses: actions/deploy-pages@v5

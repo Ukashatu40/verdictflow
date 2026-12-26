@@ -26,12 +26,18 @@ import java.util.stream.Stream;
 /**
  * What happens in each story of configs/demo/stories.yaml, with invented cards, accounts, people, shops and banks. Each run
  * uses new ones, so runs do not disturb each other. Amounts are in kobo.
+ *
+ * <p>The models know the hour, so a purchase at night scores higher than the same one at noon. A story must end the same way for
+ * every visitor: the customer's clock shows the hour of the story, whatever time it is now. The windows of the platform count on
+ * its own clock (received_at) and do not notice.
  */
 public final class SampleScenarios {
 
     private static final Map<String, Object> KNOWN = Map.of("is_new_country", false, "is_new_mcc", false, "ecom_share_90d", 0.6);
     private static final long NAIRA = 100;
     private static final long USUAL = 18_000 * NAIRA;
+    private static final LocalTime DAY = LocalTime.of(13, 0);
+    private static final LocalTime NIGHT = LocalTime.of(2, 30);
 
     private static final Map<String, String> SHOPS = Map.of("5411", "Example Groceries", "5732", "Example Electronics", "5999", "Example Gifts", "6010", "Example Agent", "6012", "Example Bank");
 
@@ -57,7 +63,23 @@ public final class SampleScenarios {
         if (!plays.keySet().equals(texts.keySet())) {
             throw new IllegalArgumentException("the stories " + plays.keySet() + " and their texts " + texts.keySet() + " differ");
         }
-        return plays.entrySet().stream().map(e -> new Scenario(e.getKey(), texts.get(e.getKey()), e.getValue())).toList();
+        return plays.entrySet().stream().map(e -> {
+            LocalTime hour = e.getKey().equals("ussd-night") ? NIGHT : DAY;
+            return new Scenario(e.getKey(), texts.get(e.getKey()), () -> at(hour, e.getValue().get()));
+        }).toList();
+    }
+
+    /** Moves the customer's clock so that the payment to decide happens at {@code hour} in Lagos. */
+    private static Play at(LocalTime hour, Play play) {
+        Instant now = Instant.ofEpochSecond(play.payment().getCore().getReceivedAt().getSeconds());
+        Duration shift = Duration.between(now, now.atZone(ZoneId.of("Africa/Lagos")).with(hour).toInstant());
+        return new Play(play.cards(), play.before().stream().map(tx -> moved(tx, shift)).toList(), moved(play.payment(), shift));
+    }
+
+    private static EnrichedTransaction moved(EnrichedTransaction tx, Duration shift) {
+        EnrichedTransaction.Builder copy = tx.toBuilder();
+        copy.getCoreBuilder().getTransactionTimeBuilder().setSeconds(tx.getCore().getReceivedAt().getSeconds() + shift.toSeconds());
+        return copy.build();
     }
 
     private Play ordinary() {
@@ -129,13 +151,10 @@ public final class SampleScenarios {
         return new Play(cards, Stream.concat(victims.before().stream(), Stream.of(onward.build())).toList(), victims.payment());
     }
 
-    /** The clock of the phone network says two in the morning, whatever time it is now. */
     private Play ussdNight() {
         String card = id("card");
-        Instant night = clock.instant().atZone(ZoneId.of("Africa/Lagos")).with(LocalTime.of(2, 0)).toInstant();
         List<EnrichedTransaction> all = IntStream.range(0, 4).mapToObj(i -> {
             EnrichedTransaction.Builder tx = transfer(card, id("account"), 19_500 * NAIRA, 40, true, Channel.CHANNEL_USSD, ago(480L * (3 - i)));
-            tx.getCoreBuilder().getTransactionTimeBuilder().setSeconds(night.getEpochSecond() + 480L * i);
             tx.getProfileBuilder().clearUsualHours().addAllUsualHours(IntStream.range(7, 23).boxed().toList());
             return tx.build();
         }).toList();

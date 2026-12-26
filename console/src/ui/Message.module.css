@@ -1,0 +1,18 @@
+.message {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  max-width: var(--measure);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.title {
+  font-weight: 700;
+  font-size: var(--large);
+}
+.loading {
+  min-height: 12rem;
+  color: var(--ink-soft);
+}

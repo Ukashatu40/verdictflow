@@ -1,0 +1,103 @@
+.feed {
+  display: grid;
+  gap: 1.5rem;
+}
+.intro {
+  max-width: var(--measure);
+  margin-top: 0.5rem;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+.controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--small);
+}
+.controls select {
+  font-size: var(--body);
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.state {
+  padding-bottom: 0.65rem;
+  color: var(--ink-soft);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  text-align: left;
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--ink-soft);
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 2px solid var(--line-strong);
+}
+.table td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.table .right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.table .right:last-child {
+  padding-right: 0;
+}
+.verdict span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.why,
+.time {
+  color: var(--ink-soft);
+}
+@media (max-width: 52rem) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+  .risk {
+    grid-area: 1 / 2;
+    font-weight: 700;
+  }
+  .what {
+    grid-area: 2 / 1;
+  }
+  .time {
+    grid-area: 2 / 2;
+  }
+  .type {
+    grid-area: 3 / 1 / auto / -1;
+  }
+  .why {
+    grid-area: 4 / 1 / auto / -1;
+  }
+}

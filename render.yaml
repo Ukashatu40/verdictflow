@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# The API of the live demo on the free plan of Render. The steps are in docs/11-infrastructure/deploy-demo.md.
+services:
+  - type: web
+    name: verdictflow-api
+    runtime: docker
+    plan: free
+    region: frankfurt # the database must be in the same city: each decision is stored before it is shown
+    dockerfilePath: ./platform/console-api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - platform/**
+        - configs/**
+        - api-specs/**
+        - render.yaml
+    envVars:
+      - key: POSTGRES_URI
+        sync: false # Render asks for it. It contains the password and is never written into this repository
+      - key: ALLOWED_ORIGINS
+        value: https://ukashatu40.github.io # a copy of this repository needs its own address here

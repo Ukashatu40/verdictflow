@@ -1,0 +1,1745 @@
+{
+ "recordedAt": "2026-12-26T08:51:46.590Z",
+ "scenarios": [
+  {
+   "id": "ordinary",
+   "texts": {
+    "en": {
+     "title": "An ordinary purchase",
+     "description": "A customer buys food online with the phone they always use."
+    },
+    "ha": {
+     "title": "Sayayya ta yau da kullum",
+     "description": "Kwastoma ya sayi abinci a intanet da wayar da ya saba amfani da ita."
+    },
+    "pcm": {
+     "title": "Normal shopping",
+     "description": "Customer dey buy food online with the phone wey dem dey always use."
+    }
+   }
+  },
+  {
+   "id": "savings-group",
+   "texts": {
+    "en": {
+     "title": "Savings group (esusu, ajo)",
+     "description": "Twelve members pay their share to the collector, as every month. Nothing is wrong, and nobody should be stopped."
+    },
+    "ha": {
+     "title": "Kuɗin adashe",
+     "description": "Mutane goma sha biyu suna biyan kasonsu ga mai karɓar adashe, kamar kowane wata. Babu wata matsala, kuma bai kamata a hana kowa ba."
+    },
+    "pcm": {
+     "title": "Esusu, ajo contribution",
+     "description": "Twelve members dey pay their share give the person wey dey collect, like every month. Nothing do am, and nobody suppose stop am."
+    }
+   }
+  },
+  {
+   "id": "new-phone",
+   "texts": {
+    "en": {
+     "title": "A large purchase from a new phone",
+     "description": "A new phone spends more than three times the usual amount. It may be the customer, so a person checks it."
+    },
+    "ha": {
+     "title": "Babbar sayayya daga sabuwar waya",
+     "description": "Sabuwar waya ta kashe kuɗi fiye da ninki uku na yadda aka saba. Mai yiwuwa kwastoman ne, don haka ma'aikaci zai duba."
+    },
+    "pcm": {
+     "title": "Big buying from new phone",
+     "description": "New phone spend pass three times the money wey customer dey normally spend. E fit be the customer, so person go check am."
+    }
+   }
+  },
+  {
+   "id": "sim-swap",
+   "texts": {
+    "en": {
+     "title": "SIM swap",
+     "description": "A thief gets a new SIM card with the customer's number. The next day the money starts to leave the account."
+    },
+    "ha": {
+     "title": "Sauya layin waya (SIM swap)",
+     "description": "Ɓarawo ya karɓi sabon layin SIM mai lambar kwastoma. Washegari kuɗi suka fara fita daga asusun."
+    },
+    "pcm": {
+     "title": "SIM swap",
+     "description": "Thief collect new SIM with the customer number. Next day, money begin comot from the account."
+    }
+   }
+  },
+  {
+   "id": "transfer-scam",
+   "texts": {
+    "en": {
+     "title": "Talked into a transfer",
+     "description": "Somebody pretends to be from the bank and talks the customer into sending far more than usual to a new account."
+    },
+    "ha": {
+     "title": "Yaudara don a tura kuɗi",
+     "description": "Wani ya yi ƙaryar cewa shi ma'aikacin banki ne, ya rinjayi kwastoma ya tura kuɗi masu yawa zuwa sabon asusu."
+    },
+    "pcm": {
+     "title": "Dem use sweet mouth collect money",
+     "description": "Person form say e be bank staff, come convince customer make e send big money go new account."
+    }
+   }
+  },
+  {
+   "id": "mule-account",
+   "texts": {
+    "en": {
+     "title": "Mule account",
+     "description": "Within half an hour, eight people pay into an account that was opened three weeks ago."
+    },
+    "ha": {
+     "title": "Asusun tara kuɗin damfara",
+     "description": "Cikin rabin awa, mutane takwas sun tura kuɗi zuwa asusun da aka buɗe makonni uku da suka wuce."
+    },
+    "pcm": {
+     "title": "Account wey dem dey use collect scam money",
+     "description": "Inside thirty minutes, eight people send money enter account wey dem open three weeks ago."
+    }
+   }
+  },
+  {
+   "id": "ussd-night",
+   "texts": {
+    "en": {
+     "title": "Account emptied at night",
+     "description": "A stolen phone sends the fourth USSD transfer within half an hour, at two o'clock in the morning."
+    },
+    "ha": {
+     "title": "Kwashe asusu da dare",
+     "description": "An yi amfani da wayar da aka sata wajen tura kuɗi ta USSD karo na huɗu cikin rabin awa, da ƙarfe biyu na dare."
+    },
+    "pcm": {
+     "title": "Dem dey empty account for night",
+     "description": "Stolen phone don do USSD transfer four times inside thirty minutes, for 2 o'clock for night."
+    }
+   }
+  },
+  {
+   "id": "pos-agent",
+   "texts": {
+    "en": {
+     "title": "POS agent in the wrong place",
+     "description": "One card takes out cash again and again at a POS terminal that is two kilometres from its registered place."
+    },
+    "ha": {
+     "title": "Wakilin POS ba a wurinsa ba",
+     "description": "Ana ta cire kuɗi da kati ɗaya a na'urar POS da ke nisan kilomita biyu daga inda aka yi mata rajista."
+    },
+    "pcm": {
+     "title": "POS agent no dey him correct place",
+     "description": "One card dey withdraw cash again and again for POS wey dey two kilometres from where dem register am."
+    }
+   }
+  },
+  {
+   "id": "account-takeover",
+   "texts": {
+    "en": {
+     "title": "Account takeover",
+     "description": "A new phone that hides where it is spends ten times the usual amount."
+    },
+    "ha": {
+     "title": "Ƙwace asusu",
+     "description": "Sabuwar waya da ke ɓoye inda take ta kashe kuɗi ninki goma na yadda aka saba."
+    },
+    "pcm": {
+     "title": "Thief don enter person account",
+     "description": "New phone wey dey hide where e dey spend ten times the normal money."
+    }
+   }
+  },
+  {
+   "id": "card-testing",
+   "texts": {
+    "en": {
+     "title": "Card testing",
+     "description": "A computer program tries stolen cards with tiny payments at one shop."
+    },
+    "ha": {
+     "title": "Gwajin katunan sata",
+     "description": "Manhaja tana gwada katunan da aka sata da ƙananan kuɗi a shago ɗaya."
+    },
+    "pcm": {
+     "title": "Dem dey test stolen cards",
+     "description": "Computer program dey try stolen cards with small small money for one shop."
+    }
+   }
+  }
+ ],
+ "runs": {
+  "ordinary": {
+   "payment": {
+    "transactionId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
+    "decidedAt": "2026-12-26T08:51:46.107997390Z",
+    "amountMinor": "1800000",
+    "currency": "NGN",
+    "channel": "CHANNEL_ECOMMERCE",
+    "merchantName": "Example Groceries",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_APPROVE",
+    "riskScore": 1,
+    "reasonCodes": []
+   },
+   "score": {
+    "transactionId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
+    "riskScore": 1,
+    "action": "DECISION_ACTION_AUTO_APPROVE",
+    "decidedAt": "2026-12-26T08:51:46.107997390Z",
+    "explanation": {
+     "header": {
+      "eventId": "5149bc69-f830-4e8c-9ec0-269c1cd2223c",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.107997390Z",
+      "producer": "risk-scoring",
+      "correlationId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
+      "market": "NG"
+     },
+     "transactionId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
+     "cardNumberHash": "card-d5fa59bb-c6ad-4d1f-b396-2e84f0c1d6cb",
+     "riskScore": 1,
+     "action": "DECISION_ACTION_AUTO_APPROVE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "weight": 0.5,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 1,
+       "weight": 1,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "thresholdProfileId": "DEFAULT-v1",
+     "market": "NG",
+     "channel": "CHANNEL_ECOMMERCE",
+     "cardProduct": "CLASSIC",
+     "topFeatures": [
+      {
+       "featureName": "is_ecommerce",
+       "featureValue": "1.0",
+       "contribution": 1.2844663602850768
+      },
+      {
+       "featureName": "amount_min_24h",
+       "featureValue": "18000.0",
+       "contribution": 0.5445694870233411
+      },
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "none",
+       "contribution": 0.4470485337287942
+      },
+      {
+       "featureName": "local_hour",
+       "featureValue": "13.0",
+       "contribution": -0.35013697953579076
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "1.0",
+       "contribution": -0.262649227129464
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 4548,
+     "decidedAt": "2026-12-26T08:51:46.107997390Z",
+     "explanationText": "Score 1 of 1000, approved under profile DEFAULT-v1. Bayesian: rules 0 (weight 0.50, 0 points), ML 1 (weight 1.00, 0 points), graph 0 (weight 0.50, 0 points). Raised the ML score most: is_ecommerce, amount_min_24h, beneficiary_age_days."
+    }
+   },
+   "warning": {}
+  },
+  "savings-group": {
+   "payment": {
+    "transactionId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
+    "decidedAt": "2026-12-26T08:51:46.294990221Z",
+    "amountMinor": "1000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_BANK_TRANSFER",
+    "merchantName": "Example Bank",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_APPROVE",
+    "riskScore": 1,
+    "reasonCodes": []
+   },
+   "score": {
+    "transactionId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
+    "riskScore": 1,
+    "action": "DECISION_ACTION_AUTO_APPROVE",
+    "decidedAt": "2026-12-26T08:51:46.294990221Z",
+    "explanation": {
+     "header": {
+      "eventId": "8f7ff752-b64f-43db-8422-5f16d7675d85",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.294990221Z",
+      "producer": "risk-scoring",
+      "correlationId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
+      "market": "NG"
+     },
+     "transactionId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
+     "cardNumberHash": "card-cf5e3ba7-00f2-49cd-8a51-4cc804534b82",
+     "riskScore": 1,
+     "action": "DECISION_ACTION_AUTO_APPROVE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "weight": 0.5,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "weight": 1,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "score": 300,
+       "weight": 0.5,
+       "weightedContribution": 1,
+       "available": true
+      }
+     ],
+     "thresholdProfileId": "TRANSFER-v1",
+     "market": "NG",
+     "channel": "CHANNEL_BANK_TRANSFER",
+     "cardProduct": "CLASSIC",
+     "topFeatures": [
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "1500.0",
+       "contribution": -0.8676266840862725
+      },
+      {
+       "featureName": "beneficiary_payers_24h",
+       "featureValue": "12.0",
+       "contribution": 0.7985893335477274
+      },
+      {
+       "featureName": "beneficiary_payers_60m",
+       "featureValue": "12.0",
+       "contribution": 0.4529248580021572
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "0.5555556",
+       "contribution": -0.3860011179885476
+      },
+      {
+       "featureName": "is_ecommerce",
+       "featureValue": "0.0",
+       "contribution": -0.37739532039193524
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 3182,
+     "decidedAt": "2026-12-26T08:51:46.294990221Z",
+     "explanationText": "Score 1 of 1000, approved under profile TRANSFER-v1. Bayesian: rules 0 (weight 0.50, 0 points), ML 0 (weight 1.00, 0 points), graph 300 (weight 0.50, 1 points). Raised the ML score most: beneficiary_payers_24h, beneficiary_payers_60m."
+    }
+   },
+   "warning": {}
+  },
+  "new-phone": {
+   "payment": {
+    "transactionId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
+    "decidedAt": "2026-12-26T08:51:46.336798051Z",
+    "amountMinor": "6000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_ECOMMERCE",
+    "merchantName": "Example Electronics",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_MANUAL_REVIEW",
+    "riskScore": 715,
+    "reasonCodes": [
+     "RULE_DEV-001",
+     "ML_SCORE_RAISED"
+    ]
+   },
+   "score": {
+    "transactionId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
+    "riskScore": 715,
+    "action": "DECISION_ACTION_MANUAL_REVIEW",
+    "decidedAt": "2026-12-26T08:51:46.336798051Z",
+    "explanation": {
+     "header": {
+      "eventId": "1f199029-10f3-4e7d-9e41-38bf7d5c71f6",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.336798051Z",
+      "producer": "risk-scoring",
+      "correlationId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
+      "market": "NG"
+     },
+     "transactionId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
+     "cardNumberHash": "card-9be96243-e214-49a1-b51e-4ff9cc95059b",
+     "riskScore": 715,
+     "action": "DECISION_ACTION_MANUAL_REVIEW",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 270,
+       "weight": 0.5,
+       "weightedContribution": 170,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 403,
+       "weight": 1,
+       "weightedContribution": 545,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_DEV-001",
+      "ML_SCORE_RAISED"
+     ],
+     "thresholdProfileId": "DEFAULT-v1",
+     "market": "NG",
+     "channel": "CHANNEL_ECOMMERCE",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "DEV-001",
+       "ruleVersion": 1,
+       "ruleName": "New device with an unusual amount",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 270,
+       "matchedValues": {
+        "derived.amount_zscore_90d": "4.666666666666667",
+        "device.is_new": "true"
+       },
+       "evalMicros": 5,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 270
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "BIOMETRIC"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "device_match_score",
+       "featureValue": "0.3",
+       "contribution": 3.94351733945897
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "3.3333333",
+       "contribution": 1.0099676680479748
+      },
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "60000.0",
+       "contribution": 0.7316571260324592
+      },
+      {
+       "featureName": "is_ecommerce",
+       "featureValue": "1.0",
+       "contribution": 0.6435603162890906
+      },
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "none",
+       "contribution": 0.6193029518560809
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 3164,
+     "decidedAt": "2026-12-26T08:51:46.336798051Z",
+     "explanationText": "Score 715 of 1000, manual review under profile DEFAULT-v1. Bayesian: rules 270 (weight 0.50, 170 points), ML 403 (weight 1.00, 545 points), graph 0 (weight 0.50, 0 points). Triggered rules: DEV-001 New device with an unusual amount. A rule demands a step-up. Raised the ML score most: device_match_score, amount_ratio_90d, amount_sum_1h, is_ecommerce, beneficiary_age_days."
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "payment-stopped",
+     "to": "the screen of the payment",
+     "texts": {
+      "en": {
+       "title": "We are checking this payment",
+       "text": "It does not look like your usual payments, so it has not gone through. No money has left your account. If it was not you, call your bank."
+      },
+      "ha": {
+       "title": "Muna duba wannan biyan kuɗi",
+       "text": "Bai yi kama da yadda kuka saba biya ba, don haka bai wuce ba. Babu kuɗin da ya fita daga asusunku. Idan ba ku ba ne, ku kira bankinku."
+      },
+      "pcm": {
+       "title": "We dey check this payment",
+       "text": "E no resemble how you dey normally pay, so e never go through. Money never comot from your account. If no be you, call your bank."
+      }
+     }
+    }
+   }
+  },
+  "sim-swap": {
+   "payment": {
+    "transactionId": "5caa8413-95fe-4147-b8de-63eeb8686406",
+    "decidedAt": "2026-12-26T08:51:46.384801205Z",
+    "amountMinor": "15000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_BANK_TRANSFER",
+    "merchantName": "Example Bank",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "riskScore": 1000,
+    "reasonCodes": [
+     "RULE_AMT-003",
+     "RULE_DEV-001",
+     "RULE_TRF-001",
+     "ML_SCORE_RAISED"
+    ]
+   },
+   "score": {
+    "transactionId": "5caa8413-95fe-4147-b8de-63eeb8686406",
+    "riskScore": 1000,
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "decidedAt": "2026-12-26T08:51:46.384801205Z",
+    "explanation": {
+     "header": {
+      "eventId": "e63f8808-9389-47ee-8e08-d7b29053ee87",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.384801205Z",
+      "producer": "risk-scoring",
+      "correlationId": "5caa8413-95fe-4147-b8de-63eeb8686406",
+      "market": "NG"
+     },
+     "transactionId": "5caa8413-95fe-4147-b8de-63eeb8686406",
+     "cardNumberHash": "card-d5aa8536-1eea-4d00-8fa1-1fac288457ec",
+     "riskScore": 1000,
+     "action": "DECISION_ACTION_AUTO_DECLINE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 970,
+       "weight": 0.5,
+       "weightedContribution": 278,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 997,
+       "weight": 1,
+       "weightedContribution": 722,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_AMT-003",
+      "RULE_DEV-001",
+      "RULE_TRF-001",
+      "ML_SCORE_RAISED"
+     ],
+     "thresholdProfileId": "TRANSFER-v1",
+     "market": "NG",
+     "channel": "CHANNEL_BANK_TRANSFER",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "AMT-003",
+       "ruleVersion": 1,
+       "ruleName": "Amount far above the cardholder's average",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 250,
+       "matchedValues": {
+        "derived.amount_zscore_90d": "14.666666666666666",
+        "transaction.amount": "150000"
+       },
+       "evalMicros": 2,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 250
+        }
+       ]
+      },
+      {
+       "ruleId": "DEV-001",
+       "ruleVersion": 1,
+       "ruleName": "New device with an unusual amount",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 270,
+       "matchedValues": {
+        "derived.amount_zscore_90d": "14.666666666666666",
+        "device.is_new": "true"
+       },
+       "evalMicros": 3,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 270
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "BIOMETRIC"
+        }
+       ]
+      },
+      {
+       "ruleId": "TRF-001",
+       "ruleVersion": 1,
+       "ruleName": "Transfer shortly after a SIM change",
+       "triggered": true,
+       "severity": "SEVERITY_CRITICAL",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 450,
+       "matchedValues": {
+        "sim.days_since_change": "1",
+        "transaction.amount": "150000"
+       },
+       "evalMicros": 4,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 450
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "BIOMETRIC"
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "450000.0",
+       "contribution": 3.588658947378408
+      },
+      {
+       "featureName": "device_match_score",
+       "featureValue": "0.2",
+       "contribution": 3.4640376095033334
+      },
+      {
+       "featureName": "days_since_sim_change",
+       "featureValue": "1.0",
+       "contribution": 2.633567163796768
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "8.333333",
+       "contribution": 1.7311059300056564
+      },
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "25.0",
+       "contribution": 1.1689790065472487
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 2327,
+     "decidedAt": "2026-12-26T08:51:46.384801205Z",
+     "explanationText": "Score 1000 of 1000, declined under profile TRANSFER-v1. Bayesian: rules 970 (weight 0.50, 278 points), ML 997 (weight 1.00, 722 points), graph 0 (weight 0.50, 0 points). Triggered rules: AMT-003 Amount far above the cardholder's average; DEV-001 New device with an unusual amount; TRF-001 Transfer shortly after a SIM change. A rule demands a step-up. Raised the ML score most: amount_sum_1h, device_match_score, days_since_sim_change, amount_ratio_90d, beneficiary_age_days."
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "sim-changed",
+     "to": "the app on the phone that the customer has used before, email or branch; never an SMS",
+     "texts": {
+      "en": {
+       "title": "We stopped a transfer",
+       "text": "The SIM card of your number was replaced a short time ago, so we stopped this transfer. If you did not replace it, tell your bank and your mobile network now. We will not send you a code by SMS about this."
+      },
+      "ha": {
+       "title": "Mun dakatar da tura kuɗi",
+       "text": "An sauya layin SIM na lambarku kwanan nan, don haka mun dakatar da wannan tura kuɗin. Idan ba ku ne kuka sauya shi ba, ku sanar da bankinku da kamfanin layin wayarku yanzu. Ba za mu aiko muku da wata lamba ta SMS a kan wannan ba."
+      },
+      "pcm": {
+       "title": "We don stop one transfer",
+       "text": "Dem change the SIM for your number not too long ago, so we stop this transfer. If no be you change am, tell your bank and your network now now. We no go send you any code by SMS for this matter."
+      }
+     }
+    }
+   }
+  },
+  "transfer-scam": {
+   "payment": {
+    "transactionId": "a440bece-1581-4ec4-963d-986ae94de46a",
+    "decidedAt": "2026-12-26T08:51:46.418983111Z",
+    "amountMinor": "6000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_BANK_TRANSFER",
+    "merchantName": "Example Bank",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_STEP_UP_AUTH",
+    "riskScore": 207,
+    "reasonCodes": [
+     "RULE_TRF-002"
+    ]
+   },
+   "score": {
+    "transactionId": "a440bece-1581-4ec4-963d-986ae94de46a",
+    "riskScore": 207,
+    "action": "DECISION_ACTION_STEP_UP_AUTH",
+    "decidedAt": "2026-12-26T08:51:46.418983111Z",
+    "explanation": {
+     "header": {
+      "eventId": "c73b0a52-0fa8-4956-9539-147996f513fc",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.418983111Z",
+      "producer": "risk-scoring",
+      "correlationId": "a440bece-1581-4ec4-963d-986ae94de46a",
+      "market": "NG"
+     },
+     "transactionId": "a440bece-1581-4ec4-963d-986ae94de46a",
+     "cardNumberHash": "card-d86308af-1282-479c-905f-7469aa3ff4e7",
+     "riskScore": 207,
+     "action": "DECISION_ACTION_STEP_UP_AUTH",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 260,
+       "weight": 0.5,
+       "weightedContribution": 68,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 82,
+       "weight": 1,
+       "weightedContribution": 139,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_TRF-002"
+     ],
+     "thresholdProfileId": "TRANSFER-v1",
+     "market": "NG",
+     "channel": "CHANNEL_BANK_TRANSFER",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "TRF-002",
+       "ruleVersion": 1,
+       "ruleName": "Unusually large first payment to a beneficiary",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 260,
+       "matchedValues": {
+        "beneficiary.is_new": "true",
+        "derived.amount_zscore_90d": "4.666666666666667",
+        "transaction.amount": "60000"
+       },
+       "evalMicros": 3,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 260
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "CHALLENGE"
+        },
+        {
+         "type": "RULE_ACTION_TYPE_NOTIFY",
+         "notifyChannel": "IN_APP",
+         "notifyTemplate": "transfer-warning"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "21.0",
+       "contribution": 3.0938690278980783
+      },
+      {
+       "featureName": "is_new_beneficiary",
+       "featureValue": "1.0",
+       "contribution": 1.6384748647662022
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "3.3333333",
+       "contribution": 1.0586991850471925
+      },
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "60000.0",
+       "contribution": 0.9173079006018491
+      },
+      {
+       "featureName": "amount_min_24h",
+       "featureValue": "60000.0",
+       "contribution": 0.7905101386200238
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 2388,
+     "decidedAt": "2026-12-26T08:51:46.418983111Z",
+     "explanationText": "Score 207 of 1000, step-up authentication under profile TRANSFER-v1. Bayesian: rules 260 (weight 0.50, 68 points), ML 82 (weight 1.00, 139 points), graph 0 (weight 0.50, 0 points). Triggered rules: TRF-002 Unusually large first payment to a beneficiary. A rule demands a step-up. Raised the ML score most: beneficiary_age_days, is_new_beneficiary, amount_ratio_90d, amount_sum_1h, amount_min_24h."
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "transfer-warning",
+     "to": "the screen of the payment",
+     "texts": {
+      "en": {
+       "title": "Stop and check before you send",
+       "text": "You have never paid this account before, and the amount is larger than usual for you. The bank will never call you to ask for your PIN, your password or a transfer. If somebody on the phone is telling you to send this money, end the call and ring the number on the back of your card."
+      },
+      "ha": {
+       "title": "Ku dakata, ku bincika kafin ku tura",
+       "text": "Ba ku taɓa tura kuɗi zuwa wannan asusu ba, kuma adadin ya fi wanda kuka saba turawa. Banki ba zai taɓa kiran ku ya nemi PIN ɗinku, kalmar sirrinku ko ku tura kuɗi ba. Idan wani yana gaya muku ta waya ku tura kuɗin nan, ku kashe wayar, ku kira lambar da ke bayan katinku."
+      },
+      "pcm": {
+       "title": "Wait, check am before you send",
+       "text": "You never send money go this account before, and the money big pass wetin you dey normally send. Bank no go ever call you ask for your PIN, your password or make you transfer money. If person dey tell you for phone make you send this money, cut the call and call the number wey dey back of your card."
+      }
+     }
+    }
+   }
+  },
+  "mule-account": {
+   "payment": {
+    "transactionId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
+    "decidedAt": "2026-12-26T08:51:46.449494129Z",
+    "amountMinor": "7000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_BANK_TRANSFER",
+    "merchantName": "Example Bank",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "riskScore": 1000,
+    "reasonCodes": [
+     "RULE_AMT-003",
+     "RULE_TRF-002",
+     "RULE_TRF-004",
+     "ML_SCORE_RAISED",
+     "GRAPH_GT-03"
+    ]
+   },
+   "score": {
+    "transactionId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
+    "riskScore": 1000,
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "decidedAt": "2026-12-26T08:51:46.449494129Z",
+    "explanation": {
+     "header": {
+      "eventId": "55947149-b311-40fa-ae54-33a19b70cc97",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.449494129Z",
+      "producer": "risk-scoring",
+      "correlationId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
+      "market": "NG"
+     },
+     "transactionId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
+     "cardNumberHash": "card-0b7b8b38-ba7f-4565-a301-87c6e078c3fa",
+     "riskScore": 1000,
+     "action": "DECISION_ACTION_AUTO_DECLINE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 960,
+       "weight": 0.5,
+       "weightedContribution": 276,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 968,
+       "weight": 1,
+       "weightedContribution": 552,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "score": 700,
+       "weight": 0.5,
+       "weightedContribution": 172,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_AMT-003",
+      "RULE_TRF-002",
+      "RULE_TRF-004",
+      "ML_SCORE_RAISED",
+      "GRAPH_GT-03"
+     ],
+     "thresholdProfileId": "TRANSFER-v1",
+     "market": "NG",
+     "channel": "CHANNEL_BANK_TRANSFER",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "AMT-003",
+       "ruleVersion": 1,
+       "ruleName": "Amount far above the cardholder's average",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 250,
+       "matchedValues": {
+        "derived.amount_zscore_90d": "5.777777777777778",
+        "transaction.amount": "70000"
+       },
+       "evalMicros": 6,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 250
+        }
+       ]
+      },
+      {
+       "ruleId": "TRF-002",
+       "ruleVersion": 1,
+       "ruleName": "Unusually large first payment to a beneficiary",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 260,
+       "matchedValues": {
+        "beneficiary.is_new": "true",
+        "derived.amount_zscore_90d": "5.777777777777778",
+        "transaction.amount": "70000"
+       },
+       "evalMicros": 6,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 260
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "CHALLENGE"
+        },
+        {
+         "type": "RULE_ACTION_TYPE_NOTIFY",
+         "notifyChannel": "IN_APP",
+         "notifyTemplate": "transfer-warning"
+        }
+       ]
+      },
+      {
+       "ruleId": "TRF-004",
+       "ruleVersion": 1,
+       "ruleName": "Young account collects from many payers",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 450,
+       "matchedValues": {
+        "beneficiary.account_age_days": "21",
+        "beneficiary_payers_60m": "8"
+       },
+       "evalMicros": 10,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 450
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "21.0",
+       "contribution": 4.085582746963461
+      },
+      {
+       "featureName": "beneficiary_payers_24h",
+       "featureValue": "8.0",
+       "contribution": 2.3496783475647938
+      },
+      {
+       "featureName": "is_new_beneficiary",
+       "featureValue": "1.0",
+       "contribution": 1.9539632503123743
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "3.8888888",
+       "contribution": 1.8247809421815657
+      },
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "70000.0",
+       "contribution": 1.0624428376709905
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 4352,
+     "decidedAt": "2026-12-26T08:51:46.449494129Z",
+     "explanationText": "Score 1000 of 1000, declined under profile TRANSFER-v1. Bayesian: rules 960 (weight 0.50, 276 points), ML 968 (weight 1.00, 552 points), graph 700 (weight 0.50, 172 points). Triggered rules: AMT-003 Amount far above the cardholder's average; TRF-002 Unusually large first payment to a beneficiary; TRF-004 Young account collects from many payers. A rule demands a step-up. Raised the ML score most: beneficiary_age_days, beneficiary_payers_24h, is_new_beneficiary, amount_ratio_90d, amount_sum_1h. Known patterns: Money mule account.",
+     "topologyMatches": [
+      {
+       "templateId": "GT-03",
+       "templateName": "Money mule account",
+       "matchConfidence": 0.7
+      }
+     ]
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "risky-account",
+     "to": "the screen of the payment",
+     "texts": {
+      "en": {
+       "title": "This account looks risky",
+       "text": "Many people sent money to this new account within the last hour. This is how scammers collect money. Only send if you know the owner personally."
+      },
+      "ha": {
+       "title": "Wannan asusu yana da alamar haɗari",
+       "text": "Mutane da yawa sun tura kuɗi zuwa wannan sabon asusu cikin awa ɗaya da ta wuce. Haka 'yan damfara suke tara kuɗi. Ku tura ne kawai idan kun san mai asusun da kanku."
+      },
+      "pcm": {
+       "title": "This account no look safe",
+       "text": "Plenty people don send money enter this new account inside one hour. Na so scammers dey collect money. Send only if you know the owner well well."
+      }
+     }
+    }
+   }
+  },
+  "ussd-night": {
+   "payment": {
+    "transactionId": "76a36d58-3315-406c-af18-4fa718fd29aa",
+    "decidedAt": "2026-12-26T08:51:46.482325457Z",
+    "amountMinor": "1950000",
+    "currency": "NGN",
+    "channel": "CHANNEL_USSD",
+    "merchantName": "Example Bank",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "riskScore": 994,
+    "reasonCodes": [
+     "RULE_TRF-003",
+     "ML_SCORE_RAISED"
+    ]
+   },
+   "score": {
+    "transactionId": "76a36d58-3315-406c-af18-4fa718fd29aa",
+    "riskScore": 994,
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "decidedAt": "2026-12-26T08:51:46.482325457Z",
+    "explanation": {
+     "header": {
+      "eventId": "2fa822a8-66c5-4219-860d-832f7a0c130c",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.482325457Z",
+      "producer": "risk-scoring",
+      "correlationId": "76a36d58-3315-406c-af18-4fa718fd29aa",
+      "market": "NG"
+     },
+     "transactionId": "76a36d58-3315-406c-af18-4fa718fd29aa",
+     "cardNumberHash": "card-2c6a99d4-d46f-4661-a8bc-6129adc250a6",
+     "riskScore": 994,
+     "action": "DECISION_ACTION_AUTO_DECLINE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 400,
+       "weight": 0.5,
+       "weightedContribution": 273,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 924,
+       "weight": 1,
+       "weightedContribution": 721,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_TRF-003",
+      "ML_SCORE_RAISED"
+     ],
+     "thresholdProfileId": "USSD-v1",
+     "market": "NG",
+     "channel": "CHANNEL_USSD",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "TRF-003",
+       "ruleVersion": 1,
+       "ruleName": "Account emptied over USSD at night",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 400,
+       "matchedValues": {
+        "derived.local_hour": "2",
+        "ussd_count_60m": "4"
+       },
+       "evalMicros": 16,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 400
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "40.0",
+       "contribution": 3.662991657947591
+      },
+      {
+       "featureName": "local_hour",
+       "featureValue": "2.0",
+       "contribution": 2.705160168441971
+      },
+      {
+       "featureName": "is_new_beneficiary",
+       "featureValue": "1.0",
+       "contribution": 1.733774548259708
+      },
+      {
+       "featureName": "is_unusual_hour",
+       "featureValue": "1.0",
+       "contribution": 1.3812409400193049
+      },
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "78000.0",
+       "contribution": 0.7854702609740362
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 2653,
+     "decidedAt": "2026-12-26T08:51:46.482325457Z",
+     "explanationText": "Score 994 of 1000, declined under profile USSD-v1. Bayesian: rules 400 (weight 0.50, 273 points), ML 924 (weight 1.00, 721 points), graph 0 (weight 0.50, 0 points). Triggered rules: TRF-003 Account emptied over USSD at night. Raised the ML score most: beneficiary_age_days, local_hour, is_new_beneficiary, is_unusual_hour, amount_sum_1h."
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "ussd-night",
+     "to": "a call from the bank, email or branch: the phone may be stolen",
+     "texts": {
+      "en": {
+       "title": "Many transfers from your phone tonight",
+       "text": "Several USSD transfers left your account within an hour, and we stopped the last one. If it was not you, call your bank now and block the account."
+      },
+      "ha": {
+       "title": "An yi ta tura kuɗi daga wayarku a daren nan",
+       "text": "An tura kuɗi sau da yawa ta USSD daga asusunku cikin awa ɗaya, kuma mun dakatar da na ƙarshe. Idan ba ku ba ne, ku kira bankinku yanzu a toshe asusun."
+      },
+      "pcm": {
+       "title": "Plenty transfer don comot from your phone this night",
+       "text": "Plenty USSD transfer comot from your account inside one hour, and we stop the last one. If no be you, call your bank now make dem block the account."
+      }
+     }
+    }
+   }
+  },
+  "pos-agent": {
+   "payment": {
+    "transactionId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
+    "decidedAt": "2026-12-26T08:51:46.511553413Z",
+    "amountMinor": "6000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_AGENT_POS",
+    "merchantName": "Example Agent",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "riskScore": 1000,
+    "reasonCodes": [
+     "RULE_AGT-001",
+     "RULE_AGT-002",
+     "ML_SCORE_RAISED"
+    ]
+   },
+   "score": {
+    "transactionId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
+    "riskScore": 1000,
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "decidedAt": "2026-12-26T08:51:46.511553413Z",
+    "explanation": {
+     "header": {
+      "eventId": "0f6fd1fb-001d-4bab-8f43-9f783f9b72b6",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.511553413Z",
+      "producer": "risk-scoring",
+      "correlationId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
+      "market": "NG"
+     },
+     "transactionId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
+     "cardNumberHash": "card-70b4835e-9571-42be-a09f-63ed0aa18054",
+     "riskScore": 1000,
+     "action": "DECISION_ACTION_AUTO_DECLINE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 550,
+       "weight": 0.5,
+       "weightedContribution": 229,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 1000,
+       "weight": 1,
+       "weightedContribution": 771,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_AGT-001",
+      "RULE_AGT-002",
+      "ML_SCORE_RAISED"
+     ],
+     "thresholdProfileId": "AGENT-v1",
+     "market": "NG",
+     "channel": "CHANNEL_AGENT_POS",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "AGT-001",
+       "ruleVersion": 1,
+       "ruleName": "Terminal outside its registered area",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 300,
+       "matchedValues": {
+        "terminal.meters_from_registered_place": "2000"
+       },
+       "evalMicros": 11,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 300
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      },
+      {
+       "ruleId": "AGT-002",
+       "ruleVersion": 1,
+       "ruleName": "Customer above the cash-out limit",
+       "triggered": true,
+       "severity": "SEVERITY_MEDIUM",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 250,
+       "matchedValues": {
+        "cash_out_sum_24h": "240000"
+       },
+       "evalMicros": 6,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 250
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "meters_from_registered_place",
+       "featureValue": "2000.0",
+       "contribution": 6.148756148050912
+      },
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "240000.0",
+       "contribution": 3.2882094067711747
+      },
+      {
+       "featureName": "seconds_since_previous",
+       "featureValue": "300.0",
+       "contribution": 2.3769273167027474
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "3.3333333",
+       "contribution": 1.1855360703940956
+      },
+      {
+       "featureName": "amount_min_24h",
+       "featureValue": "60000.0",
+       "contribution": 1.0728875587426745
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 2863,
+     "decidedAt": "2026-12-26T08:51:46.511553413Z",
+     "explanationText": "Score 1000 of 1000, declined under profile AGENT-v1. Bayesian: rules 550 (weight 0.50, 229 points), ML 1000 (weight 1.00, 771 points), graph 0 (weight 0.50, 0 points). Triggered rules: AGT-001 Terminal outside its registered area; AGT-002 Customer above the cash-out limit. Raised the ML score most: meters_from_registered_place, amount_sum_1h, seconds_since_previous, amount_ratio_90d, amount_min_24h."
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "pos-moved",
+     "to": "the screen and the receipt of the terminal",
+     "texts": {
+      "en": {
+       "title": "No cash from this POS",
+       "text": "This POS terminal is not where it is registered. Take your card back and use another agent. Never tell an agent your PIN."
+      },
+      "ha": {
+       "title": "Ba za a cire kuɗi a wannan POS ba",
+       "text": "Wannan na'urar POS ba ta inda aka yi mata rajista. Ku karɓi katinku, ku je wurin wani wakili. Kada ku taɓa gaya wa wakili PIN ɗinku."
+      },
+      "pcm": {
+       "title": "No cash from this POS",
+       "text": "This POS no dey where dem register am. Collect your card back, go meet another agent. No ever tell agent your PIN."
+      }
+     }
+    }
+   }
+  },
+  "account-takeover": {
+   "payment": {
+    "transactionId": "633dd940-9251-4b68-806a-fec57188a24e",
+    "decidedAt": "2026-12-26T08:51:46.534547897Z",
+    "amountMinor": "19000000",
+    "currency": "NGN",
+    "channel": "CHANNEL_ECOMMERCE",
+    "merchantName": "Example Electronics",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "riskScore": 999,
+    "reasonCodes": [
+     "RULE_AMT-003",
+     "RULE_DEV-001",
+     "RULE_DEV-002",
+     "ML_SCORE_RAISED"
+    ]
+   },
+   "score": {
+    "transactionId": "633dd940-9251-4b68-806a-fec57188a24e",
+    "riskScore": 999,
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "decidedAt": "2026-12-26T08:51:46.534547897Z",
+    "explanation": {
+     "header": {
+      "eventId": "4f5f6c12-8463-47cf-bf22-0da76f0731aa",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.534547897Z",
+      "producer": "risk-scoring",
+      "correlationId": "633dd940-9251-4b68-806a-fec57188a24e",
+      "market": "NG"
+     },
+     "transactionId": "633dd940-9251-4b68-806a-fec57188a24e",
+     "cardNumberHash": "card-42383d7f-5267-4db1-83d4-8f1423692eae",
+     "riskScore": 999,
+     "action": "DECISION_ACTION_AUTO_DECLINE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 770,
+       "weight": 0.5,
+       "weightedContribution": 318,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 976,
+       "weight": 1,
+       "weightedContribution": 682,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "weight": 0.5,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_AMT-003",
+      "RULE_DEV-001",
+      "RULE_DEV-002",
+      "ML_SCORE_RAISED"
+     ],
+     "thresholdProfileId": "DEFAULT-v1",
+     "market": "NG",
+     "channel": "CHANNEL_ECOMMERCE",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "AMT-003",
+       "ruleVersion": 1,
+       "ruleName": "Amount far above the cardholder's average",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 250,
+       "matchedValues": {
+        "derived.amount_zscore_90d": "19.11111111111111",
+        "transaction.amount": "190000"
+       },
+       "evalMicros": 2,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 250
+        }
+       ]
+      },
+      {
+       "ruleId": "DEV-001",
+       "ruleVersion": 1,
+       "ruleName": "New device with an unusual amount",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 270,
+       "matchedValues": {
+        "derived.amount_zscore_90d": "19.11111111111111",
+        "device.is_new": "true"
+       },
+       "evalMicros": 5,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 270
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "BIOMETRIC"
+        }
+       ]
+      },
+      {
+       "ruleId": "DEV-002",
+       "ruleVersion": 1,
+       "ruleName": "Suspicious new device hiding its identity",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 250,
+       "matchedValues": {
+        "derived.is_anonymous_ip": "true",
+        "rules.DEV-001.triggered": "true"
+       },
+       "evalMicros": 5,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 250
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "device_match_score",
+       "featureValue": "0.2",
+       "contribution": 3.9192896598440736
+      },
+      {
+       "featureName": "amount_sum_1h",
+       "featureValue": "190000.0",
+       "contribution": 2.778441423390393
+      },
+      {
+       "featureName": "amount_ratio_90d",
+       "featureValue": "10.555555",
+       "contribution": 2.174178613185265
+      },
+      {
+       "featureName": "is_ecommerce",
+       "featureValue": "1.0",
+       "contribution": 0.6394913148691344
+      },
+      {
+       "featureName": "amount_min_24h",
+       "featureValue": "190000.0",
+       "contribution": 0.6130632257745166
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 2091,
+     "decidedAt": "2026-12-26T08:51:46.534547897Z",
+     "explanationText": "Score 999 of 1000, declined under profile DEFAULT-v1. Bayesian: rules 770 (weight 0.50, 318 points), ML 976 (weight 1.00, 682 points), graph 0 (weight 0.50, 0 points). Triggered rules: AMT-003 Amount far above the cardholder's average; DEV-001 New device with an unusual amount; DEV-002 Suspicious new device hiding its identity. A rule demands a step-up. Raised the ML score most: device_match_score, amount_sum_1h, amount_ratio_90d, is_ecommerce, amount_min_24h."
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "payment-stopped",
+     "to": "the screen of the payment",
+     "texts": {
+      "en": {
+       "title": "We are checking this payment",
+       "text": "It does not look like your usual payments, so it has not gone through. No money has left your account. If it was not you, call your bank."
+      },
+      "ha": {
+       "title": "Muna duba wannan biyan kuɗi",
+       "text": "Bai yi kama da yadda kuka saba biya ba, don haka bai wuce ba. Babu kuɗin da ya fita daga asusunku. Idan ba ku ba ne, ku kira bankinku."
+      },
+      "pcm": {
+       "title": "We dey check this payment",
+       "text": "E no resemble how you dey normally pay, so e never go through. Money never comot from your account. If no be you, call your bank."
+      }
+     }
+    }
+   }
+  },
+  "card-testing": {
+   "payment": {
+    "transactionId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
+    "decidedAt": "2026-12-26T08:51:46.572110963Z",
+    "amountMinor": "5000",
+    "currency": "NGN",
+    "channel": "CHANNEL_ECOMMERCE",
+    "merchantName": "Example Gifts",
+    "city": "Lagos",
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "riskScore": 1000,
+    "reasonCodes": [
+     "RULE_VEL-004",
+     "RULE_VEL-005",
+     "ML_SCORE_RAISED",
+     "GRAPH_GT-04"
+    ]
+   },
+   "score": {
+    "transactionId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
+    "riskScore": 1000,
+    "action": "DECISION_ACTION_AUTO_DECLINE",
+    "decidedAt": "2026-12-26T08:51:46.572110963Z",
+    "explanation": {
+     "header": {
+      "eventId": "8224ab28-8ef6-4627-ba00-a60e34d820fc",
+      "eventType": "risk_decision_made",
+      "occurredAt": "2026-12-26T08:51:46.572110963Z",
+      "producer": "risk-scoring",
+      "correlationId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
+      "market": "NG"
+     },
+     "transactionId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
+     "cardNumberHash": "card-4b07cfeb-e38e-4543-8a8d-7692b91ce631",
+     "riskScore": 1000,
+     "action": "DECISION_ACTION_AUTO_DECLINE",
+     "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
+     "contributions": [
+      {
+       "engine": "ENGINE_RULES",
+       "score": 900,
+       "weight": 0.5,
+       "weightedContribution": 309,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_ML",
+       "score": 734,
+       "weight": 1,
+       "weightedContribution": 438,
+       "available": true
+      },
+      {
+       "engine": "ENGINE_GRAPH",
+       "score": 790,
+       "weight": 0.5,
+       "weightedContribution": 253,
+       "available": true
+      }
+     ],
+     "reasonCodes": [
+      "RULE_VEL-004",
+      "RULE_VEL-005",
+      "ML_SCORE_RAISED",
+      "GRAPH_GT-04"
+     ],
+     "thresholdProfileId": "DEFAULT-v1",
+     "market": "NG",
+     "channel": "CHANNEL_ECOMMERCE",
+     "cardProduct": "CLASSIC",
+     "triggeredRules": [
+      {
+       "ruleId": "VEL-004",
+       "ruleVersion": 1,
+       "ruleName": "More than 3 cards or accounts on one device in an hour",
+       "triggered": true,
+       "severity": "SEVERITY_HIGH",
+       "action": "RULE_ACTION_TYPE_SCORE_ADJUST",
+       "scoreDelta": 300,
+       "matchedValues": {
+        "device_distinct_cards_60m": "35"
+       },
+       "evalMicros": 1,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 300
+        },
+        {
+         "type": "RULE_ACTION_TYPE_FLAG"
+        }
+       ]
+      },
+      {
+       "ruleId": "VEL-005",
+       "ruleVersion": 1,
+       "ruleName": "Card enumeration at a merchant",
+       "triggered": true,
+       "severity": "SEVERITY_CRITICAL",
+       "action": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+       "scoreDelta": 600,
+       "matchedValues": {
+        "merchant_low_value_cards_10m": "35",
+        "transaction.amount": "50"
+       },
+       "evalMicros": 4,
+       "actions": [
+        {
+         "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
+         "scoreDelta": 600
+        },
+        {
+         "type": "RULE_ACTION_TYPE_STEP_UP_AUTH",
+         "stepUpMethod": "OTP"
+        },
+        {
+         "type": "RULE_ACTION_TYPE_NOTIFY",
+         "notifyChannel": "SLACK",
+         "notifyTemplate": "enumeration-attack"
+        }
+       ]
+      }
+     ],
+     "topFeatures": [
+      {
+       "featureName": "device_match_score",
+       "featureValue": "0.1",
+       "contribution": 4.065492161881325
+      },
+      {
+       "featureName": "merchant_low_value_cards_10m",
+       "featureValue": "35.0",
+       "contribution": 1.3841867216769492
+      },
+      {
+       "featureName": "is_ecommerce",
+       "featureValue": "1.0",
+       "contribution": 1.335691609629489
+      },
+      {
+       "featureName": "amount",
+       "featureValue": "50.0",
+       "contribution": 0.6107875022132232
+      },
+      {
+       "featureName": "beneficiary_age_days",
+       "featureValue": "none",
+       "contribution": 0.52006082497746
+      }
+     ],
+     "modelVersion": "2026.12.1",
+     "ruleSetVersion": "2026-12-28.1",
+     "decisionLatencyMicros": 2333,
+     "decidedAt": "2026-12-26T08:51:46.572110963Z",
+     "explanationText": "Score 1000 of 1000, declined under profile DEFAULT-v1. Bayesian: rules 900 (weight 0.50, 309 points), ML 734 (weight 1.00, 438 points), graph 790 (weight 0.50, 253 points). Triggered rules: VEL-004 More than 3 cards or accounts on one device in an hour; VEL-005 Card enumeration at a merchant. A rule demands a step-up. Raised the ML score most: device_match_score, merchant_low_value_cards_10m, is_ecommerce, amount, beneficiary_age_days. Known patterns: Device farm.",
+     "topologyMatches": [
+      {
+       "templateId": "GT-04",
+       "templateName": "Device farm",
+       "matchConfidence": 0.7
+      }
+     ]
+    }
+   },
+   "warning": {
+    "warning": {
+     "id": "payment-stopped",
+     "to": "the screen of the payment",
+     "texts": {
+      "en": {
+       "title": "We are checking this payment",
+       "text": "It does not look like your usual payments, so it has not gone through. No money has left your account. If it was not you, call your bank."
+      },
+      "ha": {
+       "title": "Muna duba wannan biyan kuɗi",
+       "text": "Bai yi kama da yadda kuka saba biya ba, don haka bai wuce ba. Babu kuɗin da ya fita daga asusunku. Idan ba ku ba ne, ku kira bankinku."
+      },
+      "pcm": {
+       "title": "We dey check this payment",
+       "text": "E no resemble how you dey normally pay, so e never go through. Money never comot from your account. If no be you, call your bank."
+      }
+     }
+    }
+   }
+  }
+ }
+}

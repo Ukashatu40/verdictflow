@@ -39,7 +39,7 @@ public class DecisionController {
     /** {@code warning} is left out for a payment that was approved: there is nothing to tell. */
     record Notices(@JsonInclude(JsonInclude.Include.NON_NULL) Notice warning) {}
 
-    /** One line of the feed. */
+    /** One line of the feed, and the facts of one payment. */
     record Line(String transactionId, Instant decidedAt, String amountMinor, String currency, String channel, String merchantName, String city, String action, int riskScore, List<String> reasonCodes) {
 
         static Line of(Decided d) {
@@ -113,6 +113,11 @@ public class DecisionController {
             stop.run();
         }
         return ResponseEntity.ok().header("X-Accel-Buffering", "no").body(stream);
+    }
+
+    @GetMapping("/api/v1/transactions/{id}")
+    Line payment(@PathVariable String id) {
+        return Line.of(find(id));
     }
 
     @GetMapping("/api/v1/transactions/{id}/risk-score")
