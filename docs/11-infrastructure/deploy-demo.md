@@ -37,8 +37,8 @@ From now on every push that passes the checks is published.
 
 | Check | Why |
 |---|---|
-| Time a visit after 15 idle minutes | The start takes 72 s here with 0.1 processor (MEASURED, [demo.md](demo.md)). Render may be slower. The console shows recorded decisions meanwhile |
-| Find the header with the visitor's address, then set `CLIENT_ADDRESS_HEADER` | Until then all visitors behind the proxy share one limit of 30 changes per minute |
+| Time a visit after 15 idle minutes | On Render the console was live 52 s after the page was opened (MEASURED once, 2026-12-26, after 21 idle minutes). On a laptop with 0.1 processor the start takes 72 s ([demo.md](demo.md)). The console shows recorded decisions meanwhile |
+| Send a request with a false `CF-Connecting-IP`: it must get 403 | `render.yaml` takes the visitor's address from this header for the limit of 30 changes per minute. MEASURED on 2026-12-26: the proxy in front of Render refuses a false one. `X-Forwarded-For` is not used, because a visitor can write into it |
 | Look at the build minutes | Every change of the platform builds an image. Render publishes no number on the page above |
 
 ## Switch it off

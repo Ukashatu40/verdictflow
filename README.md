@@ -2,6 +2,12 @@
 
 Real-time payment fraud detection that explains its decisions, with Nigeria as its home market: bank transfers, USSD, POS agents and cards. Every payment goes through rules, machine learning models and a fraud graph; one service turns the three answers into a decision and says why.
 
+**[Open the live demo](https://ukashatu40.github.io/verdictflow/)**, or start with [a payment story](https://ukashatu40.github.io/verdictflow/#/stories). After 15 minutes without a visitor the free server sleeps. It needs about a minute to wake, and the console shows recorded decisions until then.
+
+[![The console: figures of the day, the risk of each payment as it is decided, and the share of each decision](docs/images/console-overview.png)](https://ukashatu40.github.io/verdictflow/)
+
+The demo runs the real rules, models and decision logic in one program, with the graph in memory. The full system below has a service for each.
+
 ```mermaid
 flowchart LR
   client([Payment channel]) --> gw["Gateway<br/>Envoy + guard"]

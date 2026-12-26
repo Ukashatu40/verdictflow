@@ -21,3 +21,5 @@ services:
         sync: false # Render asks for it. It contains the password and is never written into this repository
       - key: ALLOWED_ORIGINS
         value: https://ukashatu40.github.io # a copy of this repository needs its own address here
+      - key: CLIENT_ADDRESS_HEADER
+        value: CF-Connecting-IP # written by the proxy in front of Render, which refuses a request that brings its own
