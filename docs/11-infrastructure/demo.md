@@ -33,10 +33,12 @@ The first version was ready after 54 s, but its first decision took 4.25 s. Now 
 | Size of a request | 2 KB |
 | Data kept | 24 hours |
 
+MEASURED on Render on 2026-12-26, from two networks: a laptop used up its 30 changes in three minutes in a row, and each time a phone on another network played a story 2 to 4 s later. Visitors are told apart by `CF-Connecting-IP`. The log warns once if a request comes without it.
+
 ## Open
 
 - The statistics are counted from the stored decisions on each request, up to 5,000. With a full day of data this is not measured yet.
-- Whether two visitors on Render are really counted apart by `CF-Connecting-IP`: not yet tested from two networks. The log warns once if a request comes without the header.
+- Whether every Nigerian mobile network reaches the server on Render. On 2026-12-26 one phone on Airtel saw only recorded decisions, and one on MTN was live. The cause is not known yet.
 - The mode with the real services over gRPC.
 
 How to put it online: [deploy-demo.md](deploy-demo.md).
