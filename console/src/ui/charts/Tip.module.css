@@ -1,0 +1,37 @@
+.tip {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  min-width: 11.5rem;
+  max-width: 17rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--r-control);
+  background: var(--raised);
+  box-shadow: var(--float);
+  color: var(--ink-soft);
+  font-size: var(--s);
+  pointer-events: none;
+}
+.tip p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.tip .title {
+  margin-bottom: 0.2rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.tip i {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.tip strong {
+  margin-left: auto;
+  padding-left: 1rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}

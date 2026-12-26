@@ -1,7 +1,7 @@
 import { CreditCard, Globe, House, Landmark, Smartphone, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import type { GraphNode, Neighbourhood } from '../../api/types';
-import { FIELD, layout } from './layout';
+import { FIELD, heightFor, layout } from './layout';
 import styles from './NeighbourhoodMap.module.css';
 
 const TYPES: Record<GraphNode['type'], { name: string; icon: LucideIcon }> = {
@@ -21,6 +21,7 @@ const nameOf = (n: GraphNode) => `${TYPES[n.type].name} ${short(n.id)}`;
 export function NeighbourhoodMap({ graph }: { graph: Neighbourhood }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const places = layout(graph);
+  const height = heightFor(graph.nodes.length);
   const byId = new Map(graph.nodes.map((n) => [n.id, n]));
   const near = new Set(graph.edges.flatMap((e) => (e.from === chosen || e.to === chosen ? [e.from, e.to] : [])));
   const node = chosen === null ? undefined : byId.get(chosen);
@@ -28,7 +29,7 @@ export function NeighbourhoodMap({ graph }: { graph: Neighbourhood }) {
 
   return (
     <div className={styles.map}>
-      <svg viewBox={`0 0 ${FIELD.width} ${FIELD.height}`} className={styles.drawing} role="group" aria-label="What this payment shares with others" data-chosen={chosen !== null || undefined}>
+      <svg viewBox={`0 ${(FIELD.height - height) / 2} ${FIELD.width} ${height}`} className={styles.drawing} role="group" aria-label="What this payment shares with others" data-chosen={chosen !== null || undefined}>
         {graph.edges.map((e) => {
           const a = places.get(e.from);
           const b = places.get(e.to);

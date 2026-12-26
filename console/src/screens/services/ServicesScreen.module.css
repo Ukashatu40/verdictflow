@@ -1,8 +1,16 @@
+.board {
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: inset 0 1px var(--sheen);
+}
 .key {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.5rem;
-  margin-bottom: 0.9rem;
+  padding: 0.8rem var(--pad);
+  border-bottom: 1px solid var(--line);
   color: var(--ink-soft);
   font-size: var(--s);
 }
@@ -13,57 +21,104 @@
 }
 .key i {
   width: 1.4rem;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--wire-strong);
 }
 .key i[data-kind='call'] {
-  border-top: 1.5px solid #4a607e;
+  border-top: 1.5px solid var(--wire);
+}
+.key i[data-kind='message'] {
+  border-top: 2px dotted var(--mark);
 }
 .key i[data-kind='planned'] {
   height: 0.9rem;
-  border: 1px dashed #5b6f8e;
+  border: 1px dashed var(--control-line);
   border-radius: 3px;
 }
-.columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
-  align-items: start;
-  gap: var(--gap);
-}
 .map {
-  position: relative;
   overflow-x: auto;
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--r-panel);
-  background: radial-gradient(circle, var(--line-strong) 0.7px, transparent 0.8px) 0 0 / 22px 22px var(--panel);
+  padding: 1.25rem 1.5rem 1.75rem;
+  background: radial-gradient(circle, var(--line-strong) 0.7px, transparent 0.8px) 0 0 / 22px 22px;
+}
+.drawing {
+  position: relative;
+  margin-inline: auto;
+}
+.lane {
+  position: absolute;
+  top: 0;
+  color: var(--ink-faint);
+  font-size: var(--s);
+  text-align: center;
+}
+.bus {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  border-radius: 4px;
+  background: linear-gradient(var(--hover), var(--raised));
+  box-shadow: 0 0 0 1px var(--line-strong);
+  color: var(--ink-soft);
+  font-size: var(--s);
+}
+.bus strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .map svg {
   position: absolute;
-  overflow: visible;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .map path {
   fill: none;
-  stroke: #3a4e6b;
+  stroke: var(--wire);
   stroke-width: 1.5;
-  opacity: 0.4;
-  transition: stroke var(--quick), opacity var(--quick);
+  opacity: 0.55;
 }
 .map path[data-path] {
   opacity: 1;
-  stroke: #a3b2c8;
+  stroke: var(--wire-strong);
   stroke-width: 2;
 }
-.map path[data-near] {
+.map line {
+  stroke: var(--mark);
+  stroke-width: 2;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+.map :is(path, line)[data-near] {
   opacity: 1;
   stroke: var(--ice);
 }
+/* A payment on its way: only around the chosen service, and only where one waits for the answer. */
+.map path[data-path][data-near] {
+  stroke-dasharray: 7 5;
+  animation: flow 1s linear infinite;
+}
+.map line[data-near] {
+  animation: flow 1.6s linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
 .map ul {
-  position: relative;
+  position: absolute;
+  inset: 0;
 }
 .map li {
   position: absolute;
 }
 .map button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   width: 100%;
   height: 100%;
   padding: 0 0.75rem;
@@ -72,8 +127,22 @@
   background: var(--raised);
   font-size: var(--s);
   font-weight: 550;
+  line-height: 1.25;
+  text-align: left;
   cursor: pointer;
   transition: background var(--quick), border-color var(--quick);
+}
+.map button svg {
+  position: static;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--ink-faint);
+}
+.map button svg path {
+  stroke: currentColor;
+  stroke-width: 1.9;
+  opacity: 1;
 }
 .map button[data-planned] {
   border-style: dashed;
@@ -92,28 +161,45 @@
   background: var(--ice);
   color: var(--on-ice);
 }
+.map button[aria-pressed='true'] svg {
+  color: inherit;
+}
 
 .service {
   display: grid;
-  gap: 0.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--r-panel);
+  grid-template-columns: minmax(15rem, 1.3fr) repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 1.25rem 2.25rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  border-top: 1px solid var(--line-strong);
   background: var(--raised);
 }
-.service > p {
+.about {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+.both {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+.about h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+.about p {
   color: var(--ink-soft);
 }
-.service .state {
+.about .state {
   color: var(--ink);
   font-weight: 550;
 }
-.service .limit {
+.about .limit {
   color: var(--ink-faint);
   font-size: var(--s);
 }
 .service h3 {
-  margin: 0.4rem 0 0.3rem;
+  margin-bottom: 0.35rem;
 }
 .calls li {
   display: flex;
@@ -124,7 +210,7 @@
   border-top: 1px solid var(--line-strong);
   font-size: var(--s);
 }
-.calls span:last-child {
+.calls span + span {
   font-weight: 600;
   white-space: nowrap;
 }
@@ -159,16 +245,15 @@
   color: var(--ink);
   white-space: nowrap;
 }
-.lists {
-  display: grid;
-  gap: 0.5rem 2.5rem;
+.topics tr[data-near] :is(th, td) {
+  color: var(--ink);
 }
-@media (max-width: 100rem) {
-  .columns {
+.topics tr[data-near] th {
+  color: var(--ice);
+}
+@media (max-width: 40rem) {
+  .service {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .lists {
-    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-    align-items: start;
+    padding: 1.1rem;
   }
 }

@@ -83,15 +83,46 @@
 }
 .place[aria-current='page'] {
   background: var(--ice-wash);
+  box-shadow: inset 0 0 0 1px var(--ice-deep);
+  color: var(--ink);
+  font-weight: 600;
+}
+.place[aria-current='page'] svg {
   color: var(--ice);
+}
+.engine {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.6rem;
+  padding: 0.75rem 0.625rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--xs);
+}
+.engine > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.engine dt {
+  color: var(--ink-faint);
+}
+.engine dd {
+  color: var(--ink-soft);
+}
+.theme {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: -0.35rem;
+  color: var(--ink-soft);
 }
 .badge {
   min-width: 1.25rem;
   margin-left: auto;
   padding: 0 0.35rem;
   border-radius: 99px;
-  background: var(--review);
-  color: #1a0b02;
+  background: var(--review-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--review) 55%, transparent);
+  color: var(--review-ink);
   font-size: var(--xs);
   font-weight: 650;
   line-height: 1.25rem;
@@ -123,7 +154,7 @@
 .shell[data-narrow] .rail {
   padding-inline: 0.75rem;
 }
-.shell[data-narrow] .rail :is(.brand span, .fold span) {
+.shell[data-narrow] .rail :is(.brand span, .fold span, .engine) {
   display: none;
 }
 .shell[data-narrow] .rail .groupName {
@@ -276,7 +307,7 @@
   animation: slide var(--calm);
 }
 .drawer::backdrop {
-  background: #03060bcc;
+  background: var(--scrim);
 }
 .drawerInner {
   min-height: 100%;

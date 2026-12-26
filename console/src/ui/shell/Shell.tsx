@@ -3,8 +3,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useCases } from '../../api/queries';
 import { ConnectionState } from './ConnectionState';
+import { EngineCard } from './EngineCard';
 import { PLACES } from './nav';
 import { PaymentSearch } from './PaymentSearch';
+import { ThemeButton } from './ThemeButton';
 import styles from './Shell.module.css';
 
 const KEY = 'rail';
@@ -60,6 +62,7 @@ export function Shell() {
       <aside className={styles.rail}>
         <Brand />
         <Places />
+        <EngineCard />
         <button type="button" className={styles.fold} onClick={toggle} aria-label={narrow ? 'Widen the menu' : 'Narrow the menu'}>
           {narrow ? <PanelLeftOpen size={17} aria-hidden="true" /> : <PanelLeftClose size={17} aria-hidden="true" />}
           <span>Narrow the menu</span>
@@ -75,6 +78,7 @@ export function Shell() {
             </button>
           </div>
           <Places />
+          <EngineCard />
         </div>
       </dialog>
       <div className={styles.stage}>
@@ -88,6 +92,7 @@ export function Shell() {
               Demo, invented data
             </span>
             <ConnectionState />
+            <ThemeButton />
           </div>
         </header>
         <main ref={main} tabIndex={-1} className={styles.main}>

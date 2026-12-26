@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { HourCount, Payment } from '../api/types';
 import { ticks } from '../ui/charts/ticks';
-import { byChannel, byHour, byScore, sum, totals } from './stats';
+import { averageRisk, byChannel, byHour, byScore, byTown, inGroups, sum, totals } from './stats';
 
 const NOW = Date.parse('2026-12-26T12:34:00Z');
 const hour = (iso: string, channel: HourCount['channel'], approved: number, declined = 0): HourCount => ({ hour: iso, channel, approved, extraCheck: 0, review: 0, declined });
@@ -13,6 +13,19 @@ test('24 hours that end now, with the empty ones', () => {
   expect(columns.at(-1)?.counts).toMatchObject({ approve: 5, decline: 2 });
   expect(columns[0]?.counts.approve).toBe(5);
   expect(columns.reduce((n, c) => n + sum(c.counts), 0)).toBe(sum(totals(HOURS)));
+});
+
+test('the empty hours before the first payment are left out, but not all of them', () => {
+  expect(byHour(HOURS.slice(0, 2), NOW)).toHaveLength(8);
+  expect(byHour([], NOW)).toHaveLength(8);
+});
+
+test('towns by payments, and groups from old to new', () => {
+  const payment = (city: string, riskScore: number, action = 'DECISION_ACTION_AUTO_APPROVE') => ({ city, riskScore, action }) as Payment;
+  const newestFirst = [payment('Kano', 1000, 'DECISION_ACTION_AUTO_DECLINE'), payment('Jos', 4), payment('Kano', 2), payment('Kano', 0)];
+  expect(byTown(newestFirst)).toEqual([{ name: 'Kano', payments: 3, declined: 1 }, { name: 'Jos', payments: 1, declined: 0 }]);
+  expect(inGroups(newestFirst, 2, averageRisk)).toEqual([1, 502]);
+  expect(inGroups([], 2, averageRisk)).toEqual([]);
 });
 
 test('the busiest type first', () => {

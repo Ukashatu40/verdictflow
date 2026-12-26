@@ -8,7 +8,7 @@
   color: var(--ink);
 }
 .dialog::backdrop {
-  background: #03060bcc;
+  background: var(--scrim);
 }
 .dialog[open] {
   animation: rise 180ms cubic-bezier(0.2, 0, 0, 1);

@@ -1,14 +1,15 @@
 .map {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
-  gap: var(--gap);
+  overflow: clip;
+  border-radius: var(--r-control);
+  background: radial-gradient(circle, var(--line-strong) 0.7px, transparent 0.8px) 0 0 / 20px 20px var(--void);
 }
 .drawing {
+  display: block;
   width: 100%;
-  max-height: 26rem;
+  max-height: 31rem;
 }
 .drawing line {
-  stroke: #4a607e;
+  stroke: var(--wire);
   stroke-width: 1.5;
 }
 .drawing line[data-own] {
@@ -22,7 +23,7 @@
 }
 .disc {
   fill: var(--raised);
-  stroke: #5b6f8e;
+  stroke: var(--control-line);
   stroke-width: 1.5;
   transition: fill var(--quick);
 }
@@ -38,14 +39,14 @@
 }
 .node text {
   fill: var(--ink-soft);
-  stroke: var(--panel);
+  stroke: var(--void);
   stroke-width: 5;
   paint-order: stroke;
   font-size: 12px;
   text-anchor: middle;
 }
 .alarm {
-  fill: none;
+  fill: var(--decline-wash);
   stroke: var(--decline-ink);
   stroke-width: 2;
   stroke-dasharray: 4 3;
@@ -59,9 +60,14 @@
   opacity: 0.28;
 }
 .side {
-  display: grid;
-  align-content: start;
-  gap: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  min-height: 4rem;
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
   color: var(--ink-soft);
   font-size: var(--s);
 }
@@ -69,8 +75,9 @@
   color: var(--ink);
 }
 .side ul {
-  display: grid;
-  gap: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
 }
 .key li {
   display: flex;
@@ -80,7 +87,7 @@
 .key i {
   width: 0.8rem;
   height: 0.8rem;
-  border: 1.5px solid #5b6f8e;
+  border: 1.5px solid var(--control-line);
   border-radius: 50%;
 }
 .key i[data-own] {
@@ -93,8 +100,5 @@
 @media (max-width: 48rem) {
   .body {
     scale: 1.4;
-  }
-  .map {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

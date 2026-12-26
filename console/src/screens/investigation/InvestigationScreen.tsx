@@ -43,14 +43,39 @@ function Investigation({ decided }: { decided: Decided }) {
           {channelWords(payment.channel)} in {payment.city}, {decided.source === 'recorded' ? 'recorded' : 'decided'} {moment(payment.decidedAt)}
         </p>
       </PageHead>
-      <div className={styles.columns}>
-        <DecidedView decided={decided} />
-        <aside className={styles.rail} aria-label="About this payment">
-          {file && <Case file={file} />}
-          <Course decided={decided} file={file} />
-          <Record decided={decided} />
-        </aside>
+      <DecidedView decided={decided} facts={<Facts decided={decided} file={file} />} />
+      <div className={styles.after}>
+        <Course decided={decided} file={file} />
+        <Record decided={decided} />
       </div>
+    </>
+  );
+}
+
+/** Beside the verdict: what was paid, and the case if a person has to look at it. */
+function Facts({ decided: { payment, decision }, file }: { decided: Decided; file: CaseFile | undefined }) {
+  const rows: [name: string, value: string | undefined][] = [
+    ['Amount', fromKobo(payment.amountMinor)],
+    ['Paid to', payment.merchantName],
+    ['Place', payment.city],
+    ['Type', channelWords(payment.channel)],
+    ['Kind of card', decision.cardProduct?.toLowerCase()],
+    ['Decided in', decision.decisionLatencyMicros ? engineTime(decision.decisionLatencyMicros) : undefined],
+  ];
+  return (
+    <>
+      <dl className={styles.facts}>
+        {rows.map(
+          ([name, value]) =>
+            value && (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{value}</dd>
+              </div>
+            ),
+        )}
+      </dl>
+      {file && <Case file={file} />}
     </>
   );
 }
@@ -58,10 +83,14 @@ function Investigation({ decided }: { decided: Decided }) {
 function Case({ file }: { file: CaseFile }) {
   const now = useNow();
   return (
-    <Panel title="Case" note={STATUS_WORDS[file.status]} action={file.status !== 'resolved' && <Countdown dueAt={file.dueAt} now={now} />}>
-      <p className={styles.case}>{file.finding ? `${FINDING_WORDS[file.finding].done}.` : file.assignee ? `${analystName(file.assignee)} is looking at it.` : 'Nobody has taken it yet.'}</p>
+    <section className={styles.case} aria-label="Case">
+      <p>
+        <strong>{STATUS_WORDS[file.status]}</strong>
+        {file.status !== 'resolved' && <Countdown dueAt={file.dueAt} now={now} />}
+      </p>
+      <p>{file.finding ? `${FINDING_WORDS[file.finding].done}.` : file.assignee ? `${analystName(file.assignee)} is looking at it.` : 'Nobody has taken it yet.'}</p>
       <ButtonLink to={`/cases/${file.id}`}>Open the case</ButtonLink>
-    </Panel>
+    </section>
   );
 }
 
@@ -82,7 +111,7 @@ function Course({ decided: { payment, decision }, file }: { decided: Decided; fi
       : []),
   ];
   return (
-    <Panel title="What happened">
+    <Panel open title="What happened">
       <ol className={styles.course}>
         {steps.map((s) => (
           <li key={s.what} data-open={'open' in s || undefined}>
@@ -103,14 +132,13 @@ function Record({ decided: { payment, decision } }: { decided: Decided }) {
   const rows: [name: string, value: string | undefined, reference?: boolean][] = [
     ['Reference', payment.transactionId, true],
     ['Customer', decision.cardNumberHash, true],
-    ['Kind of card', decision.cardProduct?.toLowerCase()],
     ['Score limits', decision.thresholdProfileId, true],
     ['Scores combined by', STRATEGIES[decision.strategy ?? ''] ?? decision.strategy],
     ['Rule set', decision.ruleSetVersion, true],
     ['Models', decision.modelVersion, true],
   ];
   return (
-    <Panel title="Record" note="The customer is a pseudonym">
+    <Panel open title="Record" note="The customer is a pseudonym">
       <dl className={styles.record}>
         {rows.map(
           ([name, value, reference]) =>

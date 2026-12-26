@@ -70,7 +70,7 @@ export function PaymentsScreen() {
           )
         }
       >
-        <p>{live ? `While you watch, the demo decides an invented payment every few seconds. About one in four comes from a fraud story, so there is far more fraud here than in real life. The latest ${KEPT} are listed.` : 'One payment of each story. New ones arrive when the server is awake.'}</p>
+        <p>{live ? `While you watch, the demo decides an invented payment every few seconds. About one in six comes from a fraud story, so there is far more fraud here than in real life. The latest ${KEPT} are listed.` : 'One payment of each story. New ones arrive when the server is awake.'}</p>
       </PageHead>
 
       <section className={styles.panel} aria-label="Payments">

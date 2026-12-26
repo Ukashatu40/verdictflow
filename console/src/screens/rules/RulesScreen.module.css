@@ -57,9 +57,13 @@
 .catalogue tbody th {
   font-weight: 500;
 }
+.catalogue tbody th {
+  padding-left: calc(var(--pad) + 5rem);
+}
 .catalogue tbody th span {
   display: inline-block;
   width: 5rem;
+  margin-left: -5rem;
   color: var(--ink-faint);
 }
 .catalogue a {
@@ -199,7 +203,11 @@
   .severity {
     display: none;
   }
+  .catalogue tbody th {
+    padding-left: var(--pad);
+  }
   .catalogue tbody th span {
     display: block;
+    margin-left: 0;
   }
 }

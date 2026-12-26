@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { useHours, useModels, useRuleHits, useRules } from '../../api/queries';
+import { Gauge } from '../../ui/charts/Gauge';
 import { VerdictColumns } from '../../ui/charts/VerdictColumns';
 import { Failure, Loading, Message } from '../../ui/Message';
 import { PageHead } from '../../ui/PageHead';
@@ -8,7 +9,8 @@ import { ScrollArea } from '../../ui/ScrollArea';
 import { useNow } from '../../ui/useNow';
 import { number } from '../../words/money';
 import { channelWords, VERDICT_WORDS, VERDICTS } from '../../words/verdicts';
-import { byChannel, byHour, sum } from '../stats';
+import { useFeed } from '../payments/useFeed';
+import { byChannel, byHour, byScore, sum } from '../stats';
 import { useTitle } from '../useTitle';
 import styles from './AnalyticsScreen.module.css';
 
@@ -22,16 +24,13 @@ export function AnalyticsScreen() {
         <p>How the engine did in the last 24 hours, and how well the models did in training. The demo keeps one day, so there is no longer history to show.</p>
       </PageHead>
       <div className={styles.grid}>
-        <div className={styles.column}>
         <Panel title="Decisions by hour" note="In your time zone">
           {hours.isError ? <Failure error={hours.error} onRetry={() => void hours.refetch()} /> : hours.data ? <VerdictColumns columns={byHour(hours.data, now)} axis="Hour" /> : <Loading what="the hours" />}
         </Panel>
-          <RuleQuality />
-        </div>
-        <div className={styles.column}>
-          <Models />
-          <Channels />
-        </div>
+        <Models />
+        <Scores />
+        <Channels />
+        <RuleQuality />
       </div>
     </>
   );
@@ -47,21 +46,19 @@ function Models() {
         <dl key={m.id} className={styles.model}>
           <div>
             <dt>Fraud found, at 1 false alarm in 100 honest payments</dt>
-            <dd>{(100 * m.recall).toFixed(1)}%</dd>
-            <dd className={styles.meter} aria-hidden="true">
-              <span style={{ width: `${100 * m.recall}%` }} />
+            <dd>
+              <Gauge share={m.recall} colour="var(--models)" />
             </dd>
           </div>
           <div>
             <dt>Chance that a fraud scores higher than an honest payment (ROC AUC)</dt>
-            <dd>{(100 * m.auc).toFixed(1)}%</dd>
-            <dd className={styles.meter} aria-hidden="true">
-              <span style={{ width: `${100 * m.auc}%` }} />
+            <dd>
+              <Gauge share={m.auc} colour="var(--models)" />
             </dd>
           </div>
-          <div>
+          <div className={styles.version}>
             <dt>Version</dt>
-            <dd className={styles.version}>
+            <dd>
               <span className="mono">
                 {m.id} {m.version}
               </span>
@@ -69,6 +66,15 @@ function Models() {
           </div>
         </dl>
       ))}
+    </Panel>
+  );
+}
+
+function Scores() {
+  const { recent } = useFeed(false);
+  return (
+    <Panel title="Where the scores fall" note={recent.data && `The latest ${recent.data.length} payments. Most are plainly honest or plainly fraud, and few lie between`}>
+      {recent.isError ? <Failure error={recent.error} onRetry={() => void recent.refetch()} /> : recent.data ? <VerdictColumns columns={byScore(recent.data)} axis="Score" /> : <Loading what="the scores" />}
     </Panel>
   );
 }
@@ -105,7 +111,7 @@ function RuleQuality() {
   const names = new Map(useRules().data?.map((r) => [r.id, r.name]));
   const rows = (hits.data ?? []).toSorted((a, b) => b.hits - a.hits);
   return (
-    <Panel title="Rules in practice" note="Fraud or false alarm is only known for payments that an analyst has decided" flush>
+    <Panel title="Rules in practice" note="Fraud or false alarm is only known for payments that an analyst has decided" flush className={styles.wide}>
       {hits.isError && <Failure error={hits.error} onRetry={() => void hits.refetch()} />}
       {hits.isPending && <Loading what="the rules" />}
       {hits.data && rows.length === 0 && <Message title="No rule has found anything in the last 24 hours" />}

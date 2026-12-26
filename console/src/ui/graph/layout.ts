@@ -7,7 +7,10 @@ export interface Point {
 
 /** Width and height of the drawing. Rings are pressed flat, because a page is wider than high. */
 export const FIELD = { width: 760, height: 380 };
-const MARGIN = 44;
+const MARGIN = { x: 56, y: 44 };
+
+/** A handful of things needs no high field. */
+export const heightFor = (things: number) => (things <= 6 ? 250 : FIELD.height);
 
 /**
  * Puts what most things are linked to in the middle, and everything else on rings by its distance in links. Each branch gets a
@@ -51,7 +54,7 @@ export function layout({ nodes, edges }: Pick<Neighbourhood, 'nodes' | 'edges'>)
     const ring = depth.get(id) ?? 0;
     // The first ring is the fullest, so it gets more than its share of the way out.
     const reach = ring === 0 ? 0 : rings === 1 ? 1 : 0.5 + (0.5 * (ring - 1)) / (rings - 1);
-    placed.set(id, { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach });
+    placed.set(id, { x: Math.cos(onEllipse(angle)) * reach, y: Math.sin(onEllipse(angle)) * reach });
     let start = from;
     for (const child of children.get(id) ?? []) {
       const share = ((to - from) * leaves(child)) / leaves(id);
@@ -59,20 +62,36 @@ export function layout({ nodes, edges }: Pick<Neighbourhood, 'nodes' | 'edges'>)
       start += share;
     }
   };
-  place(centre.id, -Math.PI, Math.PI);
+  // Starts at the top, so two branches lie side by side: the field is wider than high.
+  place(centre.id, -Math.PI / 2, 1.5 * Math.PI);
   return fitted(placed);
+}
+
+/** The way around a flat ring from the right end, step by step. */
+const STEPS = 720;
+const WAY = [0];
+for (let i = 1; i <= STEPS; i++) {
+  const t = (2 * Math.PI * (i - 0.5)) / STEPS;
+  WAY.push((WAY[i - 1] ?? 0) + Math.hypot(FIELD.width * Math.sin(t), FIELD.height * Math.cos(t)));
+}
+const ROUND = WAY[STEPS] ?? 1;
+
+/** Equal angles crowd at the ends of a flat ring. This turns a share of the circle into the same share of the way around the ring. */
+function onEllipse(angle: number): number {
+  const share = angle / (2 * Math.PI) - Math.floor(angle / (2 * Math.PI));
+  return (2 * Math.PI * WAY.findIndex((w) => w >= share * ROUND)) / STEPS;
 }
 
 /** Fills the field, but does not blow up a picture of three things. */
 function fitted(points: Map<string, Point>): Map<string, Point> {
   const all = [...points.values()];
-  const axis = (pick: (p: Point) => number, room: number) => {
+  const axis = (pick: (p: Point) => number, room: number, margin: number) => {
     const low = Math.min(...all.map(pick));
     const high = Math.max(...all.map(pick));
-    const scale = Math.min((room - 2 * MARGIN) / (high - low || 1), room * (0.25 + all.length * 0.05));
+    const scale = Math.min((room - 2 * margin) / (high - low || 1), room * (0.25 + all.length * 0.05));
     return (p: Point) => room / 2 + (pick(p) - (low + high) / 2) * scale;
   };
-  const x = axis((p) => p.x, FIELD.width);
-  const y = axis((p) => p.y, FIELD.height);
+  const x = axis((p) => p.x, FIELD.width, MARGIN.x);
+  const y = axis((p) => p.y, FIELD.height, MARGIN.y);
   return new Map([...points].map(([id, p]) => [id, { x: x(p), y: y(p) }]));
 }

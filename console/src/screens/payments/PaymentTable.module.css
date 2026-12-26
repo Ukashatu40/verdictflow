@@ -48,12 +48,22 @@
 .table tbody tr:hover {
   background: var(--raised);
 }
-.table tbody tr[data-fresh] {
-  animation: arrive 2.4s ease-out;
+/* A payment that has just arrived is marked at the edge. Its background stays, so that its text stays readable. */
+.reference::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--ice);
+  opacity: 0;
+  content: '';
+}
+tr[data-fresh] .reference::before {
+  animation: arrive 5s ease-out;
 }
 @keyframes arrive {
-  from {
-    background: var(--ice-deep);
+  0%,
+  50% {
+    opacity: 1;
   }
 }
 /* The whole row leads to the payment. */
@@ -74,8 +84,17 @@
   color: var(--ink-soft);
   white-space: nowrap;
 }
+.shop > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 0.7rem;
+}
+.shop svg {
+  grid-row: 1 / 3;
+  color: var(--ink-faint);
+}
 .shop span {
-  display: block;
   color: var(--ink-faint);
   font-size: var(--xs);
 }

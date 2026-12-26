@@ -1,0 +1,92 @@
+.box {
+  height: 100%;
+  container-type: inline-size;
+}
+.donut {
+  display: grid;
+  gap: 1.1rem;
+  height: 100%;
+  align-content: space-between;
+}
+.ring {
+  position: relative;
+  width: min(100%, 12.5rem);
+  margin-inline: auto;
+}
+@container (width > 34rem) {
+  .donut {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: center;
+    gap: 2rem;
+  }
+}
+.ring svg {
+  display: block;
+  width: 100%;
+}
+.ring path,
+.track {
+  fill: none;
+  stroke-width: 11;
+}
+.track {
+  stroke: var(--raised);
+}
+.ring path {
+  transition: stroke-width var(--quick);
+}
+.ring path[data-on] {
+  stroke-width: 14;
+}
+.ring .tick {
+  stroke: var(--line-strong);
+  stroke-width: 3;
+  pointer-events: none;
+}
+.ring p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  pointer-events: none;
+}
+.ring strong {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.ring span {
+  color: var(--ink-faint);
+  font-size: var(--xs);
+}
+.list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto 3.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.1rem;
+  padding: 0 0.5rem;
+  border-radius: 4px;
+  color: var(--ink-soft);
+  font-size: var(--s);
+  text-decoration: none;
+}
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+.list a:is(:hover, [data-on]) {
+  background: var(--raised);
+  color: var(--ink);
+}
+.list strong {
+  color: var(--ink);
+  font-size: var(--m);
+  font-weight: 600;
+}
+.list small {
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  text-align: right;
+}

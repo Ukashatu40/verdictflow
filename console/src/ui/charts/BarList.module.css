@@ -4,7 +4,8 @@
 }
 .list li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(1.5rem, auto);
+  align-items: baseline;
   gap: 0.35rem 1rem;
 }
 .name {
@@ -28,11 +29,18 @@
   color: var(--ink-faint);
 }
 .value {
+  text-align: right;
   font-weight: 600;
 }
 .bar {
   grid-column: 1 / -1;
-  height: 4px;
+  height: 5px;
   border-radius: 1px 3px 3px 1px;
-  background: #7d93b5;
+  background: var(--hover);
+}
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--mark) 45%, var(--panel)), var(--mark));
 }

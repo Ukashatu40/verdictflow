@@ -6,16 +6,18 @@ interface Props {
   /** What the numbers are, or where they come from. */
   note?: ReactNode;
   action?: ReactNode;
+  /** Open: a list on the page itself, under a line. For what is less important than its neighbours. */
+  open?: boolean;
   /** The content reaches the edges, as a table does. */
   flush?: boolean;
   className?: string | undefined;
   children: ReactNode;
 }
 
-export function Panel({ title, note, action, flush, className, children }: Props) {
+export function Panel({ title, note, action, open, flush, className, children }: Props) {
   const id = useId();
   return (
-    <section className={[styles.panel, className].filter(Boolean).join(' ')} aria-labelledby={id}>
+    <section className={[styles.panel, open && styles.open, className].filter(Boolean).join(' ')} aria-labelledby={id}>
       <div className={styles.head}>
         <div className={styles.words}>
           <h2 id={id}>{title}</h2>

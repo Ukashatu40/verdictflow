@@ -13,7 +13,7 @@ test.each(pictures)('%s: everything is inside the field and nothing on top of so
     expect(a.x).toBeLessThan(FIELD.width - 20);
     expect(a.y).toBeGreaterThan(20);
     expect(a.y).toBeLessThan(FIELD.height - 20);
-    for (const b of points.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(30);
+    for (const b of points.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(37);
   }
 });
 

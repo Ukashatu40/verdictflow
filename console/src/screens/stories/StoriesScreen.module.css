@@ -68,8 +68,67 @@
 }
 
 .welcome {
-  max-width: 60rem;
+  max-width: 76rem;
   padding-top: 0.5rem;
+}
+.welcome fieldset {
+  width: fit-content;
+  margin-top: 1.5rem;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1px;
+  margin-top: 0.9rem;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: inset 0 1px var(--sheen);
+}
+.shelf li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 0.25rem 1rem;
+  padding: 1rem 1.15rem 1.15rem;
+  outline: 1px solid var(--line);
+}
+.shelf li:hover {
+  background: var(--raised);
+}
+.shelf h2 {
+  font-size: var(--m);
+}
+.shelf a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.shelf a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.shelf a:focus-visible {
+  outline: none;
+}
+.shelf a:focus-visible::after {
+  outline: 2px solid var(--ice);
+  outline-offset: -2px;
+}
+.shelf p {
+  grid-column: 1;
+  color: var(--ink-soft);
+  font-size: var(--s);
+}
+.shelf svg {
+  grid-area: 1 / 2;
+  margin-top: 0.25rem;
+  color: var(--ink-faint);
+}
+.shelf li:hover svg {
+  color: var(--ice);
 }
 .welcome h1 {
   font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
@@ -84,9 +143,6 @@
 }
 .outcomes h2 {
   margin-top: 2.25rem;
-}
-.outcomes {
-  max-width: 60rem;
 }
 .outcomes ul {
   display: grid;
@@ -113,10 +169,7 @@
   .side {
     position: static;
   }
-  .screen:not([data-story]) .stage {
-    order: -1;
-  }
-  .screen[data-story] .side nav {
+  .side nav {
     display: none;
   }
   .back {

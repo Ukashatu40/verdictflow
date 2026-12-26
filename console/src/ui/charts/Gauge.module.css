@@ -1,0 +1,21 @@
+.gauge {
+  position: relative;
+  max-width: 11rem;
+}
+.gauge svg {
+  display: block;
+  width: 100%;
+}
+.gauge path {
+  fill: none;
+  stroke-width: 13;
+}
+.gauge p {
+  position: absolute;
+  inset: 12% 0 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}

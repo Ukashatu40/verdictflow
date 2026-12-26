@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-26T09:50:58.703Z",
+ "recordedAt": "2026-12-26T11:07:24.077Z",
  "scenarios": [
   {
    "id": "ordinary",
@@ -175,33 +175,33 @@
  "runs": {
   "ordinary": {
    "payment": {
-    "transactionId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
-    "decidedAt": "2026-12-26T09:50:57.890274285Z",
+    "transactionId": "e8e20727-b222-4b06-9c6f-4d972fb6ddd2",
+    "decidedAt": "2026-12-26T11:07:23.359027468Z",
     "amountMinor": "1800000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
     "merchantName": "Example Groceries",
-    "city": "Lagos",
+    "city": "Kaduna",
     "action": "DECISION_ACTION_AUTO_APPROVE",
     "riskScore": 1,
     "reasonCodes": []
    },
    "score": {
-    "transactionId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
+    "transactionId": "e8e20727-b222-4b06-9c6f-4d972fb6ddd2",
     "riskScore": 1,
     "action": "DECISION_ACTION_AUTO_APPROVE",
-    "decidedAt": "2026-12-26T09:50:57.890274285Z",
+    "decidedAt": "2026-12-26T11:07:23.359027468Z",
     "explanation": {
      "header": {
-      "eventId": "6e570c3f-b22a-464e-a570-674d26fc2ab4",
+      "eventId": "6d38d522-8ba1-48e2-bd47-2820e56af1d3",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:57.890274285Z",
+      "occurredAt": "2026-12-26T11:07:23.359027468Z",
       "producer": "risk-scoring",
-      "correlationId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
+      "correlationId": "e8e20727-b222-4b06-9c6f-4d972fb6ddd2",
       "market": "NG"
      },
-     "transactionId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
-     "cardNumberHash": "card-d945d0b7-d313-441b-99dd-385997bc95f8",
+     "transactionId": "e8e20727-b222-4b06-9c6f-4d972fb6ddd2",
+     "cardNumberHash": "card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
      "riskScore": 1,
      "action": "DECISION_ACTION_AUTO_APPROVE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -256,8 +256,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 3576,
-     "decidedAt": "2026-12-26T09:50:57.890274285Z",
+     "decisionLatencyMicros": 2053,
+     "decidedAt": "2026-12-26T11:07:23.359027468Z",
      "explanationText": "Score 1 of 1000, approved under profile DEFAULT-v1. Bayesian: rules 0 (weight 0.50, 0 points), ML 1 (weight 1.00, 0 points), graph 0 (weight 0.50, 0 points). Raised the ML score most: is_ecommerce, amount_min_24h, beneficiary_age_days."
     }
    },
@@ -265,33 +265,33 @@
    "graph": {
     "nodes": [
      {
-      "id": "Card:card-d945d0b7-d313-441b-99dd-385997bc95f8",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "IPAddress:ip-device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "id": "IPAddress:ip-device-card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
       "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Device:device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "id": "Device:device-card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
       "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
+      "type": "Card",
       "label": "NONE",
       "thisPayment": true
      }
     ],
     "edges": [
      {
-      "from": "Card:card-d945d0b7-d313-441b-99dd-385997bc95f8",
-      "to": "Device:device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "from": "Card:card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
+      "to": "Device:device-card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-d945d0b7-d313-441b-99dd-385997bc95f8",
-      "to": "IPAddress:ip-device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "from": "Card:card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
+      "to": "IPAddress:ip-device-card-ad8bff41-599b-41a4-a3ec-d0337fa87332",
       "relationship": "USED_IP"
      }
     ],
@@ -300,33 +300,33 @@
   },
   "savings-group": {
    "payment": {
-    "transactionId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
-    "decidedAt": "2026-12-26T09:50:58.133986311Z",
+    "transactionId": "a8e51460-057c-47a0-8e0b-d727e12445bc",
+    "decidedAt": "2026-12-26T11:07:23.512794286Z",
     "amountMinor": "1000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
     "merchantName": "Example Bank",
-    "city": "Lagos",
+    "city": "Abuja",
     "action": "DECISION_ACTION_AUTO_APPROVE",
     "riskScore": 1,
     "reasonCodes": []
    },
    "score": {
-    "transactionId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
+    "transactionId": "a8e51460-057c-47a0-8e0b-d727e12445bc",
     "riskScore": 1,
     "action": "DECISION_ACTION_AUTO_APPROVE",
-    "decidedAt": "2026-12-26T09:50:58.133986311Z",
+    "decidedAt": "2026-12-26T11:07:23.512794286Z",
     "explanation": {
      "header": {
-      "eventId": "e920be83-b643-4725-90d9-0fdcd23488ad",
+      "eventId": "bd942a64-ea0d-4e1b-bb4b-7a370768877d",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.133986311Z",
+      "occurredAt": "2026-12-26T11:07:23.512794286Z",
       "producer": "risk-scoring",
-      "correlationId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
+      "correlationId": "a8e51460-057c-47a0-8e0b-d727e12445bc",
       "market": "NG"
      },
-     "transactionId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
-     "cardNumberHash": "card-c94650c1-859f-431d-921f-2722dc68969f",
+     "transactionId": "a8e51460-057c-47a0-8e0b-d727e12445bc",
+     "cardNumberHash": "card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
      "riskScore": 1,
      "action": "DECISION_ACTION_AUTO_APPROVE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -382,8 +382,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 3372,
-     "decidedAt": "2026-12-26T09:50:58.133986311Z",
+     "decisionLatencyMicros": 2017,
+     "decidedAt": "2026-12-26T11:07:23.512794286Z",
      "explanationText": "Score 1 of 1000, approved under profile TRANSFER-v1. Bayesian: rules 0 (weight 0.50, 0 points), ML 0 (weight 1.00, 0 points), graph 300 (weight 0.50, 1 points). Raised the ML score most: beneficiary_payers_24h, beneficiary_payers_60m."
     }
    },
@@ -391,176 +391,176 @@
    "graph": {
     "nodes": [
      {
-      "id": "Account:account-card-797be383-3238-471f-acb8-2cf645e03138",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-c94650c1-859f-431d-921f-2722dc68969f",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Account:account-card-7d10ae04-10e3-4d79-9444-e1cd0e1c4a9a",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-42f839e2-efed-432f-8400-c7a0b4c26a44",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-4b4e157e-e4c6-475d-8bca-9fc033257355",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-00f67bb4-be42-439b-a1c0-ea2b70039984",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Device:device-card-c94650c1-859f-431d-921f-2722dc68969f",
-      "type": "Device",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Account:account-card-61e81ced-05fb-45c8-a39e-e04638e54157",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
+      "id": "Card:card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "IPAddress:ip-device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "id": "Account:account-card-24f23f5c-235c-4497-b037-82fbecf5bcf6",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-7e4f65c4-ac46-4a3f-8e29-67585dc4477e",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-4070a9b2-ca47-4650-9134-48447ea28943",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-19d1b6f1-4c13-45d6-88ef-3957777ae548",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-d2cc75cc-e034-4dfd-8e2b-729552ab94a4",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-66a0566e-2f58-4446-b145-b4adcc4ae95d",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-79e8b8c8-49bf-4357-85fd-a0046fcfbf09",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-65311d8b-fdac-4e18-986e-2042fd87ec3d",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-c4cb6f50-9752-42ac-9ceb-c2c5e2d2c8e9",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-d89c11a6-098e-4c83-bbf3-f51cf7551f09",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-0e5ef482-c8dd-45bd-aed4-6b76bd2e6a9b",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Device:device-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
       "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
-     },
-     {
-      "id": "Account:account-card-9911257c-2ddf-4fdb-bfc8-82d62f997295",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-d7700fd6-3597-4c6f-8c9e-c13b84b43ba2",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-623394dc-c2dc-4d45-b475-b758be4710e4",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Account:account-card-580d7193-93d2-4833-86f2-84c7ae2b0412",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-8f1bee31-2b43-4ad9-8c99-95c9e13e75f0",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
      }
     ],
     "edges": [
      {
-      "from": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
-      "to": "Device:device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "from": "Card:card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
+      "to": "Device:device-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
-      "to": "IPAddress:ip-device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "from": "Card:card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
+      "to": "IPAddress:ip-device-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
-      "to": "Account:account-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "from": "Card:card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
+      "to": "Account:account-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
       "relationship": "LINKED_ACCOUNT"
      },
      {
-      "from": "Account:account-card-c94650c1-859f-431d-921f-2722dc68969f",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-858aac2e-3d8c-4f6f-9e0e-33af1fc7b688",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-00f67bb4-be42-439b-a1c0-ea2b70039984",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-0e5ef482-c8dd-45bd-aed4-6b76bd2e6a9b",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-42f839e2-efed-432f-8400-c7a0b4c26a44",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-19d1b6f1-4c13-45d6-88ef-3957777ae548",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-4b4e157e-e4c6-475d-8bca-9fc033257355",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-24f23f5c-235c-4497-b037-82fbecf5bcf6",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-580d7193-93d2-4833-86f2-84c7ae2b0412",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-4070a9b2-ca47-4650-9134-48447ea28943",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-61e81ced-05fb-45c8-a39e-e04638e54157",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-65311d8b-fdac-4e18-986e-2042fd87ec3d",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-623394dc-c2dc-4d45-b475-b758be4710e4",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-66a0566e-2f58-4446-b145-b4adcc4ae95d",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-797be383-3238-471f-acb8-2cf645e03138",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-79e8b8c8-49bf-4357-85fd-a0046fcfbf09",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-7d10ae04-10e3-4d79-9444-e1cd0e1c4a9a",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-7e4f65c4-ac46-4a3f-8e29-67585dc4477e",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-8f1bee31-2b43-4ad9-8c99-95c9e13e75f0",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-c4cb6f50-9752-42ac-9ceb-c2c5e2d2c8e9",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-9911257c-2ddf-4fdb-bfc8-82d62f997295",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-d2cc75cc-e034-4dfd-8e2b-729552ab94a4",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-d7700fd6-3597-4c6f-8c9e-c13b84b43ba2",
-      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "from": "Account:account-card-d89c11a6-098e-4c83-bbf3-f51cf7551f09",
+      "to": "Account:account-ffe59863-cfb1-415e-96b8-f0a6fad1d925",
       "relationship": "SAME_BENEFICIARY"
      }
     ],
@@ -569,13 +569,13 @@
   },
   "new-phone": {
    "payment": {
-    "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
-    "decidedAt": "2026-12-26T09:50:58.189376044Z",
+    "transactionId": "ed62fa07-2d37-4cac-b23e-8058651267c1",
+    "decidedAt": "2026-12-26T11:07:23.546968083Z",
     "amountMinor": "6000000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
     "merchantName": "Example Electronics",
-    "city": "Lagos",
+    "city": "Kaduna",
     "action": "DECISION_ACTION_MANUAL_REVIEW",
     "riskScore": 715,
     "reasonCodes": [
@@ -584,21 +584,21 @@
     ]
    },
    "score": {
-    "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
+    "transactionId": "ed62fa07-2d37-4cac-b23e-8058651267c1",
     "riskScore": 715,
     "action": "DECISION_ACTION_MANUAL_REVIEW",
-    "decidedAt": "2026-12-26T09:50:58.189376044Z",
+    "decidedAt": "2026-12-26T11:07:23.546968083Z",
     "explanation": {
      "header": {
-      "eventId": "81303c9a-bd60-4455-8aef-396c018ffce1",
+      "eventId": "8a60aa16-30e7-466e-ae26-351517add3c3",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.189376044Z",
+      "occurredAt": "2026-12-26T11:07:23.546968083Z",
       "producer": "risk-scoring",
-      "correlationId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
+      "correlationId": "ed62fa07-2d37-4cac-b23e-8058651267c1",
       "market": "NG"
      },
-     "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
-     "cardNumberHash": "card-79f3b551-f520-4bea-94c1-df3ce8973911",
+     "transactionId": "ed62fa07-2d37-4cac-b23e-8058651267c1",
+     "cardNumberHash": "card-0f491571-dfb5-44e2-901d-738ba219f1db",
      "riskScore": 715,
      "action": "DECISION_ACTION_MANUAL_REVIEW",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -686,8 +686,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 4118,
-     "decidedAt": "2026-12-26T09:50:58.189376044Z",
+     "decisionLatencyMicros": 2355,
+     "decidedAt": "2026-12-26T11:07:23.546968083Z",
      "explanationText": "Score 715 of 1000, manual review under profile DEFAULT-v1. Bayesian: rules 270 (weight 0.50, 170 points), ML 403 (weight 1.00, 545 points), graph 0 (weight 0.50, 0 points). Triggered rules: DEV-001 New device with an unusual amount. A rule demands a step-up. Raised the ML score most: device_match_score, amount_ratio_90d, amount_sum_1h, is_ecommerce, beneficiary_age_days."
     }
    },
@@ -714,33 +714,33 @@
    "graph": {
     "nodes": [
      {
-      "id": "IPAddress:ip-device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
-      "type": "IPAddress",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Device:device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "id": "Device:device-65301999-e3cc-41e2-a920-4595e42da745",
       "type": "Device",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Card:card-79f3b551-f520-4bea-94c1-df3ce8973911",
+      "id": "Card:card-0f491571-dfb5-44e2-901d-738ba219f1db",
       "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-65301999-e3cc-41e2-a920-4595e42da745",
+      "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      }
     ],
     "edges": [
      {
-      "from": "Card:card-79f3b551-f520-4bea-94c1-df3ce8973911",
-      "to": "Device:device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "from": "Card:card-0f491571-dfb5-44e2-901d-738ba219f1db",
+      "to": "Device:device-65301999-e3cc-41e2-a920-4595e42da745",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-79f3b551-f520-4bea-94c1-df3ce8973911",
-      "to": "IPAddress:ip-device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "from": "Card:card-0f491571-dfb5-44e2-901d-738ba219f1db",
+      "to": "IPAddress:ip-device-65301999-e3cc-41e2-a920-4595e42da745",
       "relationship": "USED_IP"
      }
     ],
@@ -749,13 +749,13 @@
   },
   "sim-swap": {
    "payment": {
-    "transactionId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
-    "decidedAt": "2026-12-26T09:50:58.256806138Z",
+    "transactionId": "34126413-194b-46e1-b523-f840da8597be",
+    "decidedAt": "2026-12-26T11:07:23.588303562Z",
     "amountMinor": "15000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
     "merchantName": "Example Bank",
-    "city": "Lagos",
+    "city": "Jos",
     "action": "DECISION_ACTION_AUTO_DECLINE",
     "riskScore": 1000,
     "reasonCodes": [
@@ -766,21 +766,21 @@
     ]
    },
    "score": {
-    "transactionId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
+    "transactionId": "34126413-194b-46e1-b523-f840da8597be",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T09:50:58.256806138Z",
+    "decidedAt": "2026-12-26T11:07:23.588303562Z",
     "explanation": {
      "header": {
-      "eventId": "4b399bc8-1311-400e-96dc-45d391314185",
+      "eventId": "bff0c4c7-a702-44dd-9ea4-f1acdfd5d09b",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.256806138Z",
+      "occurredAt": "2026-12-26T11:07:23.588303562Z",
       "producer": "risk-scoring",
-      "correlationId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
+      "correlationId": "34126413-194b-46e1-b523-f840da8597be",
       "market": "NG"
      },
-     "transactionId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
-     "cardNumberHash": "card-19a0465a-edae-4833-9114-49e881dad220",
+     "transactionId": "34126413-194b-46e1-b523-f840da8597be",
+     "cardNumberHash": "card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -828,7 +828,7 @@
         "derived.amount_zscore_90d": "14.666666666666666",
         "transaction.amount": "150000"
        },
-       "evalMicros": 4,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -872,7 +872,7 @@
         "sim.days_since_change": "1",
         "transaction.amount": "150000"
        },
-       "evalMicros": 6,
+       "evalMicros": 4,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -917,8 +917,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 3098,
-     "decidedAt": "2026-12-26T09:50:58.256806138Z",
+     "decisionLatencyMicros": 1964,
+     "decidedAt": "2026-12-26T11:07:23.588303562Z",
      "explanationText": "Score 1000 of 1000, declined under profile TRANSFER-v1. Bayesian: rules 970 (weight 0.50, 278 points), ML 997 (weight 1.00, 722 points), graph 0 (weight 0.50, 0 points). Triggered rules: AMT-003 Amount far above the cardholder's average; DEV-001 New device with an unusual amount; TRF-001 Transfer shortly after a SIM change. A rule demands a step-up. Raised the ML score most: amount_sum_1h, device_match_score, days_since_sim_change, amount_ratio_90d, beneficiary_age_days."
     }
    },
@@ -945,55 +945,55 @@
    "graph": {
     "nodes": [
      {
-      "id": "IPAddress:ip-device-card-19a0465a-edae-4833-9114-49e881dad220",
+      "id": "Device:device-099030e1-0c5e-46a3-90da-e1b19384871a",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
       "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-c5fbee25-0bae-42d8-9b3b-cb1a75c53011",
+      "id": "Account:account-card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
       "type": "Account",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
+      "id": "Card:card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-card-19a0465a-edae-4833-9114-49e881dad220",
+      "id": "Account:account-ee30da60-c9de-4a55-b660-c2a95649a987",
       "type": "Account",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Device:device-0895ea77-841d-4e2f-829e-7b0587546e1e",
-      "type": "Device",
       "label": "NONE",
       "thisPayment": true
      }
     ],
     "edges": [
      {
-      "from": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
-      "to": "Device:device-0895ea77-841d-4e2f-829e-7b0587546e1e",
+      "from": "Card:card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
+      "to": "Device:device-099030e1-0c5e-46a3-90da-e1b19384871a",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
-      "to": "IPAddress:ip-device-card-19a0465a-edae-4833-9114-49e881dad220",
+      "from": "Card:card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
+      "to": "IPAddress:ip-device-card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
-      "to": "Account:account-card-19a0465a-edae-4833-9114-49e881dad220",
+      "from": "Card:card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
+      "to": "Account:account-card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
       "relationship": "LINKED_ACCOUNT"
      },
      {
-      "from": "Account:account-card-19a0465a-edae-4833-9114-49e881dad220",
-      "to": "Account:account-c5fbee25-0bae-42d8-9b3b-cb1a75c53011",
+      "from": "Account:account-card-e789b94b-e11f-480d-a025-cd3b0ee4c478",
+      "to": "Account:account-ee30da60-c9de-4a55-b660-c2a95649a987",
       "relationship": "SAME_BENEFICIARY"
      }
     ],
@@ -1002,13 +1002,13 @@
   },
   "transfer-scam": {
    "payment": {
-    "transactionId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
-    "decidedAt": "2026-12-26T09:50:58.305982064Z",
+    "transactionId": "141aedc3-303e-4fa0-a404-671851cdc783",
+    "decidedAt": "2026-12-26T11:07:23.619708127Z",
     "amountMinor": "6000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
     "merchantName": "Example Bank",
-    "city": "Lagos",
+    "city": "Enugu",
     "action": "DECISION_ACTION_STEP_UP_AUTH",
     "riskScore": 207,
     "reasonCodes": [
@@ -1016,21 +1016,21 @@
     ]
    },
    "score": {
-    "transactionId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
+    "transactionId": "141aedc3-303e-4fa0-a404-671851cdc783",
     "riskScore": 207,
     "action": "DECISION_ACTION_STEP_UP_AUTH",
-    "decidedAt": "2026-12-26T09:50:58.305982064Z",
+    "decidedAt": "2026-12-26T11:07:23.619708127Z",
     "explanation": {
      "header": {
-      "eventId": "88453219-82c3-4d3d-840f-ed148ad37a49",
+      "eventId": "efd5821b-dc69-4ae2-9ff2-45146ed93695",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.305982064Z",
+      "occurredAt": "2026-12-26T11:07:23.619708127Z",
       "producer": "risk-scoring",
-      "correlationId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
+      "correlationId": "141aedc3-303e-4fa0-a404-671851cdc783",
       "market": "NG"
      },
-     "transactionId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
-     "cardNumberHash": "card-f8170e9d-23e5-484d-a3de-160318ac2736",
+     "transactionId": "141aedc3-303e-4fa0-a404-671851cdc783",
+     "cardNumberHash": "card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
      "riskScore": 207,
      "action": "DECISION_ACTION_STEP_UP_AUTH",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1123,8 +1123,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 3563,
-     "decidedAt": "2026-12-26T09:50:58.305982064Z",
+     "decisionLatencyMicros": 2195,
+     "decidedAt": "2026-12-26T11:07:23.619708127Z",
      "explanationText": "Score 207 of 1000, step-up authentication under profile TRANSFER-v1. Bayesian: rules 260 (weight 0.50, 68 points), ML 82 (weight 1.00, 139 points), graph 0 (weight 0.50, 0 points). Triggered rules: TRF-002 Unusually large first payment to a beneficiary. A rule demands a step-up. Raised the ML score most: beneficiary_age_days, is_new_beneficiary, amount_ratio_90d, amount_sum_1h, amount_min_24h."
     }
    },
@@ -1151,55 +1151,55 @@
    "graph": {
     "nodes": [
      {
-      "id": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "id": "Card:card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-c6825776-222e-4f8b-851b-dcf75ef9899f",
-      "type": "Account",
+      "id": "IPAddress:ip-device-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
+      "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-card-f8170e9d-23e5-484d-a3de-160318ac2736",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Device:device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "id": "Device:device-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
       "type": "Device",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "IPAddress:ip-device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
-      "type": "IPAddress",
+      "id": "Account:account-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-1d82dbd6-9a11-4b4e-b713-5d39f994cf3b",
+      "type": "Account",
       "label": "NONE",
       "thisPayment": true
      }
     ],
     "edges": [
      {
-      "from": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
-      "to": "Device:device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "from": "Card:card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
+      "to": "Device:device-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
-      "to": "IPAddress:ip-device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "from": "Card:card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
+      "to": "IPAddress:ip-device-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
-      "to": "Account:account-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "from": "Card:card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
+      "to": "Account:account-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
       "relationship": "LINKED_ACCOUNT"
      },
      {
-      "from": "Account:account-card-f8170e9d-23e5-484d-a3de-160318ac2736",
-      "to": "Account:account-c6825776-222e-4f8b-851b-dcf75ef9899f",
+      "from": "Account:account-card-29220c8e-93a2-47c8-b5bb-08b6ed4d7b6e",
+      "to": "Account:account-1d82dbd6-9a11-4b4e-b713-5d39f994cf3b",
       "relationship": "SAME_BENEFICIARY"
      }
     ],
@@ -1208,13 +1208,13 @@
   },
   "mule-account": {
    "payment": {
-    "transactionId": "ad230d35-7c24-4c42-907a-32bebc512d62",
-    "decidedAt": "2026-12-26T09:50:58.390326514Z",
+    "transactionId": "138bd1dd-c9cf-4c66-9ed5-e76a54f08b88",
+    "decidedAt": "2026-12-26T11:07:23.653848587Z",
     "amountMinor": "7000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
     "merchantName": "Example Bank",
-    "city": "Lagos",
+    "city": "Ilorin",
     "action": "DECISION_ACTION_AUTO_DECLINE",
     "riskScore": 1000,
     "reasonCodes": [
@@ -1226,21 +1226,21 @@
     ]
    },
    "score": {
-    "transactionId": "ad230d35-7c24-4c42-907a-32bebc512d62",
+    "transactionId": "138bd1dd-c9cf-4c66-9ed5-e76a54f08b88",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T09:50:58.390326514Z",
+    "decidedAt": "2026-12-26T11:07:23.653848587Z",
     "explanation": {
      "header": {
-      "eventId": "1712252b-a173-4752-a5a3-2a98266df00b",
+      "eventId": "a7760ada-3ab2-43ea-9d15-9f7a17bd6365",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.390326514Z",
+      "occurredAt": "2026-12-26T11:07:23.653848587Z",
       "producer": "risk-scoring",
-      "correlationId": "ad230d35-7c24-4c42-907a-32bebc512d62",
+      "correlationId": "138bd1dd-c9cf-4c66-9ed5-e76a54f08b88",
       "market": "NG"
      },
-     "transactionId": "ad230d35-7c24-4c42-907a-32bebc512d62",
-     "cardNumberHash": "card-21a23950-db49-4758-a178-d9bd7d78931c",
+     "transactionId": "138bd1dd-c9cf-4c66-9ed5-e76a54f08b88",
+     "cardNumberHash": "card-38096be4-497d-449d-a14b-a435018dba79",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1291,7 +1291,7 @@
         "derived.amount_zscore_90d": "5.777777777777778",
         "transaction.amount": "70000"
        },
-       "evalMicros": 4,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1312,7 +1312,7 @@
         "derived.amount_zscore_90d": "5.777777777777778",
         "transaction.amount": "70000"
        },
-       "evalMicros": 5,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1341,7 +1341,7 @@
         "beneficiary.account_age_days": "21",
         "beneficiary_payers_60m": "8"
        },
-       "evalMicros": 8,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1382,8 +1382,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 14163,
-     "decidedAt": "2026-12-26T09:50:58.390326514Z",
+     "decisionLatencyMicros": 2375,
+     "decidedAt": "2026-12-26T11:07:23.653848587Z",
      "explanationText": "Score 1000 of 1000, declined under profile TRANSFER-v1. Bayesian: rules 960 (weight 0.50, 276 points), ML 968 (weight 1.00, 552 points), graph 700 (weight 0.50, 172 points). Triggered rules: AMT-003 Amount far above the cardholder's average; TRF-002 Unusually large first payment to a beneficiary; TRF-004 Young account collects from many payers. A rule demands a step-up. Raised the ML score most: beneficiary_age_days, beneficiary_payers_24h, is_new_beneficiary, amount_ratio_90d, amount_sum_1h. Known patterns: Money mule account.",
      "topologyMatches": [
       {
@@ -1417,79 +1417,79 @@
    "graph": {
     "nodes": [
      {
-      "id": "Account:account-3f5578d6-de8e-46ea-bd31-450ac90bb132",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "id": "Account:account-card-38096be4-497d-449d-a14b-a435018dba79",
       "type": "Account",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-card-014b283b-d181-416e-92e1-4544c379e962",
+      "id": "Account:account-card-8c28cb69-f2f4-4bf6-836e-eb03b35ef0ba",
       "type": "Account",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Account:account-card-2e238361-2786-49f2-8432-3087f864a9af",
+      "id": "Account:account-card-939caaf4-6f9d-4e13-a8b5-c6adb1fc8cf9",
       "type": "Account",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Device:device-card-21a23950-db49-4758-a178-d9bd7d78931c",
-      "type": "Device",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Account:account-card-c18ad507-0c60-450e-8205-97e923b55bdf",
+      "id": "Account:account-card-1fa8e035-3854-46ff-baeb-9cfb050bf585",
       "type": "Account",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "id": "Account:account-card-f4e164a8-ef5d-43cc-8b38-3f38ca4b225c",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-38096be4-497d-449d-a14b-a435018dba79",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "IPAddress:ip-device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "id": "Device:device-card-38096be4-497d-449d-a14b-a435018dba79",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-38096be4-497d-449d-a14b-a435018dba79",
       "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-card-99897961-0543-4f21-9e10-8bed06bc5d2b",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-c30965c1-2b23-41aa-b8d7-909538871bac",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Account:account-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "id": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "type": "Account",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-card-2a739832-f5c3-4814-9f79-f057f03b0017",
+      "id": "Account:account-7fad6429-31d3-4aa3-be88-848052b2fab4",
       "type": "Account",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Account:account-card-605fc72f-c989-4a81-95e3-ab5a9b3b7d08",
+      "id": "Account:account-card-d123b7a7-7ac7-4d01-ad8e-34558b1bb562",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-5f0b06e9-1588-4f1d-873b-3a1cd3196800",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-20472804-e05d-4c39-be0a-870a8db62ef8",
       "type": "Account",
       "label": "NONE",
       "thisPayment": false
@@ -1497,63 +1497,63 @@
     ],
     "edges": [
      {
-      "from": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
-      "to": "Device:device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "from": "Card:card-38096be4-497d-449d-a14b-a435018dba79",
+      "to": "Device:device-card-38096be4-497d-449d-a14b-a435018dba79",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
-      "to": "IPAddress:ip-device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "from": "Card:card-38096be4-497d-449d-a14b-a435018dba79",
+      "to": "IPAddress:ip-device-card-38096be4-497d-449d-a14b-a435018dba79",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
-      "to": "Account:account-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "from": "Card:card-38096be4-497d-449d-a14b-a435018dba79",
+      "to": "Account:account-card-38096be4-497d-449d-a14b-a435018dba79",
       "relationship": "LINKED_ACCOUNT"
      },
      {
-      "from": "Account:account-card-21a23950-db49-4758-a178-d9bd7d78931c",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-38096be4-497d-449d-a14b-a435018dba79",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-014b283b-d181-416e-92e1-4544c379e962",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-1fa8e035-3854-46ff-baeb-9cfb050bf585",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-2a739832-f5c3-4814-9f79-f057f03b0017",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-20472804-e05d-4c39-be0a-870a8db62ef8",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-2e238361-2786-49f2-8432-3087f864a9af",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-5f0b06e9-1588-4f1d-873b-3a1cd3196800",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-605fc72f-c989-4a81-95e3-ab5a9b3b7d08",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-8c28cb69-f2f4-4bf6-836e-eb03b35ef0ba",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-99897961-0543-4f21-9e10-8bed06bc5d2b",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-939caaf4-6f9d-4e13-a8b5-c6adb1fc8cf9",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-c18ad507-0c60-450e-8205-97e923b55bdf",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-d123b7a7-7ac7-4d01-ad8e-34558b1bb562",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-card-c30965c1-2b23-41aa-b8d7-909538871bac",
-      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "from": "Account:account-card-f4e164a8-ef5d-43cc-8b38-3f38ca4b225c",
+      "to": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
       "relationship": "SAME_BENEFICIARY"
      },
      {
-      "from": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
-      "to": "Account:account-3f5578d6-de8e-46ea-bd31-450ac90bb132",
+      "from": "Account:account-458d7c05-e616-4731-b891-53c79a332537",
+      "to": "Account:account-7fad6429-31d3-4aa3-be88-848052b2fab4",
       "relationship": "SAME_BENEFICIARY"
      }
     ],
@@ -1562,8 +1562,8 @@
   },
   "ussd-night": {
    "payment": {
-    "transactionId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
-    "decidedAt": "2026-12-26T09:50:58.447705245Z",
+    "transactionId": "36ae590c-79ce-495b-ba6c-c6c1c0b70c19",
+    "decidedAt": "2026-12-26T11:07:23.684746699Z",
     "amountMinor": "1950000",
     "currency": "NGN",
     "channel": "CHANNEL_USSD",
@@ -1577,21 +1577,21 @@
     ]
    },
    "score": {
-    "transactionId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
+    "transactionId": "36ae590c-79ce-495b-ba6c-c6c1c0b70c19",
     "riskScore": 994,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T09:50:58.447705245Z",
+    "decidedAt": "2026-12-26T11:07:23.684746699Z",
     "explanation": {
      "header": {
-      "eventId": "ebd8af30-74f8-49a9-a456-aeda75f0dbd5",
+      "eventId": "648bafe5-6629-489b-a4fe-5fda643ba136",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.447705245Z",
+      "occurredAt": "2026-12-26T11:07:23.684746699Z",
       "producer": "risk-scoring",
-      "correlationId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
+      "correlationId": "36ae590c-79ce-495b-ba6c-c6c1c0b70c19",
       "market": "NG"
      },
-     "transactionId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
-     "cardNumberHash": "card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+     "transactionId": "36ae590c-79ce-495b-ba6c-c6c1c0b70c19",
+     "cardNumberHash": "card-286bfb04-fa6a-462e-afdd-4f97c8230073",
      "riskScore": 994,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1637,7 +1637,7 @@
         "derived.local_hour": "2",
         "ussd_count_60m": "4"
        },
-       "evalMicros": 7,
+       "evalMicros": 8,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1678,8 +1678,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2094,
-     "decidedAt": "2026-12-26T09:50:58.447705245Z",
+     "decisionLatencyMicros": 2306,
+     "decidedAt": "2026-12-26T11:07:23.684746699Z",
      "explanationText": "Score 994 of 1000, declined under profile USSD-v1. Bayesian: rules 400 (weight 0.50, 273 points), ML 924 (weight 1.00, 721 points), graph 0 (weight 0.50, 0 points). Triggered rules: TRF-003 Account emptied over USSD at night. Raised the ML score most: beneficiary_age_days, local_hour, is_new_beneficiary, is_unusual_hour, amount_sum_1h."
     }
    },
@@ -1706,19 +1706,19 @@
    "graph": {
     "nodes": [
      {
-      "id": "Account:account-47fb852a-53bb-4187-a03d-7ab67a5202cd",
-      "type": "Account",
-      "label": "NONE",
-      "thisPayment": true
-     },
-     {
-      "id": "Card:card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "id": "Card:card-286bfb04-fa6a-462e-afdd-4f97c8230073",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Account:account-card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "id": "Account:account-card-286bfb04-fa6a-462e-afdd-4f97c8230073",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-ae2b2461-96d2-47d4-8f1c-35feb9eb795c",
       "type": "Account",
       "label": "NONE",
       "thisPayment": true
@@ -1726,13 +1726,13 @@
     ],
     "edges": [
      {
-      "from": "Card:card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
-      "to": "Account:account-card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "from": "Card:card-286bfb04-fa6a-462e-afdd-4f97c8230073",
+      "to": "Account:account-card-286bfb04-fa6a-462e-afdd-4f97c8230073",
       "relationship": "LINKED_ACCOUNT"
      },
      {
-      "from": "Account:account-card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
-      "to": "Account:account-47fb852a-53bb-4187-a03d-7ab67a5202cd",
+      "from": "Account:account-card-286bfb04-fa6a-462e-afdd-4f97c8230073",
+      "to": "Account:account-ae2b2461-96d2-47d4-8f1c-35feb9eb795c",
       "relationship": "SAME_BENEFICIARY"
      }
     ],
@@ -1741,13 +1741,13 @@
   },
   "pos-agent": {
    "payment": {
-    "transactionId": "519df21f-edbb-4802-828f-b3898d776513",
-    "decidedAt": "2026-12-26T09:50:58.472454793Z",
+    "transactionId": "79055bea-4688-47b5-9971-61d3e7fdf36e",
+    "decidedAt": "2026-12-26T11:07:23.710109140Z",
     "amountMinor": "6000000",
     "currency": "NGN",
     "channel": "CHANNEL_AGENT_POS",
     "merchantName": "Example Agent",
-    "city": "Lagos",
+    "city": "Benin City",
     "action": "DECISION_ACTION_AUTO_DECLINE",
     "riskScore": 1000,
     "reasonCodes": [
@@ -1757,21 +1757,21 @@
     ]
    },
    "score": {
-    "transactionId": "519df21f-edbb-4802-828f-b3898d776513",
+    "transactionId": "79055bea-4688-47b5-9971-61d3e7fdf36e",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T09:50:58.472454793Z",
+    "decidedAt": "2026-12-26T11:07:23.710109140Z",
     "explanation": {
      "header": {
-      "eventId": "ab0aa45c-187d-4b25-9241-b60f5e9192e0",
+      "eventId": "02faa732-c485-4eee-b96c-c708cf582a7e",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.472454793Z",
+      "occurredAt": "2026-12-26T11:07:23.710109140Z",
       "producer": "risk-scoring",
-      "correlationId": "519df21f-edbb-4802-828f-b3898d776513",
+      "correlationId": "79055bea-4688-47b5-9971-61d3e7fdf36e",
       "market": "NG"
      },
-     "transactionId": "519df21f-edbb-4802-828f-b3898d776513",
-     "cardNumberHash": "card-6027bbc1-ab1f-44df-a6b6-3eb8e19bbc3d",
+     "transactionId": "79055bea-4688-47b5-9971-61d3e7fdf36e",
+     "cardNumberHash": "card-50649915-bb15-470b-9306-ce53f65338c9",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1839,7 +1839,7 @@
        "matchedValues": {
         "cash_out_sum_24h": "240000"
        },
-       "evalMicros": 6,
+       "evalMicros": 5,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1880,8 +1880,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2538,
-     "decidedAt": "2026-12-26T09:50:58.472454793Z",
+     "decisionLatencyMicros": 2387,
+     "decidedAt": "2026-12-26T11:07:23.710109140Z",
      "explanationText": "Score 1000 of 1000, declined under profile AGENT-v1. Bayesian: rules 550 (weight 0.50, 229 points), ML 1000 (weight 1.00, 771 points), graph 0 (weight 0.50, 0 points). Triggered rules: AGT-001 Terminal outside its registered area; AGT-002 Customer above the cash-out limit. Raised the ML score most: meters_from_registered_place, amount_sum_1h, seconds_since_previous, amount_ratio_90d, amount_min_24h."
     }
    },
@@ -1908,7 +1908,7 @@
    "graph": {
     "nodes": [
      {
-      "id": "Card:card-6027bbc1-ab1f-44df-a6b6-3eb8e19bbc3d",
+      "id": "Card:card-50649915-bb15-470b-9306-ce53f65338c9",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
@@ -1920,13 +1920,13 @@
   },
   "account-takeover": {
    "payment": {
-    "transactionId": "91de5617-6973-4067-8322-9e99726a3fee",
-    "decidedAt": "2026-12-26T09:50:58.503376325Z",
+    "transactionId": "35ed7c84-bd00-4714-bd89-26e1c0a643cf",
+    "decidedAt": "2026-12-26T11:07:23.737134384Z",
     "amountMinor": "19000000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
     "merchantName": "Example Electronics",
-    "city": "Lagos",
+    "city": "Abuja",
     "action": "DECISION_ACTION_AUTO_DECLINE",
     "riskScore": 999,
     "reasonCodes": [
@@ -1937,21 +1937,21 @@
     ]
    },
    "score": {
-    "transactionId": "91de5617-6973-4067-8322-9e99726a3fee",
+    "transactionId": "35ed7c84-bd00-4714-bd89-26e1c0a643cf",
     "riskScore": 999,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T09:50:58.503376325Z",
+    "decidedAt": "2026-12-26T11:07:23.737134384Z",
     "explanation": {
      "header": {
-      "eventId": "26c508f0-7417-4ade-9e7e-a23de17fdb73",
+      "eventId": "18495549-8e4c-4e94-bf31-badfc81027ca",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.503376325Z",
+      "occurredAt": "2026-12-26T11:07:23.737134384Z",
       "producer": "risk-scoring",
-      "correlationId": "91de5617-6973-4067-8322-9e99726a3fee",
+      "correlationId": "35ed7c84-bd00-4714-bd89-26e1c0a643cf",
       "market": "NG"
      },
-     "transactionId": "91de5617-6973-4067-8322-9e99726a3fee",
-     "cardNumberHash": "card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
+     "transactionId": "35ed7c84-bd00-4714-bd89-26e1c0a643cf",
+     "cardNumberHash": "card-a5d7e378-33a3-4d21-8ef2-12840735ab86",
      "riskScore": 999,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -2084,8 +2084,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2205,
-     "decidedAt": "2026-12-26T09:50:58.503376325Z",
+     "decisionLatencyMicros": 2022,
+     "decidedAt": "2026-12-26T11:07:23.737134384Z",
      "explanationText": "Score 999 of 1000, declined under profile DEFAULT-v1. Bayesian: rules 770 (weight 0.50, 318 points), ML 976 (weight 1.00, 682 points), graph 0 (weight 0.50, 0 points). Triggered rules: AMT-003 Amount far above the cardholder's average; DEV-001 New device with an unusual amount; DEV-002 Suspicious new device hiding its identity. A rule demands a step-up. Raised the ML score most: device_match_score, amount_sum_1h, amount_ratio_90d, is_ecommerce, amount_min_24h."
     }
    },
@@ -2112,33 +2112,33 @@
    "graph": {
     "nodes": [
      {
-      "id": "IPAddress:ip-device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
-      "type": "IPAddress",
+      "id": "Card:card-a5d7e378-33a3-4d21-8ef2-12840735ab86",
+      "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Device:device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "id": "Device:device-f2e4c32e-d649-4ef0-bbb1-f07ff43e87e9",
       "type": "Device",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Card:card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
-      "type": "Card",
+      "id": "IPAddress:ip-device-f2e4c32e-d649-4ef0-bbb1-f07ff43e87e9",
+      "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      }
     ],
     "edges": [
      {
-      "from": "Card:card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
-      "to": "Device:device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "from": "Card:card-a5d7e378-33a3-4d21-8ef2-12840735ab86",
+      "to": "Device:device-f2e4c32e-d649-4ef0-bbb1-f07ff43e87e9",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
-      "to": "IPAddress:ip-device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "from": "Card:card-a5d7e378-33a3-4d21-8ef2-12840735ab86",
+      "to": "IPAddress:ip-device-f2e4c32e-d649-4ef0-bbb1-f07ff43e87e9",
       "relationship": "USED_IP"
      }
     ],
@@ -2147,13 +2147,13 @@
   },
   "card-testing": {
    "payment": {
-    "transactionId": "c40d55ba-380b-42f4-bc46-98261490cf20",
-    "decidedAt": "2026-12-26T09:50:58.528159769Z",
+    "transactionId": "cace9539-6f5b-4ead-bbe4-cac9be1c0ce0",
+    "decidedAt": "2026-12-26T11:07:23.766238883Z",
     "amountMinor": "5000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
     "merchantName": "Example Gifts",
-    "city": "Lagos",
+    "city": "Benin City",
     "action": "DECISION_ACTION_AUTO_DECLINE",
     "riskScore": 1000,
     "reasonCodes": [
@@ -2164,21 +2164,21 @@
     ]
    },
    "score": {
-    "transactionId": "c40d55ba-380b-42f4-bc46-98261490cf20",
+    "transactionId": "cace9539-6f5b-4ead-bbe4-cac9be1c0ce0",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T09:50:58.528159769Z",
+    "decidedAt": "2026-12-26T11:07:23.766238883Z",
     "explanation": {
      "header": {
-      "eventId": "338c544c-cf0e-49e5-938b-44b03809decc",
+      "eventId": "4df89e41-ce4d-4e9c-8080-a85cce7208db",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T09:50:58.528159769Z",
+      "occurredAt": "2026-12-26T11:07:23.766238883Z",
       "producer": "risk-scoring",
-      "correlationId": "c40d55ba-380b-42f4-bc46-98261490cf20",
+      "correlationId": "cace9539-6f5b-4ead-bbe4-cac9be1c0ce0",
       "market": "NG"
      },
-     "transactionId": "c40d55ba-380b-42f4-bc46-98261490cf20",
-     "cardNumberHash": "card-4dc74771-d1a4-45c6-bb76-1238e167d402",
+     "transactionId": "cace9539-6f5b-4ead-bbe4-cac9be1c0ce0",
+     "cardNumberHash": "card-d24a2af8-e08c-47e5-a205-3787d7d2d9de",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -2249,7 +2249,7 @@
         "merchant_low_value_cards_10m": "35",
         "transaction.amount": "50"
        },
-       "evalMicros": 5,
+       "evalMicros": 8,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -2296,8 +2296,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2011,
-     "decidedAt": "2026-12-26T09:50:58.528159769Z",
+     "decisionLatencyMicros": 2276,
+     "decidedAt": "2026-12-26T11:07:23.766238883Z",
      "explanationText": "Score 1000 of 1000, declined under profile DEFAULT-v1. Bayesian: rules 900 (weight 0.50, 309 points), ML 734 (weight 1.00, 438 points), graph 790 (weight 0.50, 253 points). Triggered rules: VEL-004 More than 3 cards or accounts on one device in an hour; VEL-005 Card enumeration at a merchant. A rule demands a step-up. Raised the ML score most: device_match_score, merchant_low_value_cards_10m, is_ecommerce, amount, beneficiary_age_days. Known patterns: Device farm.",
      "topologyMatches": [
       {
@@ -2331,163 +2331,163 @@
    "graph": {
     "nodes": [
      {
-      "id": "Card:card-0e651a74-2d38-4214-9295-f7f088041a7d",
+      "id": "Card:card-985355ec-02bb-4e95-8694-f5f8588bb498",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-489a7f5d-8dba-46e5-b565-a03d3d23fd42",
+      "id": "Card:card-5c7c898b-a48e-41e8-b452-556a63f89638",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-17a5a745-d668-4789-b1d3-50fcc4f96ca2",
+      "id": "Card:card-3bcbc2c8-54b0-4f6d-acb5-ef1c5d98a283",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-3d9aca7a-e0a0-48d1-9a71-f9ea7875629d",
+      "id": "Card:card-bb6392fd-062d-428e-9972-410a6063e2da",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-9c7a5888-4cc2-4618-9d38-7f62df2abeda",
+      "id": "Card:card-060abaaa-6658-4cf4-ad39-24c27e8f7e33",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "id": "Card:card-449efc4e-9cb3-4e3c-ae1d-5358cbb510fd",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-aa52f4f7-6896-4451-bab6-62a2476e4f2a",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-5a0a090f-b63a-4c62-902e-4c1c6ab3624f",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-3cc5399f-455a-4754-8ef3-ef1ab60b2eed",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-92d15cf8-b45f-4e34-bbd0-a07f0ee70ef7",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-716dee7f-e809-45cb-b665-40dced976cfd",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-41fff27a-0999-46d4-b811-cdf70a75b60a",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-178a1c8c-97a1-44a1-93fa-64bbd8f3e616",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-3bb0217a-54fb-420b-a4a9-9a020cf46ca2",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-8695545a-316e-430e-b663-93ab31c8348a",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-50cdd66c-5919-44e9-8115-470a9cea99b1",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-ad1be2c6-f6fc-4939-8c86-4ae0f60669a5",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-634ae9ec-59b8-4488-a16c-1f164b74d17e",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "type": "IPAddress",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Card:card-4dc74771-d1a4-45c6-bb76-1238e167d402",
+      "id": "Card:card-81ed8626-6b86-4b14-8fab-68707c19951a",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-d24a2af8-e08c-47e5-a205-3787d7d2d9de",
       "type": "Card",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Card:card-44443c14-357e-4622-9d75-c300ef477870",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-0ffbebc3-df2b-4f8a-8423-e5a77bcb80a8",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-7455e1be-51f0-473e-a41f-8a52decbf44c",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-593bfaa6-d70a-4b06-8af8-9b70778f5ff1",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-872a14c8-b28a-49f9-91fc-9f836948dd96",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-04f4ad4b-4128-4f80-b152-175c29877fc9",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-596cfe5d-44a1-41f2-8db8-dcee6391b074",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-5483c8c4-5427-4445-b2cb-0944c7b6de29",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-1963647f-d273-40fb-a1d6-ff7de89ac50e",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "id": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "type": "Device",
       "label": "NONE",
       "thisPayment": true
      },
      {
-      "id": "Card:card-1b889886-2375-4253-bb34-fa72c1e4e79a",
+      "id": "Card:card-18f820b2-1259-4f54-ace3-c06bc7c7ad37",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-5c4fe48f-136c-44da-bf6a-4e6100f56a3d",
+      "id": "Card:card-b607c01d-e9dc-45cd-b31f-b75d7e247e2c",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-0283b3b1-34fc-4755-947e-ed4ef4211450",
+      "id": "Card:card-6b39a641-775c-4fb7-8b3d-6905acd5d20d",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-471ee6ba-0e4e-41c8-aa7b-6694a08d453c",
+      "id": "Card:card-449ea6cd-fa3e-4eac-8b8a-87a8ba507ac2",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
      },
      {
-      "id": "Card:card-44219d3d-53c9-4f06-9b0a-50c9c88048df",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-6f2efc2c-8bbe-4728-b9ca-07cad12d8090",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-30e98206-0f07-4d00-8c41-09a8f9bc9c4d",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-5c9de7dd-42d4-446d-922f-008a58e63aa9",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-2e2eea98-84db-4bdd-85d4-d80b2481109b",
-      "type": "Card",
-      "label": "NONE",
-      "thisPayment": false
-     },
-     {
-      "id": "Card:card-01689ea0-b913-45d5-a65b-8055e1b07040",
+      "id": "Card:card-7e8038bf-1185-4cdd-94ba-6027818d3594",
       "type": "Card",
       "label": "NONE",
       "thisPayment": false
@@ -2495,253 +2495,253 @@
     ],
     "edges": [
      {
-      "from": "Card:card-4dc74771-d1a4-45c6-bb76-1238e167d402",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-d24a2af8-e08c-47e5-a205-3787d7d2d9de",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-01689ea0-b913-45d5-a65b-8055e1b07040",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-060abaaa-6658-4cf4-ad39-24c27e8f7e33",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-0283b3b1-34fc-4755-947e-ed4ef4211450",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-178a1c8c-97a1-44a1-93fa-64bbd8f3e616",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-04f4ad4b-4128-4f80-b152-175c29877fc9",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-18f820b2-1259-4f54-ace3-c06bc7c7ad37",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-0e651a74-2d38-4214-9295-f7f088041a7d",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-3bb0217a-54fb-420b-a4a9-9a020cf46ca2",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-0ffbebc3-df2b-4f8a-8423-e5a77bcb80a8",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-3bcbc2c8-54b0-4f6d-acb5-ef1c5d98a283",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-17a5a745-d668-4789-b1d3-50fcc4f96ca2",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-3cc5399f-455a-4754-8ef3-ef1ab60b2eed",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-1963647f-d273-40fb-a1d6-ff7de89ac50e",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-41fff27a-0999-46d4-b811-cdf70a75b60a",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-1b889886-2375-4253-bb34-fa72c1e4e79a",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-449ea6cd-fa3e-4eac-8b8a-87a8ba507ac2",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-2e2eea98-84db-4bdd-85d4-d80b2481109b",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-449efc4e-9cb3-4e3c-ae1d-5358cbb510fd",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-30e98206-0f07-4d00-8c41-09a8f9bc9c4d",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-50cdd66c-5919-44e9-8115-470a9cea99b1",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-3d9aca7a-e0a0-48d1-9a71-f9ea7875629d",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-5a0a090f-b63a-4c62-902e-4c1c6ab3624f",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-44219d3d-53c9-4f06-9b0a-50c9c88048df",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-5c7c898b-a48e-41e8-b452-556a63f89638",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-44443c14-357e-4622-9d75-c300ef477870",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-634ae9ec-59b8-4488-a16c-1f164b74d17e",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-471ee6ba-0e4e-41c8-aa7b-6694a08d453c",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-6b39a641-775c-4fb7-8b3d-6905acd5d20d",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-489a7f5d-8dba-46e5-b565-a03d3d23fd42",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-716dee7f-e809-45cb-b665-40dced976cfd",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-5483c8c4-5427-4445-b2cb-0944c7b6de29",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-7e8038bf-1185-4cdd-94ba-6027818d3594",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-593bfaa6-d70a-4b06-8af8-9b70778f5ff1",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-81ed8626-6b86-4b14-8fab-68707c19951a",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-596cfe5d-44a1-41f2-8db8-dcee6391b074",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-8695545a-316e-430e-b663-93ab31c8348a",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-5c4fe48f-136c-44da-bf6a-4e6100f56a3d",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-92d15cf8-b45f-4e34-bbd0-a07f0ee70ef7",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-5c9de7dd-42d4-446d-922f-008a58e63aa9",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-985355ec-02bb-4e95-8694-f5f8588bb498",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-6f2efc2c-8bbe-4728-b9ca-07cad12d8090",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-aa52f4f7-6896-4451-bab6-62a2476e4f2a",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-7455e1be-51f0-473e-a41f-8a52decbf44c",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-ad1be2c6-f6fc-4939-8c86-4ae0f60669a5",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-872a14c8-b28a-49f9-91fc-9f836948dd96",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-b607c01d-e9dc-45cd-b31f-b75d7e247e2c",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-9c7a5888-4cc2-4618-9d38-7f62df2abeda",
-      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-bb6392fd-062d-428e-9972-410a6063e2da",
+      "to": "Device:bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "SHARED_DEVICE"
      },
      {
-      "from": "Card:card-4dc74771-d1a4-45c6-bb76-1238e167d402",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-d24a2af8-e08c-47e5-a205-3787d7d2d9de",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-01689ea0-b913-45d5-a65b-8055e1b07040",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-060abaaa-6658-4cf4-ad39-24c27e8f7e33",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-0283b3b1-34fc-4755-947e-ed4ef4211450",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-178a1c8c-97a1-44a1-93fa-64bbd8f3e616",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-04f4ad4b-4128-4f80-b152-175c29877fc9",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-18f820b2-1259-4f54-ace3-c06bc7c7ad37",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-0e651a74-2d38-4214-9295-f7f088041a7d",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-3bb0217a-54fb-420b-a4a9-9a020cf46ca2",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-0ffbebc3-df2b-4f8a-8423-e5a77bcb80a8",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-3bcbc2c8-54b0-4f6d-acb5-ef1c5d98a283",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-17a5a745-d668-4789-b1d3-50fcc4f96ca2",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-3cc5399f-455a-4754-8ef3-ef1ab60b2eed",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-1963647f-d273-40fb-a1d6-ff7de89ac50e",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-41fff27a-0999-46d4-b811-cdf70a75b60a",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-1b889886-2375-4253-bb34-fa72c1e4e79a",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-449ea6cd-fa3e-4eac-8b8a-87a8ba507ac2",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-2e2eea98-84db-4bdd-85d4-d80b2481109b",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-449efc4e-9cb3-4e3c-ae1d-5358cbb510fd",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-30e98206-0f07-4d00-8c41-09a8f9bc9c4d",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-50cdd66c-5919-44e9-8115-470a9cea99b1",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-3d9aca7a-e0a0-48d1-9a71-f9ea7875629d",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-5a0a090f-b63a-4c62-902e-4c1c6ab3624f",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-44219d3d-53c9-4f06-9b0a-50c9c88048df",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-5c7c898b-a48e-41e8-b452-556a63f89638",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-44443c14-357e-4622-9d75-c300ef477870",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-634ae9ec-59b8-4488-a16c-1f164b74d17e",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-471ee6ba-0e4e-41c8-aa7b-6694a08d453c",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-6b39a641-775c-4fb7-8b3d-6905acd5d20d",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-489a7f5d-8dba-46e5-b565-a03d3d23fd42",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-716dee7f-e809-45cb-b665-40dced976cfd",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-5483c8c4-5427-4445-b2cb-0944c7b6de29",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-7e8038bf-1185-4cdd-94ba-6027818d3594",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-593bfaa6-d70a-4b06-8af8-9b70778f5ff1",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-81ed8626-6b86-4b14-8fab-68707c19951a",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-596cfe5d-44a1-41f2-8db8-dcee6391b074",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-8695545a-316e-430e-b663-93ab31c8348a",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-5c4fe48f-136c-44da-bf6a-4e6100f56a3d",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-92d15cf8-b45f-4e34-bbd0-a07f0ee70ef7",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-5c9de7dd-42d4-446d-922f-008a58e63aa9",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-985355ec-02bb-4e95-8694-f5f8588bb498",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-6f2efc2c-8bbe-4728-b9ca-07cad12d8090",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-aa52f4f7-6896-4451-bab6-62a2476e4f2a",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-7455e1be-51f0-473e-a41f-8a52decbf44c",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-ad1be2c6-f6fc-4939-8c86-4ae0f60669a5",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-872a14c8-b28a-49f9-91fc-9f836948dd96",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-b607c01d-e9dc-45cd-b31f-b75d7e247e2c",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      },
      {
-      "from": "Card:card-9c7a5888-4cc2-4618-9d38-7f62df2abeda",
-      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "from": "Card:card-bb6392fd-062d-428e-9972-410a6063e2da",
+      "to": "IPAddress:ip-bot-f08ccc2a-40fc-414a-bfe8-9d5b7a545b8b",
       "relationship": "USED_IP"
      }
     ],
@@ -2752,11 +2752,11 @@
  "cases": {
   "cases": [
    {
-    "caseId": "c6e53983-941a-4c97-b21a-1c209e0bfdac",
+    "caseId": "be785dd1-35e7-40b9-809d-cedd673e5f61",
     "status": "CASE_STATUS_OPEN",
     "priority": "CASE_PRIORITY_HIGH",
-    "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
-    "cardMasked": "400000******5666",
+    "transactionId": "ed62fa07-2d37-4cac-b23e-8058651267c1",
+    "cardMasked": "400000******0792",
     "amount": {
      "amountMinor": "6000000",
      "currency": "NGN"
@@ -2764,8 +2764,8 @@
     "merchantName": "Example Electronics",
     "riskScore": 715,
     "action": "DECISION_ACTION_MANUAL_REVIEW",
-    "createdAt": "2026-12-26T09:50:58Z",
-    "slaDueAt": "2026-12-26T10:20:58Z",
+    "createdAt": "2026-12-26T11:07:23Z",
+    "slaDueAt": "2026-12-26T11:37:23Z",
     "version": "1"
    }
   ]
@@ -4212,11 +4212,18 @@
  "metrics": {
   "hours": {
    "view": "DASHBOARD_VIEW_FRAUD_STATISTICS",
-   "asOf": "2026-12-26T09:50:58Z",
+   "asOf": "2026-12-26T11:07:23Z",
    "fraudStatistics": {
     "buckets": [
      {
-      "bucketStart": "2026-12-26T09:00:00Z",
+      "bucketStart": "2026-12-26T11:00:00Z",
+      "market": "NG",
+      "channel": "CHANNEL_AGENT_POS",
+      "processed": "1",
+      "declined": "1"
+     },
+     {
+      "bucketStart": "2026-12-26T11:00:00Z",
       "market": "NG",
       "channel": "CHANNEL_BANK_TRANSFER",
       "processed": "4",
@@ -4225,34 +4232,27 @@
       "declined": "2"
      },
      {
-      "bucketStart": "2026-12-26T09:00:00Z",
-      "market": "NG",
-      "channel": "CHANNEL_USSD",
-      "processed": "1",
-      "declined": "1"
-     },
-     {
-      "bucketStart": "2026-12-26T09:00:00Z",
-      "market": "NG",
-      "channel": "CHANNEL_AGENT_POS",
-      "processed": "1",
-      "declined": "1"
-     },
-     {
-      "bucketStart": "2026-12-26T09:00:00Z",
+      "bucketStart": "2026-12-26T11:00:00Z",
       "market": "NG",
       "channel": "CHANNEL_ECOMMERCE",
       "processed": "4",
       "approved": "1",
       "manualReview": "1",
       "declined": "2"
+     },
+     {
+      "bucketStart": "2026-12-26T11:00:00Z",
+      "market": "NG",
+      "channel": "CHANNEL_USSD",
+      "processed": "1",
+      "declined": "1"
      }
     ]
    }
   },
   "ruleHits": {
    "view": "DASHBOARD_VIEW_RULE_EFFECTIVENESS",
-   "asOf": "2026-12-26T09:50:58Z",
+   "asOf": "2026-12-26T11:07:23Z",
    "ruleEffectiveness": {
     "rules": [
      {
@@ -4304,7 +4304,7 @@
   },
   "models": {
    "view": "DASHBOARD_VIEW_MODEL_PERFORMANCE",
-   "asOf": "2026-12-26T09:50:58Z",
+   "asOf": "2026-12-26T11:07:23Z",
    "modelPerformance": {
     "models": [
      {

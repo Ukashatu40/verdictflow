@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { VERDICT_WORDS, VERDICTS, type Verdict } from '../../words/verdicts';
 import { ticks } from './ticks';
+import { Tip } from './Tip';
 import styles from './VerdictColumns.module.css';
 
 export interface Column {
@@ -35,23 +36,14 @@ export function VerdictColumns({ columns, axis, unit = 'Payments' }: { columns: 
           {columns.map((c, i) => (
             <div key={c.id} className={styles.slot} data-active={i === active || undefined} onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)}>
               <div className={styles.stack} style={{ height: `${(100 * total(c)) / top}%` }}>
-                {VERDICTS.map((v) => c.counts[v] > 0 && <div key={v} style={{ flexGrow: c.counts[v], background: `var(--${v})` }} />)}
+                {VERDICTS.map((v) => c.counts[v] > 0 && <div key={v} style={{ flexGrow: c.counts[v], backgroundColor: `var(--${v})` }} />)}
               </div>
               {c.tick !== undefined && <span className={styles.tick}>{c.tick}</span>}
             </div>
           ))}
         </div>
         {shown && active !== null && (
-          <div className={styles.tip} style={active < columns.length / 2 ? { left: `calc(${(100 * (active + 1)) / columns.length}% + 0.5rem)` } : { right: `calc(${100 - (100 * active) / columns.length}% + 0.5rem)` }}>
-            <p>{shown.name}</p>
-            {used.toReversed().map((v) => (
-              <p key={v}>
-                <i style={{ background: `var(--${v})` }} />
-                {VERDICT_WORDS[v].done}
-                <strong>{shown.counts[v]}</strong>
-              </p>
-            ))}
-          </div>
+          <Tip at={(active + 0.5) / columns.length} title={shown.name} rows={used.toReversed().map((v) => ({ verdict: v, name: VERDICT_WORDS[v].done, value: shown.counts[v] }))} />
         )}
       </div>
       <details className={styles.table}>

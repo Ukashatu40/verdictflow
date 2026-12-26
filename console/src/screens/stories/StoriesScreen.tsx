@@ -26,8 +26,9 @@ export function StoriesScreen() {
 
   if (stories.isError) return <Failure error={stories.error} onRetry={() => void stories.refetch()} />;
   if (!stories.data) return <Loading what="the stories" />;
+  if (!storyId) return <Welcome stories={stories.data} />;
   return (
-    <div className={styles.screen} data-story={storyId ? '' : undefined}>
+    <div className={styles.screen}>
       <aside className={styles.side}>
         <div className={styles.language}>
           <Choice legend="Language of the stories" options={LANGUAGES} value={language} onChange={choose} />
@@ -45,9 +46,8 @@ export function StoriesScreen() {
         </nav>
       </aside>
       <div className={styles.stage}>
-        {!storyId && <Welcome />}
         {story && <Story key={story.id} story={story} />}
-        {storyId && !story && (
+        {!story && (
           <Message title="There is no such story">
             <Link to="/stories">See all stories</Link>
           </Message>
@@ -57,11 +57,24 @@ export function StoriesScreen() {
   );
 }
 
-function Welcome() {
+function Welcome({ stories }: { stories: readonly Scenario[] }) {
+  const { language, choose } = useLanguage();
   return (
     <div className={styles.welcome}>
       <h1>Would you let this payment through?</h1>
       <p>Each story is a payment in Nigeria. Some are honest, some are fraud. Choose one and play it: the engine decides in a few thousandths of a second, and you see why.</p>
+      <Choice legend="Language of the stories" options={LANGUAGES} value={language} onChange={choose} />
+      <ul className={styles.shelf} lang={language}>
+        {stories.map((s) => (
+          <li key={s.id}>
+            <h2>
+              <Link to={`/stories/${s.id}`}>{s.texts[language].title}</Link>
+            </h2>
+            <p>{s.texts[language].description}</p>
+            <Play size={15} fill="currentColor" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
       <Outcomes />
     </div>
   );

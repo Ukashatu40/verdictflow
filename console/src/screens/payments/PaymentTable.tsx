@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUp } from 'lucide-react';
 import { Link } from 'react-router';
 import type { Payment } from '../../api/types';
 import { VerdictBadge } from '../../ui/Badge';
+import { ChannelIcon } from '../../ui/ChannelIcon';
 import { ScoreBar } from '../../ui/ScoreBar';
 import { fromKobo } from '../../words/money';
 import { clock } from '../../words/time';
@@ -70,8 +71,11 @@ export function PaymentTable({ payments, now, sorting, short }: { payments: read
                 </Link>
               </td>
               <td className={styles.shop}>
-                {p.merchantName}
-                <span>{p.city}</span>
+                <div>
+                  <ChannelIcon channel={p.channel} />
+                  {p.merchantName}
+                  <span>{p.city}</span>
+                </div>
               </td>
               <td className={styles.type}>{channelWords(p.channel)}</td>
               <td className={styles.amount}>{fromKobo(p.amountMinor)}</td>

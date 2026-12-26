@@ -1,0 +1,115 @@
+.pulse {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.plot {
+  position: relative;
+  flex: 1;
+  min-height: 15rem;
+  margin: 0.4rem 0 0 2.4rem;
+}
+.line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--line);
+}
+.line:first-child {
+  border-color: var(--line-strong);
+}
+.line span {
+  position: absolute;
+  right: calc(100% + 0.65rem);
+  translate: 0 -50%;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  white-space: nowrap;
+}
+.beats {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.beat,
+.rest {
+  flex: 1;
+  min-width: 0;
+}
+.beat {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  cursor: pointer;
+}
+.rest {
+  background: radial-gradient(circle at 50% 100%, var(--line-strong) 1.5px, transparent 2px);
+}
+.beat span {
+  position: relative;
+  width: 3px;
+  background: linear-gradient(var(--mark-colour), color-mix(in srgb, var(--mark-colour) 22%, transparent));
+}
+.beat span::before {
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mark-colour);
+  translate: -50% 0;
+  content: '';
+}
+.beat[data-active] {
+  background: linear-gradient(transparent, var(--hover));
+}
+.beat[data-active] span::before {
+  box-shadow: 0 0 0 3px var(--panel), 0 0 0 4.5px var(--mark-colour);
+}
+.beat[data-newest] span {
+  transform-origin: bottom;
+  animation: rise 480ms cubic-bezier(0.2, 0, 0, 1);
+}
+.beat[data-newest] span::after {
+  position: absolute;
+  top: -3.5px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--mark-colour);
+  animation: spread 1.6s ease-out 2;
+  opacity: 0;
+  content: '';
+}
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes spread {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+.pulse figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.6rem 0 0 2.4rem;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+}
+@media (max-width: 40rem) {
+  .beats > :nth-last-child(n + 37) {
+    display: none;
+  }
+  .pulse figcaption :is(:first-child, :last-child) {
+    display: none;
+  }
+}

@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import type { Severity } from '../../api/types';
+import { Level } from '../Badge';
 import styles from './BarList.module.css';
 
 export interface Bar {
@@ -7,6 +9,7 @@ export interface Bar {
   /** Before the name, in the type of references. */
   code?: string;
   value: number;
+  level?: Severity | undefined;
   to?: string;
 }
 
@@ -21,8 +24,11 @@ export function BarList({ bars }: { bars: readonly Bar[] }) {
             {b.code && <span className="mono">{b.code}</span>}
             {b.to ? <Link to={b.to}>{b.name}</Link> : b.name}
           </span>
+          {b.level && <Level level={b.level} />}
           <span className={styles.value}>{b.value}</span>
-          <span className={styles.bar} style={{ width: `${(100 * b.value) / most}%` }} aria-hidden="true" />
+          <span className={styles.bar} aria-hidden="true">
+            <span style={{ width: `${(100 * b.value) / most}%` }} />
+          </span>
         </li>
       ))}
     </ol>

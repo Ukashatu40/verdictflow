@@ -14,8 +14,7 @@
   align-items: center;
   gap: 0.45rem;
 }
-.legend i,
-.tip i {
+.legend i {
   flex: none;
   width: 0.625rem;
   height: 0.625rem;
@@ -67,9 +66,10 @@
 .stack > div {
   min-height: 2px;
   flex-basis: 0;
+  background-image: linear-gradient(90deg, #0000 40%, #00000026);
 }
 .stack > div:last-child {
-  border-radius: 3px 3px 0 0;
+  border-radius: 4px 4px 0 0;
 }
 .tick {
   position: absolute;
@@ -77,33 +77,6 @@
   color: var(--ink-faint);
   font-size: var(--xs);
   white-space: nowrap;
-}
-.tip {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  min-width: 11rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--r-control);
-  background: var(--hover);
-  box-shadow: var(--float);
-  color: var(--ink-soft);
-  font-size: var(--s);
-  pointer-events: none;
-}
-.tip p {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.tip p:first-child {
-  margin-bottom: 0.25rem;
-  color: var(--ink);
-  font-weight: 600;
-}
-.tip strong {
-  margin-left: auto;
-  color: var(--ink);
 }
 .table summary {
   width: fit-content;

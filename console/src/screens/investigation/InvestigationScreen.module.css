@@ -1,16 +1,45 @@
-.columns {
+.facts {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 19rem;
-  align-items: start;
-  gap: var(--gap);
+  font-size: var(--s);
 }
-.rail {
-  display: grid;
-  gap: var(--gap);
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.42rem 0;
+}
+.facts > div + div {
+  border-top: 1px solid var(--line);
+}
+.facts dt {
+  color: var(--ink-faint);
+}
+.facts dd {
+  font-weight: 550;
+  text-align: right;
 }
 .case {
-  margin-bottom: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: var(--r-control);
+  background: var(--raised);
   color: var(--ink-soft);
+  font-size: var(--s);
+}
+.case p:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink);
+}
+.after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1.5rem 2.5rem;
+  margin-top: 1.75rem;
 }
 .course li {
   position: relative;
@@ -31,7 +60,7 @@
   content: '';
 }
 .course li[data-open]::before {
-  background: var(--panel);
+  background: var(--void);
 }
 .course li:not(:last-child)::after {
   position: absolute;
@@ -51,18 +80,24 @@
 }
 .record {
   display: grid;
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.9rem 2rem;
   font-size: var(--s);
 }
 .record dt {
   color: var(--ink-faint);
 }
-@media (max-width: 75rem) {
-  .columns {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 40rem) and (max-width: 78rem) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
   }
-  .rail {
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    align-items: start;
+  .facts > div:nth-child(2) {
+    border-top: 0;
+  }
+}
+@media (max-width: 60rem) {
+  .after {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

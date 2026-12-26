@@ -27,7 +27,7 @@
   color: var(--on-ice);
 }
 .main:hover {
-  background: #a4eaff;
+  background: var(--ice-hover);
 }
 .quiet {
   border-color: var(--control-line);
@@ -42,7 +42,7 @@
   color: #fff;
 }
 .danger:hover {
-  background: #e4396a;
+  background: var(--decline-hover);
 }
 @media (pointer: coarse) {
   .button {

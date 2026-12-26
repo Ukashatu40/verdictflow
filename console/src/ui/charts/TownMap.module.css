@@ -1,0 +1,90 @@
+.map {
+  display: grid;
+  gap: 0.75rem;
+}
+.field {
+  position: relative;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+.field svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.land {
+  fill: none;
+  stroke: var(--dot);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+}
+.halo {
+  fill: var(--mark);
+  opacity: 0.14;
+}
+.all {
+  fill: color-mix(in srgb, var(--mark) 55%, var(--panel));
+  stroke: var(--mark);
+  stroke-width: 0.18;
+}
+.declined {
+  fill: var(--decline);
+  stroke: var(--panel);
+  stroke-width: 0.18;
+}
+.town {
+  transition: opacity var(--quick);
+}
+.town[data-on] .halo {
+  opacity: 0.4;
+}
+.town[data-on] .all {
+  stroke: var(--ink);
+  stroke-width: 0.3;
+}
+.list :is(th, td) {
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--s);
+}
+.list thead :is(th, td) {
+  border: 0;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  font-weight: 400;
+}
+.list :is(td, thead th:not(:first-child)) {
+  width: 5.5rem;
+  text-align: right;
+}
+.list td {
+  font-weight: 600;
+}
+.list td[data-none] {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+.list tbody th {
+  font-weight: 500;
+}
+.list a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.list :is(a:hover, tr[data-on] a) {
+  color: var(--ice);
+}
+.list i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+}
+.list i[data-kind='all'] {
+  border: 1.5px solid var(--mark);
+  background: color-mix(in srgb, var(--mark) 55%, var(--panel));
+}
+.list i[data-kind='declined'] {
+  background: var(--decline);
+}
