@@ -21,6 +21,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
+import java.util.random.RandomGenerator;
 import java.util.stream.Stream;
 
 /**
@@ -39,7 +40,13 @@ public final class SampleScenarios {
     private static final LocalTime DAY = LocalTime.of(13, 0);
     private static final LocalTime NIGHT = LocalTime.of(2, 30);
 
-    private static final Map<String, String> SHOPS = Map.of("5411", "Example Groceries", "5732", "Example Electronics", "5999", "Example Gifts", "6010", "Example Agent", "6012", "Example Bank");
+    private static final Map<String, String> SHOPS = Map.of("5411", "Example Groceries", "5732", "Example Electronics", "5999", "Example Gifts", "6010", "Example Agent", "6012", "Example Bank",
+            "5912", "Example Pharmacy", "5541", "Example Fuel", "5812", "Example Kitchen", "5651", "Example Fashion", "5942", "Example Books");
+
+    /** What people buy every day: the kind of shop, and the smallest and largest amount in naira. The amounts are ASSUMED. */
+    private record Habit(String mcc, int from, int to) {}
+
+    private static final List<Habit> HABITS = List.of(new Habit("5411", 3_000, 32_000), new Habit("5912", 1_500, 18_000), new Habit("5541", 8_000, 35_000), new Habit("5812", 2_500, 16_000), new Habit("5651", 9_000, 38_000), new Habit("5942", 2_000, 14_000));
 
     private final Clock clock;
 
@@ -69,16 +76,46 @@ public final class SampleScenarios {
         }).toList();
     }
 
-    /** Moves the customer's clock so that the payment to decide happens at {@code hour} in Lagos. */
+    /** One payment as people make them all day: a known customer with their own phone, in the middle of the day. */
+    public Play everyday(RandomGenerator random) {
+        String card = id("card");
+        Instant now = clock.instant();
+        int kind = random.nextInt(10);
+        EnrichedTransaction.Builder tx;
+        if (kind < 6) {
+            Habit habit = HABITS.get(random.nextInt(HABITS.size()));
+            tx = online(card, "device-" + card, naira(random, habit.from, habit.to), habit.mcc, now);
+        } else if (kind < 8) {
+            tx = transfer(card, id("account"), naira(random, 2_000, 30_000), 1_200, false, Channel.CHANNEL_BANK_TRANSFER, now);
+        } else if (kind == 8) {
+            tx = transfer(card, id("account"), naira(random, 500, 10_000), 1_200, false, Channel.CHANNEL_USSD, now);
+        } else {
+            String agent = id("agent");
+            tx = payment(card, naira(random, 2_000, 20_000), "6010", now);
+            tx.getCoreBuilder().setChannel(Channel.CHANNEL_AGENT_POS).setEntryMode(EntryMode.ENTRY_MODE_CHIP).getAgentBuilder().setAgentId(agent);
+            tx.getCoreBuilder().getMerchantBuilder().setMerchantId(agent).setTerminalId("pos-" + agent);
+            tx.getTerminalBuilder().setMetersFromRegisteredPlace(3);
+        }
+        return at(DAY, new Play(Map.of(card, KNOWN), List.of(), tx.build()));
+    }
+
+    /** A whole number of hundreds, as most prices are. In kobo. */
+    private static long naira(RandomGenerator random, int from, int to) {
+        return random.nextInt(from / 100, to / 100 + 1) * 100L * NAIRA;
+    }
+
+    /** Moves the customer's clock so that the payment to decide happens at {@code hour} in Lagos, and the whole story to one town. */
     private static Play at(LocalTime hour, Play play) {
         Instant now = Instant.ofEpochSecond(play.payment().getCore().getReceivedAt().getSeconds());
         Duration shift = Duration.between(now, now.atZone(ZoneId.of("Africa/Lagos")).with(hour).toInstant());
-        return new Play(play.cards(), play.before().stream().map(tx -> moved(tx, shift)).toList(), moved(play.payment(), shift));
+        String town = Towns.any(ThreadLocalRandom.current());
+        return new Play(play.cards(), play.before().stream().map(tx -> moved(tx, shift, town)).toList(), moved(play.payment(), shift, town));
     }
 
-    private static EnrichedTransaction moved(EnrichedTransaction tx, Duration shift) {
+    private static EnrichedTransaction moved(EnrichedTransaction tx, Duration shift, String town) {
         EnrichedTransaction.Builder copy = tx.toBuilder();
         copy.getCoreBuilder().getTransactionTimeBuilder().setSeconds(tx.getCore().getReceivedAt().getSeconds() + shift.toSeconds());
+        copy.getCoreBuilder().getMerchantBuilder().setCity(town);
         return copy.build();
     }
 
@@ -208,7 +245,7 @@ public final class SampleScenarios {
         tx.getCoreBuilder().setTransactionId(UUID.randomUUID().toString()).setCardNumberHash(card).setMarket("NG").setCardBin("400000")
                 .setCardLast4(String.format("%04d", ThreadLocalRandom.current().nextInt(10_000))).setTransactionTime(time).setReceivedAt(time);
         tx.getCoreBuilder().getAmountBuilder().setAmountMinor(amountMinor).setCurrency("NGN");
-        tx.getCoreBuilder().getMerchantBuilder().setMerchantId("shop-" + mcc).setName(SHOPS.get(mcc)).setMcc(mcc).setCountry("NG").setCity("Lagos");
+        tx.getCoreBuilder().getMerchantBuilder().setMerchantId("shop-" + mcc).setName(SHOPS.get(mcc)).setMcc(mcc).setCountry("NG");
         tx.getBaseAmountBuilder().setAmountMinor(amountMinor).setCurrency("NGN");
         tx.getProfileBuilder().setCustomerHash("customer-" + card).setAccountHash("account-" + card).setHomeCountry("NG").setCardAgeDays(900).setAvgAmount90DMinor(USUAL).setStddevAmount90DMinor(USUAL / 2)
                 .addAllUsualHours(IntStream.range(0, 24).boxed().toList());

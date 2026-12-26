@@ -11,6 +11,9 @@ import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
+import java.util.stream.IntStream;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -28,7 +31,21 @@ class SampleScenariosTest {
         for (Scenario s : new SampleScenarios(Clock.fixed(now, ZoneOffset.UTC)).all(texts)) {
             var payment = s.play().get().payment().getCore();
             assertThat(Instant.ofEpochSecond(payment.getTransactionTime().getSeconds()).atZone(ZoneId.of("Africa/Lagos")).getHour()).as(s.id()).isEqualTo(s.id().equals("ussd-night") ? 2 : 13);
+            assertThat(Towns.names()).contains(payment.getMerchant().getCity());
             assertThat(payment.getReceivedAt().getSeconds()).as("the platform's own clock").isEqualTo(now.getEpochSecond());
         }
+    }
+
+    @Test
+    void everydayPaymentsDifferAndAreComplete() {
+        SampleScenarios samples = new SampleScenarios(Clock.systemUTC());
+        Random random = new Random(7);
+        var payments = IntStream.range(0, 400).mapToObj(i -> samples.everyday(random).payment().getCore()).toList();
+        assertThat(payments).allSatisfy(p -> {
+            assertThat(p.getMerchant().getName()).startsWith("Example ");
+            assertThat(p.getAmount().getAmountMinor()).isBetween(50_000L, 3_800_000L);
+        });
+        assertThat(payments.stream().map(p -> p.getMerchant().getCity()).distinct()).hasSizeGreaterThan(10);
+        assertThat(payments.stream().map(p -> p.getChannel()).distinct()).hasSize(4);
     }
 }

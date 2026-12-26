@@ -215,7 +215,8 @@ public class ConsoleApplication {
     /** The web server starts after this, so the first visitor meets a warm process. */
     @Bean
     PlayScenario playScenario(@Value("${platform.config-dir}") Path configs, Clock clock, History history, ComputeScore score, DecisionStore decisions, ReviewCases cases, DecisionFeed feed, @Value("${console.rehearsals}") int rehearsals) {
-        PlayScenario scenarios = new PlayScenario(new SampleScenarios(clock).all(TextFiles.stories(configs)), history, score, decisions, cases, feed);
+        SampleScenarios samples = new SampleScenarios(clock);
+        PlayScenario scenarios = new PlayScenario(samples.all(TextFiles.stories(configs)), samples::everyday, history, score, decisions, cases, feed);
         for (int i = 0; i < rehearsals; i++) {
             scenarios.rehearse();
         }
