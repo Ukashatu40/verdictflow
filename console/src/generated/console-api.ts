@@ -630,6 +630,13 @@ export interface components {
             manualReview?: string;
             /** Format: int64 */
             declined?: string;
+            /**
+             * Format: int64
+             * @description in the currency of the market
+             */
+            processedAmountMinor?: string;
+            /** Format: int64 */
+            declinedAmountMinor?: string;
         };
         FraudStatistics: {
             buckets?: components["schemas"]["StatsBucket"][];

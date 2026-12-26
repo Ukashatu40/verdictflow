@@ -74,6 +74,12 @@
   grid-column: span 4;
   margin-top: 0.75rem;
 }
+.look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+}
 .beat {
   display: flex;
   align-items: center;

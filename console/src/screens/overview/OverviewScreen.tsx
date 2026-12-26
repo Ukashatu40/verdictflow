@@ -1,4 +1,4 @@
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined, ChartSpline, Play } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useAccess } from '../../api/ApiProvider';
@@ -10,16 +10,19 @@ import { BarList } from '../../ui/charts/BarList';
 import { Donut } from '../../ui/charts/Donut';
 import { BEATS, Pulse } from '../../ui/charts/Pulse';
 import { Spark } from '../../ui/charts/Spark';
+import { POINTS, Trend, WINDOW } from '../../ui/charts/Trend';
 import { TownMap } from '../../ui/charts/TownMap';
+import { Choice } from '../../ui/Choice';
 import { Countdown } from '../../ui/Countdown';
 import { Failure, Loading, Message } from '../../ui/Message';
 import { PageHead } from '../../ui/PageHead';
 import { Panel } from '../../ui/Panel';
+import { useRemembered } from '../../ui/useRemembered';
 import { useNow } from '../../ui/useNow';
 import { fromKobo, number, shortFromKobo } from '../../words/money';
 import { PaymentTable } from '../payments/PaymentTable';
 import { useFeed } from '../payments/useFeed';
-import { averageRisk, byHour, byTown, declinedValue, inGroups, sum, totals, wholeValue } from '../stats';
+import { averageRisk, byHour, byTown, declinedValue, inGroups, shares, sum, totals, wholeValue } from '../stats';
 import { useTitle } from '../useTitle';
 import styles from './OverviewScreen.module.css';
 
@@ -27,11 +30,17 @@ const LATEST = 9;
 const TOP = 6;
 const GROUPS = 16;
 
+const LOOKS = [
+  { id: 'payments' as const, name: 'Payments', icon: <ChartNoAxesCombined size={14} aria-hidden="true" /> },
+  { id: 'trend' as const, name: 'Trend', icon: <ChartSpline size={14} aria-hidden="true" /> },
+];
+
 export function OverviewScreen() {
   const { api } = useAccess();
   const live = api.kind === 'live';
   const { recent, connected } = useFeed(false);
   const now = useNow(5_000);
+  const [look, setLook] = useRemembered('pulse', ['payments', 'trend'], 'payments');
   useTitle('');
   const payments = recent.data ?? [];
   const nothing = recent.isError ? <Failure error={recent.error} onRetry={() => void recent.refetch()} /> : recent.isPending ? <Loading what="the payments" /> : payments.length === 0 ? <Message title="No payments yet">The first one arrives in a few seconds.</Message> : null;
@@ -52,8 +61,18 @@ export function OverviewScreen() {
 
       <Figures payments={payments} now={now} />
 
-      <Panel className={styles.pulse} title="Risk pulse" note={live ? `The latest ${Math.min(payments.length, BEATS)} payments as they are decided` : 'Recorded payments. New ones arrive when the server is awake'} action={live && <Beat connected={connected} />}>
-        {nothing ?? <Pulse payments={payments} live={live} />}
+      <Panel
+        className={styles.pulse}
+        title="Risk pulse"
+        note={live ? `The latest ${Math.min(payments.length, BEATS)} payments as they are decided` : 'Recorded payments. New ones arrive when the server is awake'}
+        action={
+          <div className={styles.look}>
+            {live && <Beat connected={connected} />}
+            <Choice legend="Kind of chart" options={LOOKS} value={look} onChange={setLook} />
+          </div>
+        }
+      >
+        {nothing ?? (look === 'trend' ? <Trend points={shares(payments, WINDOW, POINTS)} live={live} /> : <Pulse payments={payments} live={live} />)}
       </Panel>
       <Decisions />
 
@@ -89,7 +108,7 @@ function More({ to, children }: { to: string; children: string }) {
   );
 }
 
-/** One instrument with five readings. Two count the whole day, two the latest payments, and each says which. */
+/** One instrument with five readings. Three count the whole day, one the latest payments, and each says which. */
 function Figures({ payments, now }: { payments: readonly Payment[]; now: number }) {
   const hours = useHours();
   const cases = useCases();
@@ -103,7 +122,7 @@ function Figures({ payments, now }: { payments: readonly Payment[]; now: number 
     <section className={styles.figures} aria-label="Key figures" aria-busy={hours.isPending || cases.isPending}>
       <Figure name="Payments decided" value={hours.data ? number(all) : '–'} note="in 24 hours" spark={<Spark values={columns.map((c) => sum(c.counts))} colour="var(--mark)" />} />
       <Figure name="Declined" value={hours.data ? number(day.decline) : '–'} note={all > 0 ? `${((100 * day.decline) / all).toFixed(1)}% in 24 hours` : 'in 24 hours'} spark={<Spark values={columns.map((c) => c.counts.decline)} colour="var(--decline)" />} />
-      <Figure name="Value declined" value={known ? shortFromKobo(declinedValue(payments)) : '–'} note={known ? `of ${shortFromKobo(wholeValue(payments))} in the latest ${payments.length}` : ''} spark={<Spark values={inGroups(payments, GROUPS, declinedValue)} colour="var(--decline)" />} />
+      <Figure name="Value declined" value={hours.data ? shortFromKobo(declinedValue(hours.data)) : '–'} note={hours.data ? `of ${shortFromKobo(wholeValue(hours.data))} in 24 hours` : ''} spark={<Spark values={columns.map((c) => declinedValue((hours.data ?? []).filter((h) => Date.parse(h.hour) === Number(c.id))))} colour="var(--decline)" />} />
       <Figure name="Average risk" value={known ? averageRisk(payments).toFixed(0) : '–'} note={`points in the latest ${payments.length}`} spark={<Spark values={inGroups(payments, GROUPS, averageRisk)} colour="var(--mark)" />} />
       <Figure name="Open cases" value={cases.data ? number(waiting.length) : '–'} note={cases.data ? late > 0 ? <strong className={styles.late}>{late} past the time limit</strong> : 'none past the time limit' : ''} spark={<More to="/cases">Queue</More>} />
     </section>

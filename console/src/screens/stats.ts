@@ -1,5 +1,6 @@
 import type { Channel, HourCount, Payment } from '../api/types';
 import { FULL } from '../ui/scale';
+import type { Mix } from '../ui/charts/Trend';
 import type { Town } from '../ui/charts/TownMap';
 import type { Column } from '../ui/charts/VerdictColumns';
 import { verdictOf, type Verdict } from '../words/verdicts';
@@ -66,5 +67,27 @@ export function inGroups(payments: readonly Payment[], groups: number, value: (g
 
 export const averageRisk = (payments: readonly Payment[]) => (payments.length === 0 ? 0 : payments.reduce((n, p) => n + p.riskScore, 0) / payments.length);
 /** In kobo. */
-export const declinedValue = (payments: readonly Payment[]) => payments.reduce((n, p) => n + (verdictOf(p.action) === 'decline' ? Number(p.amountMinor) : 0), 0);
-export const wholeValue = (payments: readonly Payment[]) => payments.reduce((n, p) => n + Number(p.amountMinor), 0);
+export const wholeValue = (hours: readonly HourCount[]) => hours.reduce((n, h) => n + h.value, 0);
+export const declinedValue = (hours: readonly HourCount[]) => hours.reduce((n, h) => n + h.declinedValue, 0);
+
+const FEWEST = 5;
+
+/**
+ * For each of the newest payments, the shares of the verdicts among the {@code window} payments up to it. Oldest first. The newest
+ * counts most and the weight falls evenly to nothing, so a payment fades out instead of dropping out: an attack jumps up at once
+ * and glides down.
+ */
+export function shares(payments: readonly Payment[], window: number, points: number): Mix[] {
+  const verdicts = payments.map((p) => verdictOf(p.action));
+  return payments
+    .slice(0, points)
+    .flatMap((p, i) => {
+      const group = verdicts.slice(i, i + window);
+      if (group.length < FEWEST) return [];
+      const weight = (age: number) => window - age;
+      const all = group.reduce((n, _, age) => n + weight(age), 0);
+      const share = (v: Verdict) => (100 * group.reduce((n, g, age) => n + (g === v ? weight(age) : 0), 0)) / all;
+      return [{ id: p.transactionId, time: p.decidedAt, shares: { approve: share('approve'), 'extra-check': share('extra-check'), review: share('review'), decline: share('decline') } }];
+    })
+    .toReversed();
+}

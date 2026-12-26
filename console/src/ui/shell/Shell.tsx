@@ -1,36 +1,14 @@
 import { Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useCases } from '../../api/queries';
+import { useRemembered } from '../useRemembered';
 import { ConnectionState } from './ConnectionState';
 import { EngineCard } from './EngineCard';
 import { PLACES } from './nav';
 import { PaymentSearch } from './PaymentSearch';
 import { ThemeButton } from './ThemeButton';
 import styles from './Shell.module.css';
-
-const KEY = 'rail';
-
-function useNarrowRail(): [boolean, () => void] {
-  const [narrow, setNarrow] = useState(() => {
-    try {
-      return localStorage.getItem(KEY) === 'narrow';
-    } catch {
-      return false; // storage is blocked
-    }
-  });
-  return [
-    narrow,
-    () => {
-      setNarrow(!narrow);
-      try {
-        localStorage.setItem(KEY, narrow ? 'wide' : 'narrow');
-      } catch {
-        // the choice lasts until the page is closed
-      }
-    },
-  ];
-}
 
 /**
  * A new screen starts at the top. Choosing another case or rule beside a list does not move the list, except on a small
@@ -48,7 +26,8 @@ function useStartAtTop() {
 }
 
 export function Shell() {
-  const [narrow, toggle] = useNarrowRail();
+  const [rail, setRail] = useRemembered('rail', ['wide', 'narrow'], 'wide');
+  const narrow = rail === 'narrow';
   const main = useRef<HTMLElement>(null);
   const drawer = useRef<HTMLDialogElement>(null);
   const { pathname } = useLocation();
@@ -63,7 +42,7 @@ export function Shell() {
         <Brand />
         <Places />
         <EngineCard />
-        <button type="button" className={styles.fold} onClick={toggle} aria-label={narrow ? 'Widen the menu' : 'Narrow the menu'}>
+        <button type="button" className={styles.fold} onClick={() => setRail(narrow ? 'wide' : 'narrow')} aria-label={narrow ? 'Widen the menu' : 'Narrow the menu'}>
           {narrow ? <PanelLeftOpen size={17} aria-hidden="true" /> : <PanelLeftClose size={17} aria-hidden="true" />}
           <span>Narrow the menu</span>
         </button>

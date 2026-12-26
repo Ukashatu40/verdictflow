@@ -173,6 +173,11 @@ class ConsoleApiTest {
         for (String view : List.of("FRAUD_STATISTICS", "RULE_EFFECTIVENESS", "MODEL_PERFORMANCE", "CASE_BACKLOG")) {
             get("/api/v1/dashboard/metrics?view=DASHBOARD_VIEW_" + view, "/dashboard/metrics", 200);
         }
+        play("card-testing");
+        JsonNode buckets = get("/api/v1/dashboard/metrics?view=DASHBOARD_VIEW_FRAUD_STATISTICS", "/dashboard/metrics", 200).get("fraudStatistics").get("buckets");
+        long all = buckets.valueStream().mapToLong(b -> b.path("processedAmountMinor").asLong(0)).sum();
+        long declined = buckets.valueStream().mapToLong(b -> b.path("declinedAmountMinor").asLong(0)).sum();
+        assertThat(declined).isPositive().isLessThan(all);
     }
 
     @Test

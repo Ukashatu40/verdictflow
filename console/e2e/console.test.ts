@@ -159,6 +159,20 @@ test('the payments get new ones, are filtered, sorted and opened', async ({ page
   await decision(page, 'Declined');
 });
 
+test('the risk pulse as a trend, one verdict switched off, and the choice is remembered', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Trend' }).check();
+  const approved = page.getByRole('list', { name: 'Lines of the chart' }).getByRole('button', { name: 'Approved' });
+  await expect(approved).toHaveAttribute('aria-pressed', 'true');
+  await approved.click();
+  await expect(approved).toHaveAttribute('aria-pressed', 'false');
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  expect(await noSideways(page)).toBe(true);
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Trend' })).toBeChecked();
+});
+
 test('light or dark, and the choice is remembered', async ({ page }) => {
   await page.goto('/');
   const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);

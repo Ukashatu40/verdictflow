@@ -710,6 +710,8 @@ components:
         stepUp: {type: string, format: int64}
         manualReview: {type: string, format: int64}
         declined: {type: string, format: int64}
+        processedAmountMinor: {type: string, format: int64, description: in the currency of the market}
+        declinedAmountMinor: {type: string, format: int64}
       x-proto-message: fraud.services.v1.StatsBucket
     SuspiciousRelationship:
       type: object

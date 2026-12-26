@@ -68,12 +68,13 @@ public final class Metrics {
         for (Decided d : day) {
             Slot slot = new Slot(d.decision().getDecidedAt().getSeconds() / 3600, d.tx().getCore().getChannel());
             StatsBucket.Builder b = buckets.computeIfAbsent(slot, s -> StatsBucket.newBuilder().setBucketStart(Timestamp.newBuilder().setSeconds(s.hour * 3600)).setChannel(s.channel).setMarket(d.tx().getCore().getMarket()));
-            b.setProcessed(b.getProcessed() + 1);
+            long amount = d.tx().getCore().getAmount().getAmountMinor();
+            b.setProcessed(b.getProcessed() + 1).setProcessedAmountMinor(b.getProcessedAmountMinor() + amount);
             switch (d.decision().getAction()) {
                 case DECISION_ACTION_AUTO_APPROVE -> b.setApproved(b.getApproved() + 1);
                 case DECISION_ACTION_STEP_UP_AUTH -> b.setStepUp(b.getStepUp() + 1);
                 case DECISION_ACTION_MANUAL_REVIEW -> b.setManualReview(b.getManualReview() + 1);
-                case DECISION_ACTION_AUTO_DECLINE -> b.setDeclined(b.getDeclined() + 1);
+                case DECISION_ACTION_AUTO_DECLINE -> b.setDeclined(b.getDeclined() + 1).setDeclinedAmountMinor(b.getDeclinedAmountMinor() + amount);
                 default -> { }
             }
         }

@@ -89,6 +89,9 @@ export interface HourCount {
   extraCheck: number;
   review: number;
   declined: number;
+  /** In kobo. */
+  value: number;
+  declinedValue: number;
 }
 
 export interface RuleHits {

@@ -56,6 +56,8 @@ export const toHours = (m: Schemas['GetDashboardMetricsResponse']): HourCount[] 
     extraCheck: count(b.stepUp),
     review: count(b.manualReview),
     declined: count(b.declined),
+    value: count(b.processedAmountMinor),
+    declinedValue: count(b.declinedAmountMinor),
   }));
 
 export const toRuleHits = (m: Schemas['GetDashboardMetricsResponse']): RuleHits[] =>

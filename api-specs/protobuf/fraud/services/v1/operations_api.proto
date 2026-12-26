@@ -198,6 +198,8 @@ message StatsBucket {
   int64 step_up = 6;
   int64 manual_review = 7;
   int64 declined = 8;
+  int64 processed_amount_minor = 9; // in the currency of the market
+  int64 declined_amount_minor = 10;
 }
 
 message FraudStatistics {
