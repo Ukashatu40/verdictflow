@@ -12,6 +12,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 import yaml
@@ -31,11 +33,23 @@ def run(*args, stdin=None):
     return r.returncode, r.stdout, r.stderr
 
 
+def download(url, attempts=6):
+    """The other side is sometimes too busy to answer (503). That says nothing about our files, so it is asked again, for about a minute."""
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return r.read()
+        except (urllib.error.URLError, TimeoutError) as e:
+            wrong_address = isinstance(e, urllib.error.HTTPError) and e.code < 500 and e.code != 429
+            if wrong_address or attempt == attempts - 1:
+                raise
+            time.sleep(2 ** attempt)
+
+
 def chaos_schemas(d, folder):
     """JSON schemas of the Chaos Mesh kinds, from the CRDs of the pinned version, strict like the catalog."""
     version = d.pipeline["tools"]["chaos"].split()[-1]
-    with urllib.request.urlopen(CHAOS_CRDS.format(version=version), timeout=30) as r:
-        crds = [x for x in yaml.safe_load_all(r.read()) if x and x.get("kind") == "CustomResourceDefinition"]
+    crds = [x for x in yaml.safe_load_all(download(CHAOS_CRDS.format(version=version))) if x and x.get("kind") == "CustomResourceDefinition"]
 
     def strict(node):
         if isinstance(node, dict):
