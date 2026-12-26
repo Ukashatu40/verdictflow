@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { VERDICT_WORDS, VERDICTS, type Verdict } from '../../words/verdicts';
+import { DataTable } from './DataTable';
 import { ticks } from './ticks';
 import { Tip } from './Tip';
 import styles from './VerdictColumns.module.css';
@@ -46,35 +47,7 @@ export function VerdictColumns({ columns, axis, unit = 'Payments' }: { columns: 
           <Tip at={(active + 0.5) / columns.length} title={shown.name} rows={used.toReversed().map((v) => ({ verdict: v, name: VERDICT_WORDS[v].done, value: shown.counts[v] }))} />
         )}
       </div>
-      <details className={styles.table}>
-        <summary>Show as a table</summary>
-        <div>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">{axis}</th>
-                {used.map((v) => (
-                  <th key={v} scope="col">
-                    {VERDICT_WORDS[v].done}
-                  </th>
-                ))}
-                <th scope="col">{unit}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {columns.filter(total).map((c) => (
-                <tr key={c.id}>
-                  <th scope="row">{c.name}</th>
-                  {used.map((v) => (
-                    <td key={v}>{c.counts[v]}</td>
-                  ))}
-                  <td>{total(c)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+      <DataTable head={[axis, ...used.map((v) => VERDICT_WORDS[v].done), unit]} rows={columns.filter(total).map((c) => ({ id: c.id, cells: [c.name, ...used.map((v) => c.counts[v]), total(c)] }))} />
     </figure>
   );
 }

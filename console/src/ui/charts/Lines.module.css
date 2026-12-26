@@ -1,4 +1,4 @@
-.trend {
+.lines {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -48,9 +48,23 @@
   position: relative;
   flex: 1;
   min-height: 14.5rem;
-  margin: 1.1rem 3.2rem 0 2.6rem;
+  margin: 1.1rem 0.75rem 0 2.6rem;
   touch-action: pan-y;
   cursor: crosshair;
+}
+.plot[data-ends] {
+  margin-right: 3.2rem;
+}
+.plot[data-ticks] {
+  margin-bottom: 1.9rem;
+}
+.tick {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  translate: -50% 0;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  white-space: nowrap;
 }
 .line {
   position: absolute;
@@ -122,7 +136,7 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.trend figcaption {
+.lines figcaption {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -136,11 +150,11 @@
   }
 }
 @media (max-width: 40rem) {
-  .plot,
-  .trend figcaption {
+  .plot[data-ends],
+  .lines figcaption {
     margin-right: 2.6rem;
   }
-  .trend figcaption :is(:first-child, :last-child) {
+  .lines figcaption :is(:first-child, :last-child) {
     display: none;
   }
 }

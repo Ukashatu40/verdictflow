@@ -1,5 +1,6 @@
 import type { Channel, HourCount, Payment } from '../api/types';
 import { FULL } from '../ui/scale';
+import type { Point } from '../ui/charts/Lines';
 import type { Mix } from '../ui/charts/Trend';
 import type { Town } from '../ui/charts/TownMap';
 import type { Column } from '../ui/charts/VerdictColumns';
@@ -33,6 +34,19 @@ export function byHour(hours: readonly HourCount[], now: number): Column[] {
 
 export function byChannel(hours: readonly HourCount[]): { channel: Channel; counts: Counts }[] {
   return [...new Set(hours.map((h) => h.channel))].map((channel) => ({ channel, counts: totals(hours.filter((h) => h.channel === channel)) })).toSorted((a, b) => sum(b.counts) - sum(a.counts));
+}
+
+/** The same columns as lines, one for each verdict. */
+export const asPoints = (columns: readonly Column[]): Point[] => columns.map((c) => ({ id: c.id, name: c.name, tick: c.tick, values: c.counts }));
+
+/** The payments of each type, hour by hour. */
+export function typesByHour(hours: readonly HourCount[], now: number): Point[] {
+  return byHour(hours, now).map((c) => ({
+    id: c.id,
+    name: c.name,
+    tick: c.tick,
+    values: Object.fromEntries(byChannel(hours.filter((h) => Date.parse(h.hour) === Number(c.id))).map(({ channel, counts }) => [channel, sum(counts)])),
+  }));
 }
 
 const BIN = 50;

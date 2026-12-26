@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { number } from '../../words/money';
 import styles from './AreaLine.module.css';
+import { DataTable } from './DataTable';
 import { ticks } from './ticks';
 import { Tip } from './Tip';
 
@@ -70,31 +71,7 @@ export function AreaLine({ moments, value, part }: { moments: readonly Moment[];
           />
         )}
       </div>
-      <details className={styles.table}>
-        <summary>Show as a table</summary>
-        <div>
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Hour</th>
-                <th scope="col">{value}</th>
-                <th scope="col">{part}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {moments
-                .filter((m) => m.value > 0)
-                .map((m) => (
-                  <tr key={m.id}>
-                    <th scope="row">{m.name}</th>
-                    <td>{number(m.value)}</td>
-                    <td>{number(m.part)}</td>
-                  </tr>
-                ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
+      <DataTable head={['Hour', value, part]} rows={moments.filter((m) => m.value > 0).map((m) => ({ id: m.id, cells: [m.name, number(m.value), number(m.part)] }))} />
     </figure>
   );
 }

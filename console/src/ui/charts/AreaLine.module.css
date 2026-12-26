@@ -4,9 +4,6 @@
 .legend {
   composes: legend from './VerdictColumns.module.css';
 }
-.table {
-  composes: table from './VerdictColumns.module.css';
-}
 .line {
   composes: line from './VerdictColumns.module.css';
 }

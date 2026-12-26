@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { HourCount, Payment } from '../api/types';
 import { ticks } from '../ui/charts/ticks';
-import { averageRisk, byChannel, byHour, byScore, byTown, declinedValue, inGroups, shares, sum, totals, wholeValue } from './stats';
+import { asPoints, averageRisk, byChannel, byHour, byScore, byTown, declinedValue, inGroups, shares, sum, totals, typesByHour, wholeValue } from './stats';
 
 const NOW = Date.parse('2026-12-26T12:34:00Z');
 const hour = (iso: string, channel: HourCount['channel'], approved: number, declined = 0): HourCount => ({ hour: iso, channel, approved, extraCheck: 0, review: 0, declined, value: 100 * (approved + declined), declinedValue: 100 * declined });
@@ -26,6 +26,14 @@ test('towns by payments, and groups from old to new', () => {
   expect(byTown(newestFirst)).toEqual([{ name: 'Kano', payments: 3, declined: 1 }, { name: 'Jos', payments: 1, declined: 0 }]);
   expect(inGroups(newestFirst, 2, averageRisk)).toEqual([1, 502]);
   expect(inGroups([], 2, averageRisk)).toEqual([]);
+});
+
+test('the same day as lines: one for each verdict, or one for each type', () => {
+  const columns = byHour(HOURS, NOW);
+  expect(asPoints(columns).map((p) => p.values)).toEqual(columns.map((c) => c.counts));
+  const types = typesByHour(HOURS, NOW);
+  expect(types.map((p) => p.id)).toEqual(columns.map((c) => c.id));
+  expect(types.map((p) => Object.values(p.values).reduce((a, b) => a + b, 0))).toEqual(columns.map((c) => sum(c.counts)));
 });
 
 test('the value of a day', () => {

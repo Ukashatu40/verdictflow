@@ -173,6 +173,20 @@ test('the risk pulse as a trend, one verdict switched off, and the choice is rem
   await expect(page.getByRole('radio', { name: 'Trend' })).toBeChecked();
 });
 
+test('analytics as bars or as a trend, with the numbers in a table both ways', async ({ page }) => {
+  await page.goto('/#/analytics');
+  await page.getByRole('radio', { name: 'Trend' }).check();
+  await expect(page.getByRole('list', { name: 'Lines of the chart' })).toHaveCount(3);
+  await page.getByRole('region', { name: 'By type of payment' }).getByRole('button', { name: 'Bank transfer' }).click();
+  await page.getByRole('region', { name: 'By type of payment' }).getByText('Show as a table').click();
+  await expect(page.getByRole('columnheader', { name: 'USSD transfer' })).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  expect(await noSideways(page)).toBe(true);
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Trend' })).toBeChecked();
+});
+
 test('light or dark, and the choice is remembered', async ({ page }) => {
   await page.goto('/');
   const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);

@@ -4,6 +4,8 @@ import styles from './Tip.module.css';
 
 interface Row {
   verdict?: Verdict;
+  /** Instead of a verdict. */
+  colour?: string;
   name: string;
   value: ReactNode;
 }
@@ -15,7 +17,7 @@ export function Tip({ at, title, rows }: { at: number; title: string; rows: read
       <p className={styles.title}>{title}</p>
       {rows.map((r) => (
         <p key={r.name}>
-          {r.verdict && <i style={{ background: `var(--${r.verdict})` }} />}
+          {(r.verdict ?? r.colour) && <i style={{ background: r.colour ?? `var(--${r.verdict})` }} />}
           {r.name}
           <strong>{r.value}</strong>
         </p>

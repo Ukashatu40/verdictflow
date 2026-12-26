@@ -59,6 +59,12 @@
     --models: #2cb3a4;
     --graph: #b0438c;
 
+    /* types of payment, one line each. They cross, so every pair was checked for colour blindness, and none looks like a verdict. */
+    --type-1: #3564d4;
+    --type-2: #16afa4;
+    --type-3: #a085f3;
+    --type-4: #9a4790;
+
     --float: 0 0 0 1px var(--line-strong), 0 24px 60px -12px #000c;
   }
 
@@ -109,6 +115,11 @@
     --rules: #4059dc;
     --models: #0da08a;
     --graph: #96206f;
+
+    --type-1: #1f46c0;
+    --type-2: #1b9d98;
+    --type-3: #8674de;
+    --type-4: #85346f;
 
     --float: 0 0 0 1px var(--line-strong), 0 20px 44px -16px #0b162659;
   }

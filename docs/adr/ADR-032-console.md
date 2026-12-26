@@ -16,7 +16,7 @@ The console must cost nothing, open at once although the free server sleeps, and
 5. **The font is Inter**, with Geist Mono for references. Of about 70 open fonts tested, 9 have the Hausa letters (ɓ ɗ ƙ ƴ) and ₦. Inter also has figures of equal width, which columns of amounts need.
 6. **Dark, with a light theme behind a button.** The console is a screen for watching, so it opens dark. The light theme is for bright rooms and has its own colours, not inverted ones. Every colour is a token with a value for each theme, and the browser tests check the contrast of every screen in both. *(Changed: at first there was only the dark theme.)*
 7. **The map of the services is drawn from the configuration files** and shows no health, because nothing in the demo measures the services.
-8. **The page may load its own files and call the API, nothing else** (content security policy). No analytics, no cookies. The language, the theme, the kind of the risk pulse and the width of the menu stay in the browser.
+8. **The page may load its own files and call the API, nothing else** (content security policy). No analytics, no cookies. The language, the theme, the kind of the charts and the width of the menu stay in the browser.
 9. **The map of Nigeria is a file of dots**, made once from the outlines of Natural Earth (public domain). No map service is asked, so nobody learns who looks at the console.
 
 ## Rejected

@@ -78,30 +78,3 @@
   font-size: var(--xs);
   white-space: nowrap;
 }
-.table summary {
-  width: fit-content;
-  color: var(--ink-faint);
-  font-size: var(--s);
-  cursor: pointer;
-}
-.table summary:hover {
-  color: var(--ink);
-}
-.table > div {
-  max-height: 18rem;
-  margin-top: 0.5rem;
-  overflow: auto;
-}
-.table :is(th, td) {
-  padding: 0.35rem 0.75rem 0.35rem 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink-soft);
-  font-size: var(--s);
-  font-weight: 400;
-}
-.table thead th {
-  color: var(--ink-faint);
-}
-.table :is(td, thead th:not(:first-child)) {
-  text-align: right;
-}

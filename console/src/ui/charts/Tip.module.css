@@ -29,6 +29,7 @@
   border-radius: 50%;
 }
 .tip strong {
+  white-space: nowrap;
   margin-left: auto;
   padding-left: 1rem;
   color: var(--ink);
