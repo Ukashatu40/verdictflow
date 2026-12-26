@@ -1,0 +1,159 @@
+.table {
+  font-size: var(--s);
+}
+.table :is(th, td) {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+/* Only where the table is a table: on a narrow screen the row has the padding. */
+@media (width > 48rem) {
+  .table :is(th, td):first-child {
+    padding-left: var(--pad);
+  }
+  .table :is(th, td):last-child,
+  .table[data-short] .verdict {
+    padding-right: var(--pad);
+  }
+  .table .risk {
+    padding-left: 1.25rem;
+  }
+}
+.table thead th {
+  padding-block: 0.5rem;
+  background: var(--raised);
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+  cursor: pointer;
+}
+.table thead :is(button:hover, [aria-sort] button) {
+  color: var(--ink);
+}
+.table tbody tr {
+  position: relative;
+  transition: background var(--quick);
+}
+.table tbody tr:hover {
+  background: var(--raised);
+}
+.table tbody tr[data-fresh] {
+  animation: arrive 2.4s ease-out;
+}
+@keyframes arrive {
+  from {
+    background: var(--ice-deep);
+  }
+}
+/* The whole row leads to the payment. */
+.reference a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.reference a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.table tbody tr:hover .reference a {
+  color: var(--ice);
+}
+.time {
+  width: 1%;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.shop span {
+  display: block;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+}
+.type,
+.why {
+  color: var(--ink-soft);
+}
+.table .amount {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.table thead .amount {
+  font-weight: 500;
+}
+.risk {
+  width: 1%;
+}
+.verdict {
+  width: 1%;
+}
+.why {
+  min-width: 9rem;
+}
+.table[data-short] :is(.why, .type) {
+  display: none;
+}
+@media (max-width: 75rem) {
+  .type {
+    display: none;
+  }
+}
+/* On a narrow screen a row becomes two lines. The header has nothing left to say, but stays for screen readers. */
+@media (max-width: 48rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.3rem 1rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .table tbody td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+  .table :is(.type, .why, .time) {
+    display: none;
+  }
+  .shop {
+    order: 1;
+    font-weight: 550;
+  }
+  .amount {
+    order: 2;
+  }
+  .risk {
+    order: 3;
+  }
+  .verdict {
+    order: 4;
+    text-align: right;
+  }
+  .reference {
+    position: absolute;
+    inset: 0;
+  }
+  .reference a {
+    display: block;
+    height: 100%;
+    font-size: 0;
+  }
+}

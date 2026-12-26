@@ -1,18 +1,47 @@
 .message {
   display: grid;
   justify-items: start;
-  gap: 0.75rem;
-  max-width: var(--measure);
-  padding: 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  gap: 0.6rem;
+  padding: 1.75rem var(--pad);
+  color: var(--ink-soft);
+}
+.message[role='alert'] {
+  margin: 0.75rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--decline) 55%, transparent);
+  border-radius: var(--r-panel);
+  background: var(--decline-wash);
 }
 .title {
-  font-weight: 700;
-  font-size: var(--large);
+  color: var(--ink);
+  font-weight: 600;
+}
+.message p {
+  max-width: var(--measure);
 }
 .loading {
-  min-height: 12rem;
-  color: var(--ink-soft);
+  display: grid;
+  gap: 0.75rem;
+  padding: var(--pad);
+  color: var(--ink-faint);
+}
+.bar {
+  height: 0.75rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--raised) 30%, var(--hover) 50%, var(--raised) 70%) 0 0 / 300% 100%;
+  animation: sweep 1.6s linear infinite;
+}
+.bar:nth-child(3) {
+  width: 78%;
+}
+.bar:nth-child(4) {
+  width: 56%;
+}
+@keyframes sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }

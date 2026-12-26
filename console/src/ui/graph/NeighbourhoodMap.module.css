@@ -1,0 +1,100 @@
+.map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: var(--gap);
+}
+.drawing {
+  width: 100%;
+  max-height: 26rem;
+}
+.drawing line {
+  stroke: #4a607e;
+  stroke-width: 1.5;
+}
+.drawing line[data-own] {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.node {
+  color: var(--ink-soft);
+  cursor: pointer;
+  outline: none;
+}
+.disc {
+  fill: var(--raised);
+  stroke: #5b6f8e;
+  stroke-width: 1.5;
+  transition: fill var(--quick);
+}
+.node:hover .disc {
+  fill: var(--hover);
+}
+.node[data-own] {
+  color: var(--void);
+}
+.node[data-own] .disc {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.node text {
+  fill: var(--ink-soft);
+  stroke: var(--panel);
+  stroke-width: 5;
+  paint-order: stroke;
+  font-size: 12px;
+  text-anchor: middle;
+}
+.alarm {
+  fill: none;
+  stroke: var(--decline-ink);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.node:focus-visible .disc,
+.node[aria-pressed='true'] .disc {
+  stroke: var(--ice);
+  stroke-width: 3.5;
+}
+.drawing[data-chosen] :is(.node, line):not([data-near]) {
+  opacity: 0.28;
+}
+.side {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  color: var(--ink-soft);
+  font-size: var(--s);
+}
+.side h3 {
+  color: var(--ink);
+}
+.side ul {
+  display: grid;
+  gap: 0.35rem;
+}
+.key li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.key i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1.5px solid #5b6f8e;
+  border-radius: 50%;
+}
+.key i[data-own] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.key i[data-label] {
+  border: 2px dashed var(--decline-ink);
+}
+@media (max-width: 48rem) {
+  .body {
+    scale: 1.4;
+  }
+  .map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

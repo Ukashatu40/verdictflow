@@ -6,7 +6,7 @@ export type Verdict = 'approve' | 'extra-check' | 'review' | 'decline';
 export const VERDICTS: readonly Verdict[] = ['approve', 'extra-check', 'review', 'decline'];
 
 interface Words {
-  /** On a road sign, for a range of scores. */
+  /** For a range of scores. */
   sign: string;
   /** What happened to one payment. */
   done: string;

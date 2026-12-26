@@ -51,7 +51,7 @@ mvn install      # builds and runs all tests
 | [platform](platform/README.md) | the services and their shared modules |
 | [api-specs](api-specs) | gRPC contracts and the OpenAPI document |
 | [configs](configs) | rules, features, models, gateway, mesh, alerts: the sources that code and documents are generated from |
-| [console](console/README.md) | the web page: play a payment story, watch live payments |
+| [console](console/README.md) | the web page: live payments, investigation, review queue, rules, analytics, payment stories |
 | [deploy](deploy) | Kubernetes files and a Helm chart |
 | [docs](docs/README.md) | design, decisions and measurements |
 | [diagrams](diagrams) | C4, sequence, deployment and state diagrams |

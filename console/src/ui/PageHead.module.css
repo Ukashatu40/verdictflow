@@ -1,0 +1,33 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+}
+.up {
+  margin-bottom: 0.35rem;
+  font-size: var(--s);
+}
+.up a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+.up a:hover {
+  text-decoration: underline;
+}
+.words {
+  max-width: 92ch;
+  text-wrap: pretty;
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+}
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}

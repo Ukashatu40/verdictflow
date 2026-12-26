@@ -1,5 +1,5 @@
 {
- "recordedAt": "2026-12-26T08:51:46.590Z",
+ "recordedAt": "2026-12-26T09:50:58.703Z",
  "scenarios": [
   {
    "id": "ordinary",
@@ -175,8 +175,8 @@
  "runs": {
   "ordinary": {
    "payment": {
-    "transactionId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
-    "decidedAt": "2026-12-26T08:51:46.107997390Z",
+    "transactionId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
+    "decidedAt": "2026-12-26T09:50:57.890274285Z",
     "amountMinor": "1800000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
@@ -187,21 +187,21 @@
     "reasonCodes": []
    },
    "score": {
-    "transactionId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
+    "transactionId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
     "riskScore": 1,
     "action": "DECISION_ACTION_AUTO_APPROVE",
-    "decidedAt": "2026-12-26T08:51:46.107997390Z",
+    "decidedAt": "2026-12-26T09:50:57.890274285Z",
     "explanation": {
      "header": {
-      "eventId": "5149bc69-f830-4e8c-9ec0-269c1cd2223c",
+      "eventId": "6e570c3f-b22a-464e-a570-674d26fc2ab4",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.107997390Z",
+      "occurredAt": "2026-12-26T09:50:57.890274285Z",
       "producer": "risk-scoring",
-      "correlationId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
+      "correlationId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
       "market": "NG"
      },
-     "transactionId": "4dab39c0-afd7-40c7-b6ad-17496b97ee09",
-     "cardNumberHash": "card-d5fa59bb-c6ad-4d1f-b396-2e84f0c1d6cb",
+     "transactionId": "fac018e9-7aef-4818-b30e-8fede32cfa79",
+     "cardNumberHash": "card-d945d0b7-d313-441b-99dd-385997bc95f8",
      "riskScore": 1,
      "action": "DECISION_ACTION_AUTO_APPROVE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -256,17 +256,52 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 4548,
-     "decidedAt": "2026-12-26T08:51:46.107997390Z",
+     "decisionLatencyMicros": 3576,
+     "decidedAt": "2026-12-26T09:50:57.890274285Z",
      "explanationText": "Score 1 of 1000, approved under profile DEFAULT-v1. Bayesian: rules 0 (weight 0.50, 0 points), ML 1 (weight 1.00, 0 points), graph 0 (weight 0.50, 0 points). Raised the ML score most: is_ecommerce, amount_min_24h, beneficiary_age_days."
     }
    },
-   "warning": {}
+   "warning": {},
+   "graph": {
+    "nodes": [
+     {
+      "id": "Card:card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Device:device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "to": "Device:device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "to": "IPAddress:ip-device-card-d945d0b7-d313-441b-99dd-385997bc95f8",
+      "relationship": "USED_IP"
+     }
+    ],
+    "hidden": 0
+   }
   },
   "savings-group": {
    "payment": {
-    "transactionId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
-    "decidedAt": "2026-12-26T08:51:46.294990221Z",
+    "transactionId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
+    "decidedAt": "2026-12-26T09:50:58.133986311Z",
     "amountMinor": "1000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
@@ -277,21 +312,21 @@
     "reasonCodes": []
    },
    "score": {
-    "transactionId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
+    "transactionId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
     "riskScore": 1,
     "action": "DECISION_ACTION_AUTO_APPROVE",
-    "decidedAt": "2026-12-26T08:51:46.294990221Z",
+    "decidedAt": "2026-12-26T09:50:58.133986311Z",
     "explanation": {
      "header": {
-      "eventId": "8f7ff752-b64f-43db-8422-5f16d7675d85",
+      "eventId": "e920be83-b643-4725-90d9-0fdcd23488ad",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.294990221Z",
+      "occurredAt": "2026-12-26T09:50:58.133986311Z",
       "producer": "risk-scoring",
-      "correlationId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
+      "correlationId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
       "market": "NG"
      },
-     "transactionId": "93ed44d5-30fd-4c8c-a5cd-a7ab85b00468",
-     "cardNumberHash": "card-cf5e3ba7-00f2-49cd-8a51-4cc804534b82",
+     "transactionId": "ecf20146-15be-4cdb-8f55-77e7fa663700",
+     "cardNumberHash": "card-c94650c1-859f-431d-921f-2722dc68969f",
      "riskScore": 1,
      "action": "DECISION_ACTION_AUTO_APPROVE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -347,17 +382,195 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 3182,
-     "decidedAt": "2026-12-26T08:51:46.294990221Z",
+     "decisionLatencyMicros": 3372,
+     "decidedAt": "2026-12-26T09:50:58.133986311Z",
      "explanationText": "Score 1 of 1000, approved under profile TRANSFER-v1. Bayesian: rules 0 (weight 0.50, 0 points), ML 0 (weight 1.00, 0 points), graph 300 (weight 0.50, 1 points). Raised the ML score most: beneficiary_payers_24h, beneficiary_payers_60m."
     }
    },
-   "warning": {}
+   "warning": {},
+   "graph": {
+    "nodes": [
+     {
+      "id": "Account:account-card-797be383-3238-471f-acb8-2cf645e03138",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-7d10ae04-10e3-4d79-9444-e1cd0e1c4a9a",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-42f839e2-efed-432f-8400-c7a0b4c26a44",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-4b4e157e-e4c6-475d-8bca-9fc033257355",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-00f67bb4-be42-439b-a1c0-ea2b70039984",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Device:device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-61e81ced-05fb-45c8-a39e-e04638e54157",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-9911257c-2ddf-4fdb-bfc8-82d62f997295",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-d7700fd6-3597-4c6f-8c9e-c13b84b43ba2",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-623394dc-c2dc-4d45-b475-b758be4710e4",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-580d7193-93d2-4833-86f2-84c7ae2b0412",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-8f1bee31-2b43-4ad9-8c99-95c9e13e75f0",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
+      "to": "Device:device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
+      "to": "IPAddress:ip-device-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-c94650c1-859f-431d-921f-2722dc68969f",
+      "to": "Account:account-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "relationship": "LINKED_ACCOUNT"
+     },
+     {
+      "from": "Account:account-card-c94650c1-859f-431d-921f-2722dc68969f",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-00f67bb4-be42-439b-a1c0-ea2b70039984",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-42f839e2-efed-432f-8400-c7a0b4c26a44",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-4b4e157e-e4c6-475d-8bca-9fc033257355",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-580d7193-93d2-4833-86f2-84c7ae2b0412",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-61e81ced-05fb-45c8-a39e-e04638e54157",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-623394dc-c2dc-4d45-b475-b758be4710e4",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-797be383-3238-471f-acb8-2cf645e03138",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-7d10ae04-10e3-4d79-9444-e1cd0e1c4a9a",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-8f1bee31-2b43-4ad9-8c99-95c9e13e75f0",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-9911257c-2ddf-4fdb-bfc8-82d62f997295",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-d7700fd6-3597-4c6f-8c9e-c13b84b43ba2",
+      "to": "Account:account-214b9d41-21fe-4ddb-9ae5-932b61d3b208",
+      "relationship": "SAME_BENEFICIARY"
+     }
+    ],
+    "hidden": 0
+   }
   },
   "new-phone": {
    "payment": {
-    "transactionId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
-    "decidedAt": "2026-12-26T08:51:46.336798051Z",
+    "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
+    "decidedAt": "2026-12-26T09:50:58.189376044Z",
     "amountMinor": "6000000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
@@ -371,21 +584,21 @@
     ]
    },
    "score": {
-    "transactionId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
+    "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
     "riskScore": 715,
     "action": "DECISION_ACTION_MANUAL_REVIEW",
-    "decidedAt": "2026-12-26T08:51:46.336798051Z",
+    "decidedAt": "2026-12-26T09:50:58.189376044Z",
     "explanation": {
      "header": {
-      "eventId": "1f199029-10f3-4e7d-9e41-38bf7d5c71f6",
+      "eventId": "81303c9a-bd60-4455-8aef-396c018ffce1",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.336798051Z",
+      "occurredAt": "2026-12-26T09:50:58.189376044Z",
       "producer": "risk-scoring",
-      "correlationId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
+      "correlationId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
       "market": "NG"
      },
-     "transactionId": "1e0eadd5-cc8c-45a4-b314-b0d4d60294c1",
-     "cardNumberHash": "card-9be96243-e214-49a1-b51e-4ff9cc95059b",
+     "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
+     "cardNumberHash": "card-79f3b551-f520-4bea-94c1-df3ce8973911",
      "riskScore": 715,
      "action": "DECISION_ACTION_MANUAL_REVIEW",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -431,7 +644,7 @@
         "derived.amount_zscore_90d": "4.666666666666667",
         "device.is_new": "true"
        },
-       "evalMicros": 5,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -473,8 +686,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 3164,
-     "decidedAt": "2026-12-26T08:51:46.336798051Z",
+     "decisionLatencyMicros": 4118,
+     "decidedAt": "2026-12-26T09:50:58.189376044Z",
      "explanationText": "Score 715 of 1000, manual review under profile DEFAULT-v1. Bayesian: rules 270 (weight 0.50, 170 points), ML 403 (weight 1.00, 545 points), graph 0 (weight 0.50, 0 points). Triggered rules: DEV-001 New device with an unusual amount. A rule demands a step-up. Raised the ML score most: device_match_score, amount_ratio_90d, amount_sum_1h, is_ecommerce, beneficiary_age_days."
     }
    },
@@ -497,12 +710,47 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "IPAddress:ip-device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Device:device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-79f3b551-f520-4bea-94c1-df3ce8973911",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-79f3b551-f520-4bea-94c1-df3ce8973911",
+      "to": "Device:device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-79f3b551-f520-4bea-94c1-df3ce8973911",
+      "to": "IPAddress:ip-device-2a2b6d0a-ef8d-40df-bbb4-34adbd6fc355",
+      "relationship": "USED_IP"
+     }
+    ],
+    "hidden": 0
    }
   },
   "sim-swap": {
    "payment": {
-    "transactionId": "5caa8413-95fe-4147-b8de-63eeb8686406",
-    "decidedAt": "2026-12-26T08:51:46.384801205Z",
+    "transactionId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
+    "decidedAt": "2026-12-26T09:50:58.256806138Z",
     "amountMinor": "15000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
@@ -518,21 +766,21 @@
     ]
    },
    "score": {
-    "transactionId": "5caa8413-95fe-4147-b8de-63eeb8686406",
+    "transactionId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T08:51:46.384801205Z",
+    "decidedAt": "2026-12-26T09:50:58.256806138Z",
     "explanation": {
      "header": {
-      "eventId": "e63f8808-9389-47ee-8e08-d7b29053ee87",
+      "eventId": "4b399bc8-1311-400e-96dc-45d391314185",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.384801205Z",
+      "occurredAt": "2026-12-26T09:50:58.256806138Z",
       "producer": "risk-scoring",
-      "correlationId": "5caa8413-95fe-4147-b8de-63eeb8686406",
+      "correlationId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
       "market": "NG"
      },
-     "transactionId": "5caa8413-95fe-4147-b8de-63eeb8686406",
-     "cardNumberHash": "card-d5aa8536-1eea-4d00-8fa1-1fac288457ec",
+     "transactionId": "d95dd8f6-3417-4aab-9a2c-f9f04f18c0fc",
+     "cardNumberHash": "card-19a0465a-edae-4833-9114-49e881dad220",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -580,7 +828,7 @@
         "derived.amount_zscore_90d": "14.666666666666666",
         "transaction.amount": "150000"
        },
-       "evalMicros": 2,
+       "evalMicros": 4,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -624,7 +872,7 @@
         "sim.days_since_change": "1",
         "transaction.amount": "150000"
        },
-       "evalMicros": 4,
+       "evalMicros": 6,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -669,8 +917,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2327,
-     "decidedAt": "2026-12-26T08:51:46.384801205Z",
+     "decisionLatencyMicros": 3098,
+     "decidedAt": "2026-12-26T09:50:58.256806138Z",
      "explanationText": "Score 1000 of 1000, declined under profile TRANSFER-v1. Bayesian: rules 970 (weight 0.50, 278 points), ML 997 (weight 1.00, 722 points), graph 0 (weight 0.50, 0 points). Triggered rules: AMT-003 Amount far above the cardholder's average; DEV-001 New device with an unusual amount; TRF-001 Transfer shortly after a SIM change. A rule demands a step-up. Raised the ML score most: amount_sum_1h, device_match_score, days_since_sim_change, amount_ratio_90d, beneficiary_age_days."
     }
    },
@@ -693,12 +941,69 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "IPAddress:ip-device-card-19a0465a-edae-4833-9114-49e881dad220",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-c5fbee25-0bae-42d8-9b3b-cb1a75c53011",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-19a0465a-edae-4833-9114-49e881dad220",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Device:device-0895ea77-841d-4e2f-829e-7b0587546e1e",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
+      "to": "Device:device-0895ea77-841d-4e2f-829e-7b0587546e1e",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
+      "to": "IPAddress:ip-device-card-19a0465a-edae-4833-9114-49e881dad220",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-19a0465a-edae-4833-9114-49e881dad220",
+      "to": "Account:account-card-19a0465a-edae-4833-9114-49e881dad220",
+      "relationship": "LINKED_ACCOUNT"
+     },
+     {
+      "from": "Account:account-card-19a0465a-edae-4833-9114-49e881dad220",
+      "to": "Account:account-c5fbee25-0bae-42d8-9b3b-cb1a75c53011",
+      "relationship": "SAME_BENEFICIARY"
+     }
+    ],
+    "hidden": 0
    }
   },
   "transfer-scam": {
    "payment": {
-    "transactionId": "a440bece-1581-4ec4-963d-986ae94de46a",
-    "decidedAt": "2026-12-26T08:51:46.418983111Z",
+    "transactionId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
+    "decidedAt": "2026-12-26T09:50:58.305982064Z",
     "amountMinor": "6000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
@@ -711,21 +1016,21 @@
     ]
    },
    "score": {
-    "transactionId": "a440bece-1581-4ec4-963d-986ae94de46a",
+    "transactionId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
     "riskScore": 207,
     "action": "DECISION_ACTION_STEP_UP_AUTH",
-    "decidedAt": "2026-12-26T08:51:46.418983111Z",
+    "decidedAt": "2026-12-26T09:50:58.305982064Z",
     "explanation": {
      "header": {
-      "eventId": "c73b0a52-0fa8-4956-9539-147996f513fc",
+      "eventId": "88453219-82c3-4d3d-840f-ed148ad37a49",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.418983111Z",
+      "occurredAt": "2026-12-26T09:50:58.305982064Z",
       "producer": "risk-scoring",
-      "correlationId": "a440bece-1581-4ec4-963d-986ae94de46a",
+      "correlationId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
       "market": "NG"
      },
-     "transactionId": "a440bece-1581-4ec4-963d-986ae94de46a",
-     "cardNumberHash": "card-d86308af-1282-479c-905f-7469aa3ff4e7",
+     "transactionId": "df244998-d8a2-43f3-b453-8b2f8f16cc55",
+     "cardNumberHash": "card-f8170e9d-23e5-484d-a3de-160318ac2736",
      "riskScore": 207,
      "action": "DECISION_ACTION_STEP_UP_AUTH",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -818,8 +1123,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2388,
-     "decidedAt": "2026-12-26T08:51:46.418983111Z",
+     "decisionLatencyMicros": 3563,
+     "decidedAt": "2026-12-26T09:50:58.305982064Z",
      "explanationText": "Score 207 of 1000, step-up authentication under profile TRANSFER-v1. Bayesian: rules 260 (weight 0.50, 68 points), ML 82 (weight 1.00, 139 points), graph 0 (weight 0.50, 0 points). Triggered rules: TRF-002 Unusually large first payment to a beneficiary. A rule demands a step-up. Raised the ML score most: beneficiary_age_days, is_new_beneficiary, amount_ratio_90d, amount_sum_1h, amount_min_24h."
     }
    },
@@ -842,12 +1147,69 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-c6825776-222e-4f8b-851b-dcf75ef9899f",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Device:device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "to": "Device:device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "to": "IPAddress:ip-device-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "to": "Account:account-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "relationship": "LINKED_ACCOUNT"
+     },
+     {
+      "from": "Account:account-card-f8170e9d-23e5-484d-a3de-160318ac2736",
+      "to": "Account:account-c6825776-222e-4f8b-851b-dcf75ef9899f",
+      "relationship": "SAME_BENEFICIARY"
+     }
+    ],
+    "hidden": 0
    }
   },
   "mule-account": {
    "payment": {
-    "transactionId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
-    "decidedAt": "2026-12-26T08:51:46.449494129Z",
+    "transactionId": "ad230d35-7c24-4c42-907a-32bebc512d62",
+    "decidedAt": "2026-12-26T09:50:58.390326514Z",
     "amountMinor": "7000000",
     "currency": "NGN",
     "channel": "CHANNEL_BANK_TRANSFER",
@@ -864,21 +1226,21 @@
     ]
    },
    "score": {
-    "transactionId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
+    "transactionId": "ad230d35-7c24-4c42-907a-32bebc512d62",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T08:51:46.449494129Z",
+    "decidedAt": "2026-12-26T09:50:58.390326514Z",
     "explanation": {
      "header": {
-      "eventId": "55947149-b311-40fa-ae54-33a19b70cc97",
+      "eventId": "1712252b-a173-4752-a5a3-2a98266df00b",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.449494129Z",
+      "occurredAt": "2026-12-26T09:50:58.390326514Z",
       "producer": "risk-scoring",
-      "correlationId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
+      "correlationId": "ad230d35-7c24-4c42-907a-32bebc512d62",
       "market": "NG"
      },
-     "transactionId": "789941f0-3b58-4378-a09d-5c5b31af77f9",
-     "cardNumberHash": "card-0b7b8b38-ba7f-4565-a301-87c6e078c3fa",
+     "transactionId": "ad230d35-7c24-4c42-907a-32bebc512d62",
+     "cardNumberHash": "card-21a23950-db49-4758-a178-d9bd7d78931c",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -929,7 +1291,7 @@
         "derived.amount_zscore_90d": "5.777777777777778",
         "transaction.amount": "70000"
        },
-       "evalMicros": 6,
+       "evalMicros": 4,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -950,7 +1312,7 @@
         "derived.amount_zscore_90d": "5.777777777777778",
         "transaction.amount": "70000"
        },
-       "evalMicros": 6,
+       "evalMicros": 5,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -979,7 +1341,7 @@
         "beneficiary.account_age_days": "21",
         "beneficiary_payers_60m": "8"
        },
-       "evalMicros": 10,
+       "evalMicros": 8,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1020,8 +1382,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 4352,
-     "decidedAt": "2026-12-26T08:51:46.449494129Z",
+     "decisionLatencyMicros": 14163,
+     "decidedAt": "2026-12-26T09:50:58.390326514Z",
      "explanationText": "Score 1000 of 1000, declined under profile TRANSFER-v1. Bayesian: rules 960 (weight 0.50, 276 points), ML 968 (weight 1.00, 552 points), graph 700 (weight 0.50, 172 points). Triggered rules: AMT-003 Amount far above the cardholder's average; TRF-002 Unusually large first payment to a beneficiary; TRF-004 Young account collects from many payers. A rule demands a step-up. Raised the ML score most: beneficiary_age_days, beneficiary_payers_24h, is_new_beneficiary, amount_ratio_90d, amount_sum_1h. Known patterns: Money mule account.",
      "topologyMatches": [
       {
@@ -1051,12 +1413,157 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "Account:account-3f5578d6-de8e-46ea-bd31-450ac90bb132",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-014b283b-d181-416e-92e1-4544c379e962",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-2e238361-2786-49f2-8432-3087f864a9af",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Device:device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-c18ad507-0c60-450e-8205-97e923b55bdf",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "IPAddress:ip-device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-99897961-0543-4f21-9e10-8bed06bc5d2b",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-c30965c1-2b23-41aa-b8d7-909538871bac",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-2a739832-f5c3-4814-9f79-f057f03b0017",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Account:account-card-605fc72f-c989-4a81-95e3-ab5a9b3b7d08",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": false
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "to": "Device:device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "to": "IPAddress:ip-device-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "to": "Account:account-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "relationship": "LINKED_ACCOUNT"
+     },
+     {
+      "from": "Account:account-card-21a23950-db49-4758-a178-d9bd7d78931c",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-014b283b-d181-416e-92e1-4544c379e962",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-2a739832-f5c3-4814-9f79-f057f03b0017",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-2e238361-2786-49f2-8432-3087f864a9af",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-605fc72f-c989-4a81-95e3-ab5a9b3b7d08",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-99897961-0543-4f21-9e10-8bed06bc5d2b",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-c18ad507-0c60-450e-8205-97e923b55bdf",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-card-c30965c1-2b23-41aa-b8d7-909538871bac",
+      "to": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "relationship": "SAME_BENEFICIARY"
+     },
+     {
+      "from": "Account:account-bb349ade-adf9-44ac-a90b-b464276fdbfc",
+      "to": "Account:account-3f5578d6-de8e-46ea-bd31-450ac90bb132",
+      "relationship": "SAME_BENEFICIARY"
+     }
+    ],
+    "hidden": 0
    }
   },
   "ussd-night": {
    "payment": {
-    "transactionId": "76a36d58-3315-406c-af18-4fa718fd29aa",
-    "decidedAt": "2026-12-26T08:51:46.482325457Z",
+    "transactionId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
+    "decidedAt": "2026-12-26T09:50:58.447705245Z",
     "amountMinor": "1950000",
     "currency": "NGN",
     "channel": "CHANNEL_USSD",
@@ -1070,21 +1577,21 @@
     ]
    },
    "score": {
-    "transactionId": "76a36d58-3315-406c-af18-4fa718fd29aa",
+    "transactionId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
     "riskScore": 994,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T08:51:46.482325457Z",
+    "decidedAt": "2026-12-26T09:50:58.447705245Z",
     "explanation": {
      "header": {
-      "eventId": "2fa822a8-66c5-4219-860d-832f7a0c130c",
+      "eventId": "ebd8af30-74f8-49a9-a456-aeda75f0dbd5",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.482325457Z",
+      "occurredAt": "2026-12-26T09:50:58.447705245Z",
       "producer": "risk-scoring",
-      "correlationId": "76a36d58-3315-406c-af18-4fa718fd29aa",
+      "correlationId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
       "market": "NG"
      },
-     "transactionId": "76a36d58-3315-406c-af18-4fa718fd29aa",
-     "cardNumberHash": "card-2c6a99d4-d46f-4661-a8bc-6129adc250a6",
+     "transactionId": "9bb3ae49-de60-49d6-8064-dba5bbb5634d",
+     "cardNumberHash": "card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
      "riskScore": 994,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1130,7 +1637,7 @@
         "derived.local_hour": "2",
         "ussd_count_60m": "4"
        },
-       "evalMicros": 16,
+       "evalMicros": 7,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1171,8 +1678,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2653,
-     "decidedAt": "2026-12-26T08:51:46.482325457Z",
+     "decisionLatencyMicros": 2094,
+     "decidedAt": "2026-12-26T09:50:58.447705245Z",
      "explanationText": "Score 994 of 1000, declined under profile USSD-v1. Bayesian: rules 400 (weight 0.50, 273 points), ML 924 (weight 1.00, 721 points), graph 0 (weight 0.50, 0 points). Triggered rules: TRF-003 Account emptied over USSD at night. Raised the ML score most: beneficiary_age_days, local_hour, is_new_beneficiary, is_unusual_hour, amount_sum_1h."
     }
    },
@@ -1195,12 +1702,47 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "Account:account-47fb852a-53bb-4187-a03d-7ab67a5202cd",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Account:account-card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "type": "Account",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "to": "Account:account-card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "relationship": "LINKED_ACCOUNT"
+     },
+     {
+      "from": "Account:account-card-683f01e6-4fcb-4f31-9dee-2194eee768e4",
+      "to": "Account:account-47fb852a-53bb-4187-a03d-7ab67a5202cd",
+      "relationship": "SAME_BENEFICIARY"
+     }
+    ],
+    "hidden": 0
    }
   },
   "pos-agent": {
    "payment": {
-    "transactionId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
-    "decidedAt": "2026-12-26T08:51:46.511553413Z",
+    "transactionId": "519df21f-edbb-4802-828f-b3898d776513",
+    "decidedAt": "2026-12-26T09:50:58.472454793Z",
     "amountMinor": "6000000",
     "currency": "NGN",
     "channel": "CHANNEL_AGENT_POS",
@@ -1215,21 +1757,21 @@
     ]
    },
    "score": {
-    "transactionId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
+    "transactionId": "519df21f-edbb-4802-828f-b3898d776513",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T08:51:46.511553413Z",
+    "decidedAt": "2026-12-26T09:50:58.472454793Z",
     "explanation": {
      "header": {
-      "eventId": "0f6fd1fb-001d-4bab-8f43-9f783f9b72b6",
+      "eventId": "ab0aa45c-187d-4b25-9241-b60f5e9192e0",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.511553413Z",
+      "occurredAt": "2026-12-26T09:50:58.472454793Z",
       "producer": "risk-scoring",
-      "correlationId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
+      "correlationId": "519df21f-edbb-4802-828f-b3898d776513",
       "market": "NG"
      },
-     "transactionId": "f8e3e9b0-4cc0-46ab-b225-160173bdbfaf",
-     "cardNumberHash": "card-70b4835e-9571-42be-a09f-63ed0aa18054",
+     "transactionId": "519df21f-edbb-4802-828f-b3898d776513",
+     "cardNumberHash": "card-6027bbc1-ab1f-44df-a6b6-3eb8e19bbc3d",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1275,7 +1817,7 @@
        "matchedValues": {
         "terminal.meters_from_registered_place": "2000"
        },
-       "evalMicros": 11,
+       "evalMicros": 4,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1338,8 +1880,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2863,
-     "decidedAt": "2026-12-26T08:51:46.511553413Z",
+     "decisionLatencyMicros": 2538,
+     "decidedAt": "2026-12-26T09:50:58.472454793Z",
      "explanationText": "Score 1000 of 1000, declined under profile AGENT-v1. Bayesian: rules 550 (weight 0.50, 229 points), ML 1000 (weight 1.00, 771 points), graph 0 (weight 0.50, 0 points). Triggered rules: AGT-001 Terminal outside its registered area; AGT-002 Customer above the cash-out limit. Raised the ML score most: meters_from_registered_place, amount_sum_1h, seconds_since_previous, amount_ratio_90d, amount_min_24h."
     }
    },
@@ -1362,12 +1904,24 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "Card:card-6027bbc1-ab1f-44df-a6b6-3eb8e19bbc3d",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [],
+    "hidden": 0
    }
   },
   "account-takeover": {
    "payment": {
-    "transactionId": "633dd940-9251-4b68-806a-fec57188a24e",
-    "decidedAt": "2026-12-26T08:51:46.534547897Z",
+    "transactionId": "91de5617-6973-4067-8322-9e99726a3fee",
+    "decidedAt": "2026-12-26T09:50:58.503376325Z",
     "amountMinor": "19000000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
@@ -1383,21 +1937,21 @@
     ]
    },
    "score": {
-    "transactionId": "633dd940-9251-4b68-806a-fec57188a24e",
+    "transactionId": "91de5617-6973-4067-8322-9e99726a3fee",
     "riskScore": 999,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T08:51:46.534547897Z",
+    "decidedAt": "2026-12-26T09:50:58.503376325Z",
     "explanation": {
      "header": {
-      "eventId": "4f5f6c12-8463-47cf-bf22-0da76f0731aa",
+      "eventId": "26c508f0-7417-4ade-9e7e-a23de17fdb73",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.534547897Z",
+      "occurredAt": "2026-12-26T09:50:58.503376325Z",
       "producer": "risk-scoring",
-      "correlationId": "633dd940-9251-4b68-806a-fec57188a24e",
+      "correlationId": "91de5617-6973-4067-8322-9e99726a3fee",
       "market": "NG"
      },
-     "transactionId": "633dd940-9251-4b68-806a-fec57188a24e",
-     "cardNumberHash": "card-42383d7f-5267-4db1-83d4-8f1423692eae",
+     "transactionId": "91de5617-6973-4067-8322-9e99726a3fee",
+     "cardNumberHash": "card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
      "riskScore": 999,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1445,7 +1999,7 @@
         "derived.amount_zscore_90d": "19.11111111111111",
         "transaction.amount": "190000"
        },
-       "evalMicros": 2,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1465,7 +2019,7 @@
         "derived.amount_zscore_90d": "19.11111111111111",
         "device.is_new": "true"
        },
-       "evalMicros": 5,
+       "evalMicros": 3,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1489,7 +2043,7 @@
         "derived.is_anonymous_ip": "true",
         "rules.DEV-001.triggered": "true"
        },
-       "evalMicros": 5,
+       "evalMicros": 4,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1530,8 +2084,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2091,
-     "decidedAt": "2026-12-26T08:51:46.534547897Z",
+     "decisionLatencyMicros": 2205,
+     "decidedAt": "2026-12-26T09:50:58.503376325Z",
      "explanationText": "Score 999 of 1000, declined under profile DEFAULT-v1. Bayesian: rules 770 (weight 0.50, 318 points), ML 976 (weight 1.00, 682 points), graph 0 (weight 0.50, 0 points). Triggered rules: AMT-003 Amount far above the cardholder's average; DEV-001 New device with an unusual amount; DEV-002 Suspicious new device hiding its identity. A rule demands a step-up. Raised the ML score most: device_match_score, amount_sum_1h, amount_ratio_90d, is_ecommerce, amount_min_24h."
     }
    },
@@ -1554,12 +2108,47 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "IPAddress:ip-device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Device:device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
+      "to": "Device:device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-32761edc-0b94-403c-b9b9-ce32ab3524d2",
+      "to": "IPAddress:ip-device-d099f3f1-bb5e-4633-af3b-05f15cc4d77a",
+      "relationship": "USED_IP"
+     }
+    ],
+    "hidden": 0
    }
   },
   "card-testing": {
    "payment": {
-    "transactionId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
-    "decidedAt": "2026-12-26T08:51:46.572110963Z",
+    "transactionId": "c40d55ba-380b-42f4-bc46-98261490cf20",
+    "decidedAt": "2026-12-26T09:50:58.528159769Z",
     "amountMinor": "5000",
     "currency": "NGN",
     "channel": "CHANNEL_ECOMMERCE",
@@ -1575,21 +2164,21 @@
     ]
    },
    "score": {
-    "transactionId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
+    "transactionId": "c40d55ba-380b-42f4-bc46-98261490cf20",
     "riskScore": 1000,
     "action": "DECISION_ACTION_AUTO_DECLINE",
-    "decidedAt": "2026-12-26T08:51:46.572110963Z",
+    "decidedAt": "2026-12-26T09:50:58.528159769Z",
     "explanation": {
      "header": {
-      "eventId": "8224ab28-8ef6-4627-ba00-a60e34d820fc",
+      "eventId": "338c544c-cf0e-49e5-938b-44b03809decc",
       "eventType": "risk_decision_made",
-      "occurredAt": "2026-12-26T08:51:46.572110963Z",
+      "occurredAt": "2026-12-26T09:50:58.528159769Z",
       "producer": "risk-scoring",
-      "correlationId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
+      "correlationId": "c40d55ba-380b-42f4-bc46-98261490cf20",
       "market": "NG"
      },
-     "transactionId": "9ee62bd0-d4a6-409b-876b-d1806e496af9",
-     "cardNumberHash": "card-4b07cfeb-e38e-4543-8a8d-7692b91ce631",
+     "transactionId": "c40d55ba-380b-42f4-bc46-98261490cf20",
+     "cardNumberHash": "card-4dc74771-d1a4-45c6-bb76-1238e167d402",
      "riskScore": 1000,
      "action": "DECISION_ACTION_AUTO_DECLINE",
      "strategy": "AGGREGATION_STRATEGY_BAYESIAN",
@@ -1638,7 +2227,6 @@
        "matchedValues": {
         "device_distinct_cards_60m": "35"
        },
-       "evalMicros": 1,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1661,7 +2249,7 @@
         "merchant_low_value_cards_10m": "35",
         "transaction.amount": "50"
        },
-       "evalMicros": 4,
+       "evalMicros": 5,
        "actions": [
         {
          "type": "RULE_ACTION_TYPE_SCORE_ADJUST",
@@ -1708,8 +2296,8 @@
      ],
      "modelVersion": "2026.12.1",
      "ruleSetVersion": "2026-12-28.1",
-     "decisionLatencyMicros": 2333,
-     "decidedAt": "2026-12-26T08:51:46.572110963Z",
+     "decisionLatencyMicros": 2011,
+     "decidedAt": "2026-12-26T09:50:58.528159769Z",
      "explanationText": "Score 1000 of 1000, declined under profile DEFAULT-v1. Bayesian: rules 900 (weight 0.50, 309 points), ML 734 (weight 1.00, 438 points), graph 790 (weight 0.50, 253 points). Triggered rules: VEL-004 More than 3 cards or accounts on one device in an hour; VEL-005 Card enumeration at a merchant. A rule demands a step-up. Raised the ML score most: device_match_score, merchant_low_value_cards_10m, is_ecommerce, amount, beneficiary_age_days. Known patterns: Device farm.",
      "topologyMatches": [
       {
@@ -1739,6 +2327,1994 @@
       }
      }
     }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "Card:card-0e651a74-2d38-4214-9295-f7f088041a7d",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-489a7f5d-8dba-46e5-b565-a03d3d23fd42",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-17a5a745-d668-4789-b1d3-50fcc4f96ca2",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-3d9aca7a-e0a0-48d1-9a71-f9ea7875629d",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-9c7a5888-4cc2-4618-9d38-7f62df2abeda",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "type": "IPAddress",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-4dc74771-d1a4-45c6-bb76-1238e167d402",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-44443c14-357e-4622-9d75-c300ef477870",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-0ffbebc3-df2b-4f8a-8423-e5a77bcb80a8",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-7455e1be-51f0-473e-a41f-8a52decbf44c",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-593bfaa6-d70a-4b06-8af8-9b70778f5ff1",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-872a14c8-b28a-49f9-91fc-9f836948dd96",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-04f4ad4b-4128-4f80-b152-175c29877fc9",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-596cfe5d-44a1-41f2-8db8-dcee6391b074",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-5483c8c4-5427-4445-b2cb-0944c7b6de29",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-1963647f-d273-40fb-a1d6-ff7de89ac50e",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "type": "Device",
+      "label": "NONE",
+      "thisPayment": true
+     },
+     {
+      "id": "Card:card-1b889886-2375-4253-bb34-fa72c1e4e79a",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-5c4fe48f-136c-44da-bf6a-4e6100f56a3d",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-0283b3b1-34fc-4755-947e-ed4ef4211450",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-471ee6ba-0e4e-41c8-aa7b-6694a08d453c",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-44219d3d-53c9-4f06-9b0a-50c9c88048df",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-6f2efc2c-8bbe-4728-b9ca-07cad12d8090",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-30e98206-0f07-4d00-8c41-09a8f9bc9c4d",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-5c9de7dd-42d4-446d-922f-008a58e63aa9",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-2e2eea98-84db-4bdd-85d4-d80b2481109b",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     },
+     {
+      "id": "Card:card-01689ea0-b913-45d5-a65b-8055e1b07040",
+      "type": "Card",
+      "label": "NONE",
+      "thisPayment": false
+     }
+    ],
+    "edges": [
+     {
+      "from": "Card:card-4dc74771-d1a4-45c6-bb76-1238e167d402",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-01689ea0-b913-45d5-a65b-8055e1b07040",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-0283b3b1-34fc-4755-947e-ed4ef4211450",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-04f4ad4b-4128-4f80-b152-175c29877fc9",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-0e651a74-2d38-4214-9295-f7f088041a7d",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-0ffbebc3-df2b-4f8a-8423-e5a77bcb80a8",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-17a5a745-d668-4789-b1d3-50fcc4f96ca2",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-1963647f-d273-40fb-a1d6-ff7de89ac50e",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-1b889886-2375-4253-bb34-fa72c1e4e79a",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-2e2eea98-84db-4bdd-85d4-d80b2481109b",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-30e98206-0f07-4d00-8c41-09a8f9bc9c4d",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-3d9aca7a-e0a0-48d1-9a71-f9ea7875629d",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-44219d3d-53c9-4f06-9b0a-50c9c88048df",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-44443c14-357e-4622-9d75-c300ef477870",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-471ee6ba-0e4e-41c8-aa7b-6694a08d453c",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-489a7f5d-8dba-46e5-b565-a03d3d23fd42",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-5483c8c4-5427-4445-b2cb-0944c7b6de29",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-593bfaa6-d70a-4b06-8af8-9b70778f5ff1",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-596cfe5d-44a1-41f2-8db8-dcee6391b074",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-5c4fe48f-136c-44da-bf6a-4e6100f56a3d",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-5c9de7dd-42d4-446d-922f-008a58e63aa9",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-6f2efc2c-8bbe-4728-b9ca-07cad12d8090",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-7455e1be-51f0-473e-a41f-8a52decbf44c",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-872a14c8-b28a-49f9-91fc-9f836948dd96",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-9c7a5888-4cc2-4618-9d38-7f62df2abeda",
+      "to": "Device:bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "SHARED_DEVICE"
+     },
+     {
+      "from": "Card:card-4dc74771-d1a4-45c6-bb76-1238e167d402",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-01689ea0-b913-45d5-a65b-8055e1b07040",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-0283b3b1-34fc-4755-947e-ed4ef4211450",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-04f4ad4b-4128-4f80-b152-175c29877fc9",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-0e651a74-2d38-4214-9295-f7f088041a7d",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-0ffbebc3-df2b-4f8a-8423-e5a77bcb80a8",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-17a5a745-d668-4789-b1d3-50fcc4f96ca2",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-1963647f-d273-40fb-a1d6-ff7de89ac50e",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-1b889886-2375-4253-bb34-fa72c1e4e79a",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-2e2eea98-84db-4bdd-85d4-d80b2481109b",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-30e98206-0f07-4d00-8c41-09a8f9bc9c4d",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-3d9aca7a-e0a0-48d1-9a71-f9ea7875629d",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-44219d3d-53c9-4f06-9b0a-50c9c88048df",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-44443c14-357e-4622-9d75-c300ef477870",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-471ee6ba-0e4e-41c8-aa7b-6694a08d453c",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-489a7f5d-8dba-46e5-b565-a03d3d23fd42",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-5483c8c4-5427-4445-b2cb-0944c7b6de29",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-593bfaa6-d70a-4b06-8af8-9b70778f5ff1",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-596cfe5d-44a1-41f2-8db8-dcee6391b074",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-5c4fe48f-136c-44da-bf6a-4e6100f56a3d",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-5c9de7dd-42d4-446d-922f-008a58e63aa9",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-6f2efc2c-8bbe-4728-b9ca-07cad12d8090",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-7455e1be-51f0-473e-a41f-8a52decbf44c",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-872a14c8-b28a-49f9-91fc-9f836948dd96",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     },
+     {
+      "from": "Card:card-9c7a5888-4cc2-4618-9d38-7f62df2abeda",
+      "to": "IPAddress:ip-bot-87083867-c2ff-45db-ba45-258498e7117d",
+      "relationship": "USED_IP"
+     }
+    ],
+    "hidden": 20
+   }
+  }
+ },
+ "cases": {
+  "cases": [
+   {
+    "caseId": "c6e53983-941a-4c97-b21a-1c209e0bfdac",
+    "status": "CASE_STATUS_OPEN",
+    "priority": "CASE_PRIORITY_HIGH",
+    "transactionId": "59e52e0e-e1b0-4df8-af53-92d9934eeef6",
+    "cardMasked": "400000******5666",
+    "amount": {
+     "amountMinor": "6000000",
+     "currency": "NGN"
+    },
+    "merchantName": "Example Electronics",
+    "riskScore": 715,
+    "action": "DECISION_ACTION_MANUAL_REVIEW",
+    "createdAt": "2026-12-26T09:50:58Z",
+    "slaDueAt": "2026-12-26T10:20:58Z",
+    "version": "1"
+   }
+  ]
+ },
+ "rules": {
+  "rules": [
+   {
+    "ruleId": "AGT-001",
+    "version": 1,
+    "name": "Terminal outside its registered area",
+    "category": "agent_banking",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "AGT-002",
+    "version": 1,
+    "name": "Customer above the cash-out limit",
+    "category": "agent_banking",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "AGT-003",
+    "version": 1,
+    "name": "Agent above the daily cash-out limit",
+    "category": "agent_banking",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "AMT-001",
+    "version": 1,
+    "name": "Domestic transaction above 5,000,000 naira",
+    "category": "amount",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "AMT-002",
+    "version": 1,
+    "name": "International transaction above 1,000,000 naira",
+    "category": "amount",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "AMT-003",
+    "version": 1,
+    "name": "Amount far above the cardholder's average",
+    "category": "amount",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "BEH-001",
+    "version": 1,
+    "name": "Large night-time transaction at an unusual hour",
+    "category": "behavioural",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "DEV-001",
+    "version": 1,
+    "name": "New device with an unusual amount",
+    "category": "device_network",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "DEV-002",
+    "version": 1,
+    "name": "Suspicious new device hiding its identity",
+    "category": "device_network",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "GEO-001",
+    "version": 1,
+    "name": "Impossible travel between card-present transactions",
+    "category": "geographic",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "GEO-002",
+    "version": 1,
+    "name": "ATM withdrawals in more than 2 countries within 60 minutes",
+    "category": "geographic",
+    "severity": "SEVERITY_CRITICAL",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "GEO-003",
+    "version": 1,
+    "name": "First transaction in a high-risk country",
+    "category": "geographic",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "MCC-001",
+    "version": 1,
+    "name": "First use of a high-risk merchant category",
+    "category": "merchant_category",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "MCC-002",
+    "version": 1,
+    "name": "Young card moving money to cash-like merchants",
+    "category": "merchant_category",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "MCC-003",
+    "version": 1,
+    "name": "Electronics purchase after a card test",
+    "category": "merchant_category",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "TRF-001",
+    "version": 1,
+    "name": "Transfer shortly after a SIM change",
+    "category": "transfer",
+    "severity": "SEVERITY_CRITICAL",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "TRF-002",
+    "version": 1,
+    "name": "Unusually large first payment to a beneficiary",
+    "category": "transfer",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "TRF-003",
+    "version": 1,
+    "name": "Account emptied over USSD at night",
+    "category": "transfer",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "TRF-004",
+    "version": 1,
+    "name": "Young account collects from many payers",
+    "category": "transfer",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "TRF-005",
+    "version": 1,
+    "name": "Repeated payments just below a limit",
+    "category": "transfer",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "VEL-001",
+    "version": 1,
+    "name": "More than 5 transactions in 10 minutes",
+    "category": "velocity",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "VEL-002",
+    "version": 1,
+    "name": "More than 4 merchants in 30 minutes",
+    "category": "velocity",
+    "severity": "SEVERITY_MEDIUM",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "VEL-003",
+    "version": 1,
+    "name": "More than 10,000,000 naira in 24 hours",
+    "category": "velocity",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "VEL-004",
+    "version": 1,
+    "name": "More than 3 cards or accounts on one device in an hour",
+    "category": "velocity",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "VEL-005",
+    "version": 1,
+    "name": "Card enumeration at a merchant",
+    "category": "velocity",
+    "severity": "SEVERITY_CRITICAL",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "WL-001",
+    "version": 1,
+    "name": "Card confirmed as compromised",
+    "category": "watchlist",
+    "severity": "SEVERITY_CRITICAL",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   },
+   {
+    "ruleId": "WL-002",
+    "version": 1,
+    "name": "Exposed card, listed merchant or listed IP address",
+    "category": "watchlist",
+    "severity": "SEVERITY_HIGH",
+    "status": "RULE_STATUS_ACTIVE",
+    "author": "rule-analyst-01",
+    "effectiveDate": "2026-12-28T00:00:00Z"
+   }
+  ]
+ },
+ "definitions": {
+  "AGT-001": {
+   "rule_id": "AGT-001",
+   "version": 1,
+   "name": "Terminal outside its registered area",
+   "description": "The POS terminal is more than 70 metres from its registered place. The radius is in the CBN circular PSS/DIR/PUB/CIR/001/003 of 29 May 2026, enforced from 1 August 2026.",
+   "category": "agent_banking",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "terminal",
+   "applies_to": {
+    "channels": [
+     "POS",
+     "AGENT_POS"
+    ]
+   },
+   "priority": 800,
+   "when": {
+    "field": "terminal.meters_from_registered_place",
+    "operator": "gt",
+    "value": 70
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 300
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "AGT-002": {
+   "rule_id": "AGT-002",
+   "version": 1,
+   "name": "Customer above the cash-out limit",
+   "description": "More than 100,000 naira in 24 hours or 500,000 naira in 7 days at agents. Both limits are in the CBN guidelines for agent banking of 6 October 2025 (section 11). The customer's bank must enforce them; here they show that a card is being emptied. Measured over 24 hours and 7 days, not per calendar day and week.",
+   "category": "agent_banking",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "AGENT_POS"
+    ]
+   },
+   "priority": 810,
+   "when": {
+    "or": [
+     {
+      "field": "transaction.amount",
+      "temporal_window": {
+       "aggregate": "sum",
+       "duration": "24h",
+       "stream": "card_cash_out"
+      },
+      "operator": "gt",
+      "value": 100000
+     },
+     {
+      "field": "transaction.amount",
+      "temporal_window": {
+       "aggregate": "sum",
+       "duration": "7d",
+       "stream": "card_cash_out"
+      },
+      "operator": "gt",
+      "value": 500000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 250
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "AGT-003": {
+   "rule_id": "AGT-003",
+   "version": 1,
+   "name": "Agent above the daily cash-out limit",
+   "description": "One agent pays out more than 1,200,000 naira in 24 hours. The limit is in the CBN guidelines for agent banking of 6 October 2025 (section 11). Points to an agent who cashes out for fraudsters or lends the terminal. The customer is usually not at fault, so the score rises little.",
+   "category": "agent_banking",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "agent",
+   "applies_to": {
+    "channels": [
+     "AGENT_POS"
+    ]
+   },
+   "priority": 820,
+   "when": {
+    "field": "transaction.amount",
+    "temporal_window": {
+     "aggregate": "sum",
+     "duration": "24h"
+    },
+    "operator": "gt",
+    "value": 1200000
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 100
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "AMT-001": {
+   "rule_id": "AMT-001",
+   "version": 1,
+   "name": "Domestic transaction above 5,000,000 naira",
+   "description": "Single large domestic transaction. The threshold is a common starting value. Large does not mean fraudulent, so the cardholder is asked to confirm.",
+   "category": "amount",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 200,
+   "when": {
+    "and": [
+     {
+      "field": "card.is_international",
+      "operator": "eq",
+      "value": false
+     },
+     {
+      "field": "transaction.amount",
+      "operator": "gt",
+      "value": 5000000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 200
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "AMT-002": {
+   "rule_id": "AMT-002",
+   "version": 1,
+   "name": "International transaction above 1,000,000 naira",
+   "description": "Single large transaction at a merchant outside the issuing country. The threshold is a common starting value, applied to the amount converted to naira.",
+   "category": "amount",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 210,
+   "when": {
+    "and": [
+     {
+      "field": "card.is_international",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "field": "transaction.amount",
+      "operator": "gt",
+      "value": 1000000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 250
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "AMT-003": {
+   "rule_id": "AMT-003",
+   "version": 1,
+   "name": "Amount far above the cardholder's average",
+   "description": "More than 5 standard deviations above the 90 day mean. The 50,000 naira floor stops the rule from firing on small amounts for people whose spending hardly varies.",
+   "category": "amount",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 220,
+   "when": {
+    "and": [
+     {
+      "field": "derived.amount_zscore_90d",
+      "operator": "gt",
+      "value": 5
+     },
+     {
+      "field": "transaction.amount",
+      "operator": "gte",
+      "value": 50000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 250
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "BEH-001": {
+   "rule_id": "BEH-001",
+   "version": 1,
+   "name": "Large night-time transaction at an unusual hour",
+   "description": "Between midnight and 05:59 local time, at an hour this cardholder does not normally use the card, for more than 3 times their average amount. All three are needed, since each alone is common.",
+   "category": "behavioural",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 500,
+   "when": {
+    "and": [
+     {
+      "field": "derived.local_hour",
+      "operator": "between",
+      "value": [
+       0,
+       5
+      ]
+     },
+     {
+      "field": "derived.is_unusual_hour",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "field": "derived.amount_ratio_90d",
+      "operator": "gt",
+      "value": 3
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 180
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "DEV-001": {
+   "rule_id": "DEV-001",
+   "version": 1,
+   "name": "New device with an unusual amount",
+   "description": "First use of a device together with an amount more than 3 standard deviations above the cardholder's mean. A new device alone is normal, so it is not enough.",
+   "category": "device_network",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "device",
+   "applies_to": {
+    "channels": [
+     "ECOMMERCE",
+     "MOBILE_WALLET",
+     "UPI",
+     "BANK_TRANSFER"
+    ]
+   },
+   "priority": 600,
+   "when": {
+    "and": [
+     {
+      "field": "device.is_new",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "field": "derived.amount_zscore_90d",
+      "operator": "gt",
+      "value": 3
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 270
+    },
+    {
+     "type": "step_up_auth",
+     "method": "BIOMETRIC"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "DEV-002": {
+   "rule_id": "DEV-002",
+   "version": 1,
+   "name": "Suspicious new device hiding its identity",
+   "description": "Builds on DEV-001 (rule chaining). The new device also hides behind a VPN, proxy or Tor, is rooted, or runs an automated browser.",
+   "category": "device_network",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "network",
+   "applies_to": {
+    "channels": [
+     "ECOMMERCE",
+     "MOBILE_WALLET",
+     "UPI",
+     "BANK_TRANSFER"
+    ]
+   },
+   "priority": 610,
+   "when": {
+    "and": [
+     {
+      "field": "rules.DEV-001.triggered",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "or": [
+       {
+        "field": "derived.is_anonymous_ip",
+        "operator": "eq",
+        "value": true
+       },
+       {
+        "field": "device.is_rooted",
+        "operator": "eq",
+        "value": true
+       },
+       {
+        "field": "device.browser",
+        "operator": "regex",
+        "value": "(?i)headless|phantomjs|selenium"
+       }
+      ]
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 250
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "GEO-001": {
+   "rule_id": "GEO-001",
+   "version": 1,
+   "name": "Impossible travel between card-present transactions",
+   "description": "The card was physically present in two countries with too little time to travel between them. Only card-present transactions count, because an online purchase says nothing about where the cardholder is. Not a block, since terminals that work offline report late.",
+   "category": "geographic",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "POS",
+     "ATM",
+     "AGENT_POS"
+    ]
+   },
+   "priority": 300,
+   "when": {
+    "field": "derived.implied_speed_kmh",
+    "operator": "gt",
+    "value": 1000
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 500
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "GEO-002": {
+   "rule_id": "GEO-002",
+   "version": 1,
+   "name": "ATM withdrawals in more than 2 countries within 60 minutes",
+   "description": "Cloned cards used at the same time in several countries, the Cosmos Bank pattern. Nobody can do this with one card, so the transaction is blocked and the on-call team is paged.",
+   "category": "geographic",
+   "severity": "critical",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "ATM"
+    ]
+   },
+   "priority": 20,
+   "short_circuit": true,
+   "when": {
+    "field": "transaction.merchant_country",
+    "temporal_window": {
+     "aggregate": "count",
+     "distinct": true,
+     "duration": "60m",
+     "stream": "card_atm"
+    },
+    "operator": "gt",
+    "value": 2
+   },
+   "actions": [
+    {
+     "type": "block"
+    },
+    {
+     "type": "notify",
+     "channel": "PAGERDUTY",
+     "template": "atm-multi-country"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "GEO-003": {
+   "rule_id": "GEO-003",
+   "version": 1,
+   "name": "First transaction in a high-risk country",
+   "description": "The card is used in a country it has not been used in for a year, outside the home country, and the country has a risk score of 80 or more.",
+   "category": "geographic",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 310,
+   "when": {
+    "and": [
+     {
+      "field": "feature.is_new_country",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "field": "transaction.merchant_country",
+      "operator": "neq",
+      "value_from": "profile.home_country"
+     },
+     {
+      "field": "reference.merchant_country_risk",
+      "operator": "gte",
+      "value": 80
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 300
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "MCC-001": {
+   "rule_id": "MCC-001",
+   "version": 1,
+   "name": "First use of a high-risk merchant category",
+   "description": "First transaction in a year at a gambling, wire transfer, cryptocurrency or quasi-cash merchant. These categories turn a stolen card into money that cannot be recovered.",
+   "category": "merchant_category",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 400,
+   "when": {
+    "and": [
+     {
+      "field": "transaction.mcc",
+      "operator": "in",
+      "value": [
+       "7995",
+       "4829",
+       "6051",
+       "6050"
+      ]
+     },
+     {
+      "field": "feature.is_new_mcc",
+      "operator": "eq",
+      "value": true
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 200
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "MCC-002": {
+   "rule_id": "MCC-002",
+   "version": 1,
+   "name": "Young card moving money to cash-like merchants",
+   "description": "More than 2,000,000 naira in 24 hours to cash-like merchants on a card issued less than 120 days ago. Synthetic identities build 90 days of history and then cash out, so the age limit is set above that.",
+   "category": "merchant_category",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 410,
+   "when": {
+    "and": [
+     {
+      "field": "profile.card_age_days",
+      "operator": "lt",
+      "value": 120
+     },
+     {
+      "field": "transaction.amount",
+      "temporal_window": {
+       "aggregate": "sum",
+       "duration": "24h",
+       "stream": "card_cash_like"
+      },
+      "operator": "gt",
+      "value": 2000000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 450
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "MCC-003": {
+   "rule_id": "MCC-003",
+   "version": 1,
+   "name": "Electronics purchase after a card test",
+   "description": "A purchase of 250,000 naira or more at an electronics merchant on a card that also had a payment of at most 1,000 naira in the last 24 hours. This is the second half of the attack on leaked cards.",
+   "category": "merchant_category",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "ECOMMERCE",
+     "MOBILE_WALLET"
+    ]
+   },
+   "priority": 420,
+   "when": {
+    "and": [
+     {
+      "field": "transaction.mcc",
+      "operator": "in",
+      "value": [
+       "5732",
+       "5045",
+       "5722"
+      ]
+     },
+     {
+      "field": "transaction.amount",
+      "operator": "gte",
+      "value": 250000
+     },
+     {
+      "field": "transaction.amount",
+      "temporal_window": {
+       "aggregate": "min",
+       "duration": "24h"
+      },
+      "operator": "lte",
+      "value": 1000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 400
+    },
+    {
+     "type": "step_up_auth",
+     "method": "BIOMETRIC"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "TRF-001": {
+   "rule_id": "TRF-001",
+   "version": 1,
+   "name": "Transfer shortly after a SIM change",
+   "description": "The SIM card was replaced less than 3 days ago and more than 20,000 naira leaves the account. After a SIM swap the thief receives the codes, so the check must not be a code by SMS. 20,000 naira is the amount from which the CBN framework for USSD of 2018 asks for a second factor (6.10); 3 days is ASSUMED.",
+   "category": "transfer",
+   "severity": "critical",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "BANK_TRANSFER",
+     "USSD"
+    ]
+   },
+   "priority": 700,
+   "when": {
+    "and": [
+     {
+      "field": "sim.days_since_change",
+      "operator": "lt",
+      "value": 3
+     },
+     {
+      "field": "transaction.amount",
+      "operator": "gt",
+      "value": 20000
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 450
+    },
+    {
+     "type": "step_up_auth",
+     "method": "BIOMETRIC"
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "TRF-002": {
+   "rule_id": "TRF-002",
+   "version": 1,
+   "name": "Unusually large first payment to a beneficiary",
+   "description": "The customer never paid this account before, and the amount is at least 50,000 naira and more than 3 standard deviations above the usual. Typical when somebody is talked into a payment. The customer sees a warning before the money leaves. Both limits are ASSUMED.",
+   "category": "transfer",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "BANK_TRANSFER",
+     "USSD"
+    ]
+   },
+   "priority": 710,
+   "when": {
+    "and": [
+     {
+      "field": "beneficiary.is_new",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "field": "transaction.amount",
+      "operator": "gte",
+      "value": 50000
+     },
+     {
+      "field": "derived.amount_zscore_90d",
+      "operator": "gt",
+      "value": 3
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 260
+    },
+    {
+     "type": "step_up_auth",
+     "method": "CHALLENGE"
+    },
+    {
+     "type": "notify",
+     "channel": "IN_APP",
+     "template": "transfer-warning"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "TRF-003": {
+   "rule_id": "TRF-003",
+   "version": 1,
+   "name": "Account emptied over USSD at night",
+   "description": "A third USSD transfer within an hour between midnight and 05:59. USSD needs no internet and no unlocked phone, so a stolen phone or SIM card is enough together with the PIN. The number is ASSUMED.",
+   "category": "transfer",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "USSD"
+    ]
+   },
+   "priority": 720,
+   "when": {
+    "and": [
+     {
+      "field": "derived.local_hour",
+      "operator": "between",
+      "value": [
+       0,
+       5
+      ]
+     },
+     {
+      "field": "transaction.id",
+      "temporal_window": {
+       "aggregate": "count",
+       "duration": "60m",
+       "stream": "card_ussd"
+      },
+      "operator": "gte",
+      "value": 3
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 400
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "TRF-004": {
+   "rule_id": "TRF-004",
+   "version": 1,
+   "name": "Young account collects from many payers",
+   "description": "More than 5 people pay the same account within an hour, and that account is less than 90 days old. This is how an account collects the money of a scam before it is passed on. Savings groups and collections for a wedding also have many payers, but rarely a new account. The numbers are ASSUMED.",
+   "category": "transfer",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "beneficiary",
+   "applies_to": {
+    "channels": [
+     "BANK_TRANSFER",
+     "USSD"
+    ]
+   },
+   "priority": 730,
+   "when": {
+    "and": [
+     {
+      "field": "beneficiary.account_age_days",
+      "operator": "lt",
+      "value": 90
+     },
+     {
+      "field": "transaction.card",
+      "temporal_window": {
+       "aggregate": "count",
+       "distinct": true,
+       "duration": "60m",
+       "stream": "beneficiary_all"
+      },
+      "operator": "gt",
+      "value": 5
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 450
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "TRF-005": {
+   "rule_id": "TRF-005",
+   "version": 1,
+   "name": "Repeated payments just below a limit",
+   "description": "Three payments of 90,000 to 100,000 naira within a day. Splitting an amount to stay below a limit is a sign of money laundering. The numbers are ASSUMED.",
+   "category": "transfer",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-25T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "applies_to": {
+    "channels": [
+     "BANK_TRANSFER",
+     "USSD"
+    ]
+   },
+   "priority": 740,
+   "when": {
+    "field": "transaction.id",
+    "temporal_window": {
+     "aggregate": "count",
+     "duration": "24h",
+     "stream": "card_near_limit"
+    },
+    "operator": "gte",
+    "value": 3
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 250
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "VEL-001": {
+   "rule_id": "VEL-001",
+   "version": 1,
+   "name": "More than 5 transactions in 10 minutes",
+   "description": "Rapid spending on one card, typical after theft or a successful card test. The threshold is a common starting value.",
+   "category": "velocity",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 100,
+   "when": {
+    "field": "transaction.id",
+    "temporal_window": {
+     "aggregate": "count",
+     "duration": "10m"
+    },
+    "operator": "gt",
+    "value": 5
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 250
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "VEL-002": {
+   "rule_id": "VEL-002",
+   "version": 1,
+   "name": "More than 4 merchants in 30 minutes",
+   "description": "One card used at many different merchants in a short time, which few genuine shoppers do outside a mall or a fair.",
+   "category": "velocity",
+   "severity": "medium",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 110,
+   "when": {
+    "field": "transaction.merchant_id",
+    "temporal_window": {
+     "aggregate": "count",
+     "distinct": true,
+     "duration": "30m"
+    },
+    "operator": "gt",
+    "value": 4
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 180
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "VEL-003": {
+   "rule_id": "VEL-003",
+   "version": 1,
+   "name": "More than 10,000,000 naira in 24 hours",
+   "description": "Total spending on one card within a day above the limit. Corporate and business cards are excluded because such totals are normal for them.",
+   "category": "velocity",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 120,
+   "when": {
+    "and": [
+     {
+      "field": "transaction.amount",
+      "temporal_window": {
+       "aggregate": "sum",
+       "duration": "24h"
+      },
+      "operator": "gt",
+      "value": 10000000
+     },
+     {
+      "field": "card.product_type",
+      "operator": "not_in",
+      "value": [
+       "CORPORATE",
+       "BUSINESS"
+      ]
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 220
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "VEL-004": {
+   "rule_id": "VEL-004",
+   "version": 1,
+   "name": "More than 3 cards or accounts on one device in an hour",
+   "description": "Several cards or bank accounts used from the same device, a sign of a stolen card list, of rented accounts or of synthetic identities run by one person. A family shares a device, but rarely more than three cards within an hour.",
+   "category": "velocity",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "device",
+   "applies_to": {
+    "channels": [
+     "ECOMMERCE",
+     "MOBILE_WALLET",
+     "UPI",
+     "BANK_TRANSFER"
+    ]
+   },
+   "priority": 130,
+   "when": {
+    "field": "transaction.card",
+    "temporal_window": {
+     "aggregate": "count",
+     "distinct": true,
+     "duration": "60m"
+    },
+    "operator": "gt",
+    "value": 3
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 300
+    },
+    {
+     "type": "flag"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "VEL-005": {
+   "rule_id": "VEL-005",
+   "version": 1,
+   "name": "Card enumeration at a merchant",
+   "description": "More than 30 different cards make payments of up to 1,000 naira at one online merchant within 10 minutes. This is how leaked card numbers are tested. It watches the merchant because attackers spread the test over many IP addresses.",
+   "category": "velocity",
+   "severity": "critical",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "merchant",
+   "applies_to": {
+    "channels": [
+     "ECOMMERCE"
+    ]
+   },
+   "priority": 140,
+   "when": {
+    "and": [
+     {
+      "field": "transaction.amount",
+      "operator": "lte",
+      "value": 1000
+     },
+     {
+      "field": "transaction.card",
+      "temporal_window": {
+       "aggregate": "count",
+       "distinct": true,
+       "duration": "10m",
+       "stream": "merchant_low_value"
+      },
+      "operator": "gt",
+      "value": 30
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 600
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    },
+    {
+     "type": "notify",
+     "channel": "SLACK",
+     "template": "enumeration-attack"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "WL-001": {
+   "rule_id": "WL-001",
+   "version": 1,
+   "name": "Card confirmed as compromised",
+   "description": "The card is on the list of confirmed compromised cards. Runs first and stops evaluation, because nothing a later rule finds could change the outcome.",
+   "category": "watchlist",
+   "severity": "critical",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "cardholder",
+   "priority": 10,
+   "short_circuit": true,
+   "when": {
+    "field": "reference.card_status",
+    "operator": "eq",
+    "value": "CONFIRMED"
+   },
+   "actions": [
+    {
+     "type": "block"
+    },
+    {
+     "type": "notify",
+     "channel": "PUSH",
+     "template": "card-compromised"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  },
+  "WL-002": {
+   "rule_id": "WL-002",
+   "version": 1,
+   "name": "Exposed card, listed merchant or listed IP address",
+   "description": "The card was part of a breach but has no confirmed misuse, or the merchant or IP address is on a watchlist. Blocking would lock out up to 12 million cardholders after a large breach, so the cardholder is asked to authenticate.",
+   "category": "watchlist",
+   "severity": "high",
+   "author": "rule-analyst-01",
+   "created_at": "2026-12-20T09:00:00Z",
+   "effective_date": "2026-12-28",
+   "entity_scope": "network",
+   "applies_to": {
+    "channels": [
+     "ECOMMERCE",
+     "MOBILE_WALLET",
+     "UPI",
+     "BANK_TRANSFER"
+    ]
+   },
+   "priority": 30,
+   "when": {
+    "or": [
+     {
+      "field": "reference.card_status",
+      "operator": "eq",
+      "value": "EXPOSED"
+     },
+     {
+      "field": "reference.merchant_listed",
+      "operator": "eq",
+      "value": true
+     },
+     {
+      "field": "reference.ip_listed",
+      "operator": "eq",
+      "value": true
+     }
+    ]
+   },
+   "actions": [
+    {
+     "type": "score_adjust",
+     "delta": 300
+    },
+    {
+     "type": "step_up_auth",
+     "method": "OTP"
+    }
+   ],
+   "max_evaluation_time_ms": 1
+  }
+ },
+ "metrics": {
+  "hours": {
+   "view": "DASHBOARD_VIEW_FRAUD_STATISTICS",
+   "asOf": "2026-12-26T09:50:58Z",
+   "fraudStatistics": {
+    "buckets": [
+     {
+      "bucketStart": "2026-12-26T09:00:00Z",
+      "market": "NG",
+      "channel": "CHANNEL_BANK_TRANSFER",
+      "processed": "4",
+      "approved": "1",
+      "stepUp": "1",
+      "declined": "2"
+     },
+     {
+      "bucketStart": "2026-12-26T09:00:00Z",
+      "market": "NG",
+      "channel": "CHANNEL_USSD",
+      "processed": "1",
+      "declined": "1"
+     },
+     {
+      "bucketStart": "2026-12-26T09:00:00Z",
+      "market": "NG",
+      "channel": "CHANNEL_AGENT_POS",
+      "processed": "1",
+      "declined": "1"
+     },
+     {
+      "bucketStart": "2026-12-26T09:00:00Z",
+      "market": "NG",
+      "channel": "CHANNEL_ECOMMERCE",
+      "processed": "4",
+      "approved": "1",
+      "manualReview": "1",
+      "declined": "2"
+     }
+    ]
+   }
+  },
+  "ruleHits": {
+   "view": "DASHBOARD_VIEW_RULE_EFFECTIVENESS",
+   "asOf": "2026-12-26T09:50:58Z",
+   "ruleEffectiveness": {
+    "rules": [
+     {
+      "ruleId": "AGT-001",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "AGT-002",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "AMT-003",
+      "triggerCount": "3"
+     },
+     {
+      "ruleId": "DEV-001",
+      "triggerCount": "3"
+     },
+     {
+      "ruleId": "DEV-002",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "TRF-001",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "TRF-002",
+      "triggerCount": "2"
+     },
+     {
+      "ruleId": "TRF-003",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "TRF-004",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "VEL-004",
+      "triggerCount": "1"
+     },
+     {
+      "ruleId": "VEL-005",
+      "triggerCount": "1"
+     }
+    ]
+   }
+  },
+  "models": {
+   "view": "DASHBOARD_VIEW_MODEL_PERFORMANCE",
+   "asOf": "2026-12-26T09:50:58Z",
+   "modelPerformance": {
+    "models": [
+     {
+      "modelId": "card-fraud",
+      "modelVersion": "2026.12.1",
+      "auc": 0.9928,
+      "recall": 0.9428,
+      "computedOn": "2026-12-25T00:00:00Z"
+     }
+    ]
    }
   }
  }

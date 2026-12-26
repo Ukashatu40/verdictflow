@@ -1,0 +1,137 @@
+.screen {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+}
+.side {
+  position: sticky;
+  top: 5rem;
+}
+.language {
+  margin-bottom: 0.75rem;
+}
+.story {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--r-control);
+  color: var(--ink-soft);
+  line-height: 1.35;
+  text-decoration: none;
+}
+.story:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.story[aria-current] {
+  background: var(--ice-wash);
+  color: var(--ice);
+  font-weight: 550;
+}
+.stage {
+  min-width: 0;
+}
+.article,
+.result {
+  display: grid;
+  gap: var(--gap);
+}
+.head {
+  display: grid;
+  justify-items: start;
+  gap: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.head p {
+  max-width: var(--measure);
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-size: var(--l);
+}
+.head > p:empty {
+  display: none;
+}
+.back {
+  display: none;
+  font-size: var(--s);
+}
+.payment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  color: var(--ink-soft);
+}
+.payment strong {
+  color: var(--ink);
+}
+
+.welcome {
+  max-width: 60rem;
+  padding-top: 0.5rem;
+}
+.welcome h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.welcome > p {
+  max-width: var(--measure);
+  margin-top: 0.9rem;
+  color: var(--ink-soft);
+  font-size: var(--l);
+}
+.outcomes h2 {
+  margin-top: 2.25rem;
+}
+.outcomes {
+  max-width: 60rem;
+}
+.outcomes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 2px;
+  margin-top: 0.9rem;
+}
+.outcomes li {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1.1rem 1.1rem 1.4rem;
+  border-top: 3px solid;
+  background: var(--panel);
+}
+.outcomes li p {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+}
+@media (max-width: 66rem) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+  }
+  .screen:not([data-story]) .stage {
+    order: -1;
+  }
+  .screen[data-story] .side nav {
+    display: none;
+  }
+  .back {
+    display: inline-block;
+  }
+  .story {
+    padding-block: 0.75rem;
+  }
+}
+@media (max-width: 40rem) {
+  .outcomes ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .outcomes li {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 0.9rem;
+  }
+}

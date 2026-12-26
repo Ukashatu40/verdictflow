@@ -1,0 +1,193 @@
+.scale {
+  --here: var(--review);
+  --here-ink: var(--review-ink);
+  --here-wash: var(--review-wash);
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: linear-gradient(90deg, var(--here-wash), var(--panel) 55%);
+}
+.scale[data-verdict='approve'] {
+  --here: var(--approve);
+  --here-ink: var(--approve-ink);
+  --here-wash: var(--approve-wash);
+}
+.scale[data-verdict='extra-check'] {
+  --here: var(--extra-check);
+  --here-ink: var(--extra-check-ink);
+  --here-wash: var(--extra-check-wash);
+}
+.scale[data-verdict='decline'] {
+  --here: var(--decline);
+  --here-ink: var(--decline-ink);
+  --here-wash: var(--decline-wash);
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.seal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1.5px solid var(--here);
+  border-radius: 50%;
+  color: var(--here-ink);
+}
+.done {
+  font-size: var(--xxl);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.meaning {
+  color: var(--ink-soft);
+}
+.score {
+  margin-left: auto;
+  color: var(--ink-soft);
+}
+.score strong {
+  margin-right: 0.15rem;
+  color: var(--ink);
+  font-size: var(--figure);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.zones {
+  display: flex;
+  gap: 2px;
+}
+.zones > div {
+  min-width: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid color-mix(in srgb, var(--zone) 45%, var(--panel));
+  color: var(--ink-faint);
+  font-size: var(--s);
+}
+.zones > div[data-here] {
+  border-color: var(--zone);
+  color: var(--ink);
+  font-weight: 600;
+}
+.zones span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.track {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 1.5rem;
+  margin-top: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 5%) var(--raised);
+}
+.track > div:not(.needle) {
+  transform-origin: left;
+  animation: grow var(--calm) both;
+}
+.needle {
+  position: absolute;
+  inset: -0.45rem auto -0.3rem;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--panel);
+}
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+.ticks {
+  position: relative;
+  height: 1.25rem;
+  margin-top: 0.45rem;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+}
+.ticks span {
+  position: absolute;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.ticks span:first-child {
+  translate: 0 0;
+}
+.ticks span:last-child {
+  translate: -100% 0;
+}
+.engines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+.engines > div {
+  display: flex;
+  gap: 0.5rem;
+}
+.engines dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+}
+.engines i {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+}
+.engines dd {
+  font-weight: 600;
+}
+.note {
+  color: var(--ink-soft);
+}
+
+.scale[data-compact] {
+  gap: 1.1rem;
+  padding: 1.1rem var(--pad);
+}
+.scale[data-compact] .seal {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.scale[data-compact] .done {
+  font-size: var(--xl);
+}
+.scale[data-compact] .score strong {
+  font-size: 1.75rem;
+}
+@media (max-width: 40rem) {
+  .scale,
+  .scale[data-compact] {
+    padding: 1rem;
+  }
+  .head > div {
+    flex: 1;
+  }
+  .score {
+    width: 100%;
+    margin-left: 0;
+  }
+  .zones > div:not([data-here]) span {
+    visibility: hidden;
+  }
+  .zones > div[data-here] span {
+    overflow: visible;
+  }
+  .zones > div[data-here]:nth-child(n + 3) span {
+    direction: rtl;
+  }
+}

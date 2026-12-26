@@ -1,0 +1,13 @@
+.countdown {
+  color: var(--ink-soft);
+  font-size: var(--s);
+  white-space: nowrap;
+}
+.countdown[data-state='soon'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.countdown[data-state='late'] {
+  color: var(--decline-ink);
+  font-weight: 600;
+}

@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { HttpApi } from './HttpApi';
+import type { CaseFile } from './types';
 
 afterEach(() => void vi.unstubAllGlobals());
 
@@ -23,6 +24,7 @@ test('an approved payment has no warning', async () => {
 
 test.each([
   [404, 'missing'],
+  [409, 'conflict'],
   [429, 'busy'],
   [503, 'busy'],
   [500, 'broken'],
@@ -36,4 +38,12 @@ test('no network is "unreachable", and a page instead of JSON is "broken"', asyn
   await expect(new HttpApi('https://api.example').scenarios()).rejects.toMatchObject({ kind: 'unreachable' });
   answer('<html>starting</html>');
   await expect(new HttpApi('https://api.example').scenarios()).rejects.toMatchObject({ kind: 'broken' });
+});
+
+test('a change of a case names the version that the analyst saw', async () => {
+  const asked = answer({ case: { caseId: 'c1', status: 'CASE_STATUS_RESOLVED', disposition: 'CASE_DISPOSITION_FALSE_POSITIVE', priority: 'CASE_PRIORITY_CRITICAL', version: '4' } });
+  const seen = { id: 'c1', version: 3 } as CaseFile;
+  expect(await new HttpApi('https://api.example').decide(seen, 'honest', 'USUAL_BEHAVIOUR')).toMatchObject({ status: 'resolved', finding: 'honest', priority: 'critical', version: 4 });
+  expect(asked.mock.calls[0]?.[0]).toBe('https://api.example/api/v1/cases/c1/decision');
+  expect(JSON.parse(String(asked.mock.calls[0]?.[1]?.body))).toEqual({ disposition: 'CASE_DISPOSITION_FALSE_POSITIVE', justification: 'USUAL_BEHAVIOUR', expectedVersion: 3 });
 });

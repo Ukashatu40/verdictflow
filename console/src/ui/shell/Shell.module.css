@@ -1,0 +1,328 @@
+.shell {
+  --rail-width: 14.5rem;
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.shell[data-narrow] {
+  --rail-width: 4rem;
+}
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--ice);
+  color: var(--on-ice);
+  font-weight: 600;
+}
+.skip:not(:focus) {
+  translate: 0 -200%;
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: 0.875rem 0.75rem;
+  border-right: 1px solid var(--line);
+  background: var(--rail);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.3rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+.brand img {
+  flex: none;
+}
+.places {
+  flex: 1;
+  margin-top: 1.25rem;
+}
+.group + .group {
+  margin-top: 1.1rem;
+}
+.groupName {
+  padding: 0 0.625rem 0.25rem;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  white-space: nowrap;
+}
+.place {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  border-radius: var(--r-control);
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--quick), color var(--quick);
+}
+.place svg {
+  flex: none;
+}
+.place:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+.place[aria-current='page'] {
+  background: var(--ice-wash);
+  color: var(--ice);
+}
+.badge {
+  min-width: 1.25rem;
+  margin-left: auto;
+  padding: 0 0.35rem;
+  border-radius: 99px;
+  background: var(--review);
+  color: #1a0b02;
+  font-size: var(--xs);
+  font-weight: 650;
+  line-height: 1.25rem;
+  text-align: center;
+}
+.fold {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--ink-faint);
+  font-size: var(--s);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.fold svg {
+  flex: none;
+}
+.fold:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+/* The narrow rail: icons, and the name appears beside them. */
+.shell[data-narrow] .rail {
+  padding-inline: 0.75rem;
+}
+.shell[data-narrow] .rail :is(.brand span, .fold span) {
+  display: none;
+}
+.shell[data-narrow] .rail .groupName {
+  height: 1px;
+  margin: 0 0.5rem 0.6rem;
+  padding: 0;
+  overflow: hidden;
+  background: var(--line-strong);
+  color: transparent;
+}
+.shell[data-narrow] .rail .name {
+  position: absolute;
+  z-index: 5;
+  left: calc(100% + 0.6rem);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--r-control);
+  background: var(--hover);
+  box-shadow: var(--float);
+  color: var(--ink);
+  font-size: var(--s);
+  opacity: 0;
+  pointer-events: none;
+}
+.shell[data-narrow] .rail .place:is(:hover, :focus-visible) .name {
+  opacity: 1;
+}
+.shell[data-narrow] .rail .badge {
+  position: absolute;
+  top: 0;
+  right: -0.2rem;
+  min-width: 1rem;
+  padding: 0 0.2rem;
+  font-size: 0.625rem;
+  line-height: 1rem;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.top {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--rail);
+}
+.top:has([data-status='waking'], [data-status='down'], [data-status='recorded']) {
+  margin-bottom: 2.1rem;
+}
+.search {
+  display: flex;
+  align-items: center;
+  flex: 0 1 26rem;
+  gap: 0.6rem;
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 0.5rem 0 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--void);
+  color: var(--ink-faint);
+}
+.search:focus-within {
+  border-color: var(--ice);
+}
+.search svg {
+  flex: none;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--s);
+  text-overflow: ellipsis;
+  outline: none;
+}
+.search input::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+.search kbd {
+  padding: 0 0.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: 500 var(--xs) / 1.25rem var(--mono);
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+.environment {
+  padding-right: 1rem;
+  border-right: 1px solid var(--line-strong);
+  color: var(--ink-faint);
+  font-size: var(--s);
+  white-space: nowrap;
+}
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  cursor: pointer;
+}
+.icon:hover {
+  background: var(--raised);
+}
+.menu {
+  display: none;
+  margin-left: -0.75rem;
+}
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 104rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+  outline: none;
+}
+
+.drawer {
+  width: min(18rem, 85vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line-strong);
+  background: var(--rail);
+  color: var(--ink);
+}
+.drawer[open] {
+  animation: slide var(--calm);
+}
+.drawer::backdrop {
+  background: #03060bcc;
+}
+.drawerInner {
+  min-height: 100%;
+  padding: 0.5rem 0.75rem 1rem;
+}
+.drawerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.drawer .place {
+  min-height: 2.75rem;
+}
+@keyframes slide {
+  from {
+    translate: -100% 0;
+  }
+}
+
+@media (max-width: 60rem) {
+  .shell,
+  .shell[data-narrow] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rail {
+    display: none;
+  }
+  .menu {
+    display: grid;
+  }
+  .search kbd {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .environment {
+    display: none;
+  }
+  .top {
+    gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+  .top:has([data-status='waking'], [data-status='down'], [data-status='recorded']) {
+    margin-bottom: 3.2rem;
+  }
+  .main {
+    padding: 1rem;
+  }
+}

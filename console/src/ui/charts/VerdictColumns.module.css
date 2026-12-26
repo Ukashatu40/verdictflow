@@ -1,0 +1,134 @@
+.chart {
+  min-width: 0;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.1rem;
+  color: var(--ink-soft);
+  font-size: var(--s);
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.legend i,
+.tip i {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+}
+.plot {
+  position: relative;
+  height: 11.5rem;
+  margin: 0 0 1.6rem 2.25rem;
+}
+.line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid var(--line);
+}
+.line:first-child {
+  border-color: var(--line-strong);
+}
+.line span {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  translate: 0 -50%;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  white-space: nowrap;
+}
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.slot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: end;
+  justify-content: center;
+  min-width: 0;
+}
+.slot[data-active] {
+  background: color-mix(in srgb, var(--hover) 70%, transparent);
+}
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: min(72%, 1.5rem);
+}
+.stack > div {
+  min-height: 2px;
+  flex-basis: 0;
+}
+.stack > div:last-child {
+  border-radius: 3px 3px 0 0;
+}
+.tick {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  white-space: nowrap;
+}
+.tip {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  min-width: 11rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--r-control);
+  background: var(--hover);
+  box-shadow: var(--float);
+  color: var(--ink-soft);
+  font-size: var(--s);
+  pointer-events: none;
+}
+.tip p {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.tip p:first-child {
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.tip strong {
+  margin-left: auto;
+  color: var(--ink);
+}
+.table summary {
+  width: fit-content;
+  color: var(--ink-faint);
+  font-size: var(--s);
+  cursor: pointer;
+}
+.table summary:hover {
+  color: var(--ink);
+}
+.table > div {
+  max-height: 18rem;
+  margin-top: 0.5rem;
+  overflow: auto;
+}
+.table :is(th, td) {
+  padding: 0.35rem 0.75rem 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--s);
+  font-weight: 400;
+}
+.table thead th {
+  color: var(--ink-faint);
+}
+.table :is(td, thead th:not(:first-child)) {
+  text-align: right;
+}

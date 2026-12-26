@@ -1,0 +1,146 @@
+.case {
+  display: grid;
+  gap: var(--gap);
+  min-width: 0;
+  container-type: inline-size;
+}
+.head h2 {
+  font-size: var(--xl);
+}
+.back {
+  display: none;
+  margin-bottom: 0.5rem;
+  font-size: var(--s);
+}
+.head dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  margin-top: 0.6rem;
+  font-size: var(--s);
+}
+.head dt {
+  color: var(--ink-faint);
+}
+.head dd {
+  font-weight: 550;
+}
+.actions {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem var(--pad);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  background: var(--raised);
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.row label span {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink-soft);
+  font-size: var(--s);
+}
+.row select {
+  min-width: 12rem;
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-control);
+  background: var(--panel);
+}
+.findings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.hint {
+  color: var(--ink-soft);
+  font-size: var(--s);
+}
+.hint:empty {
+  display: none;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.effect {
+  color: var(--ink-soft);
+}
+.reasons {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding: 0;
+  border: 0;
+}
+.reasons legend {
+  margin-bottom: 0.25rem;
+  padding: 0;
+  font-weight: 600;
+}
+.reasons label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0 0.6rem;
+  border-radius: var(--r-control);
+  cursor: pointer;
+}
+.reasons label:hover {
+  background: var(--hover);
+}
+.reasons input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--ice);
+}
+.buttons {
+  display: flex;
+  justify-content: end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+.deadlines li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.deadlines small {
+  display: block;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+}
+@container (max-width: 44rem) {
+  .evidence {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 72rem) {
+  .back {
+    display: inline-block;
+  }
+}
+@media (max-width: 40rem) {
+  .row label,
+  .row select,
+  .findings,
+  .findings button {
+    width: 100%;
+  }
+  .row select {
+    height: 2.75rem;
+  }
+}

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { expect, test } from 'vitest';
 import { RecordedApi, type Recording } from '../api/RecordedApi';
-import { parts, zoneOf, zones } from '../ui/road';
+import { parts, zoneOf, zones } from '../ui/scale';
 import { LANGUAGES } from '../words/language';
 import { verdictOf } from '../words/verdicts';
 import file from './recording.json';
@@ -28,4 +28,16 @@ test.each(Object.entries(recording.runs))('%s has all that the screens show', as
   const warning = await api.warning(payment);
   expect(Object.keys(warning?.texts ?? {}).toSorted()).toEqual(verdict === 'approve' ? [] : LANGUAGES.map((l) => l.id).toSorted());
   expect((await api.payment(payment)).transactionId).toBe(run.payment.transactionId);
+});
+
+test('the other screens have their part, and nothing can be changed', async () => {
+  const api = new RecordedApi(async () => recording);
+  const [cases, rules, hours, hits, models] = await Promise.all([api.cases(), api.rules(), api.hours(), api.ruleHits(), api.models()]);
+  for (const part of [cases, rules, hours, hits, models]) expect(part.length).toBeGreaterThan(0);
+  for (const { id } of rules) expect((await api.rule(id)).rule_id).toBe(id);
+  const known = new Set(rules.map((r) => r.id));
+  expect(hits.filter((h) => !known.has(h.ruleId))).toEqual([]);
+  for (const c of cases) expect((await api.payment(c.paymentId)).transactionId).toBe(c.paymentId);
+  expect(hours.reduce((n, h) => n + h.approved + h.extraCheck + h.review + h.declined, 0)).toBe(Object.keys(recording.runs).length);
+  await expect(api.decide()).rejects.toMatchObject({ kind: 'read-only' });
 });

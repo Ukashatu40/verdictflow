@@ -1,0 +1,115 @@
+.none {
+  padding: 0 var(--pad) var(--pad);
+  color: var(--ink-soft);
+}
+.nothing {
+  color: var(--ink-soft);
+}
+.rules > li {
+  padding: 0.875rem var(--pad);
+  border-top: 1px solid var(--line);
+}
+.ruleHead {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ruleHead a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.ruleHead a:hover {
+  color: var(--ice);
+  text-decoration: underline;
+}
+.facts {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.45rem;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--s);
+}
+.facts dt {
+  color: var(--ink-soft);
+}
+.facts dd {
+  font-weight: 550;
+  text-align: right;
+}
+
+.features thead th {
+  padding-bottom: 0.35rem;
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  font-weight: 400;
+}
+.features thead th:last-child {
+  display: flex;
+  justify-content: space-between;
+}
+.features tbody th {
+  width: 58%;
+  padding: 0.45rem 1rem 0.45rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--s);
+  font-weight: 400;
+}
+.features tbody strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 550;
+}
+.features td {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(var(--line-strong), var(--line-strong)) 50% / 1px 100% no-repeat;
+}
+.weight {
+  position: absolute;
+  top: calc(50% - 0.3rem);
+  left: calc(50% + 1px);
+  height: 0.6rem;
+  border-radius: 0 3px 3px 0;
+  background: var(--models);
+}
+.weight[data-less] {
+  right: calc(50% + 1px);
+  left: auto;
+  border-radius: 3px 0 0 3px;
+  background: #5b6f8e;
+}
+
+.patterns {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+.patterns li {
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--r-control);
+  background: var(--raised);
+}
+.patterns p {
+  color: var(--ink-soft);
+}
+
+.phone {
+  max-width: 30rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px 14px 14px 3px;
+  background: var(--hover);
+}
+.phone p + p {
+  margin-top: 0.3rem;
+  color: var(--ink-soft);
+}
+.phone .phoneTitle {
+  color: var(--ink);
+  font-weight: 600;
+}

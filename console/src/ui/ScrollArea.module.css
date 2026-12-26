@@ -1,0 +1,6 @@
+.scroll {
+  overflow-x: auto;
+}
+.scroll:focus-visible {
+  outline-offset: -2px;
+}

@@ -3,6 +3,13 @@ import { parse } from 'yaml';
 import { expect, test } from 'vitest';
 import { factOf, factWords, patternWords, ruleFacts } from './facts';
 import { fromKobo } from './money';
+import type { RuleDefinition } from '../api/types';
+import { CALLS, SERVICES, TOPICS } from '../generated/architecture';
+import { PLACES } from '../screens/services/map';
+import { ANALYSTS, FINDING_WORDS, REASON_WORDS } from './cases';
+import { actionWords, categoryWords, conditionWords, scopeWords } from './rules';
+import { SERVICE_WORDS } from './services';
+import { span } from './time';
 import { reasonWords, verdictOf } from './verdicts';
 
 const configs = '../configs';
@@ -57,4 +64,47 @@ test('amounts, reasons and unknown answers', () => {
   expect(reasonWords(['RULE_TRF-001', 'ML_SCORE_RAISED'])).toBe('Rule TRF-001 + models');
   expect(reasonWords(['RULE_VEL-004', 'RULE_VEL-005', 'GRAPH_GT-04'])).toBe('Rules VEL-004, VEL-005 + graph');
   expect(verdictOf(undefined)).toBe('review');
+});
+
+const catalogue = async () => {
+  const folder = `${configs}/rules/catalogue`;
+  const files = await Promise.all((await readdir(folder)).filter((f) => f.endsWith('.yaml')).map((f) => readFile(`${folder}/${f}`, 'utf8')));
+  return files.flatMap((f) => (parse(f) as { rules: RuleDefinition[] }).rules);
+};
+
+test('every rule can be read without the names of the platform', async () => {
+  const rules = await catalogue();
+  expect(rules.length).toBeGreaterThan(20);
+  for (const rule of rules) {
+    const text = JSON.stringify([conditionWords(rule.when), rule.actions.map(actionWords), scopeWords(rule.entity_scope), categoryWords(rule.category)]);
+    expect(text, `${rule.rule_id}`).not.toMatch(/undefined|NaN|[a-z]_[a-z]|transaction\.|derived\.|BIOMETRIC|CHALLENGE|OTP/);
+  }
+});
+
+test('conditions read as sentences', () => {
+  expect(conditionWords({ field: 'transaction.id', temporal_window: { aggregate: 'count', duration: '60m', stream: 'card_ussd' }, operator: 'gte', value: 3 })).toEqual({ what: 'Payments over USSD in 1 hour', how: 'at least', limit: '3' });
+  expect(conditionWords({ field: 'transaction.amount', operator: 'gt', value: 20000 })).toEqual({ what: 'Amount', how: 'more than', limit: '₦20,000' });
+  expect(conditionWords({ field: 'derived.local_hour', operator: 'between', value: [0, 5] }).valueOf()).toMatchObject({ limit: '00:00 and 05:59' });
+  expect(conditionWords({ field: 'rules.DEV-001.triggered', operator: 'eq', value: true })).toMatchObject({ what: 'Rule DEV-001' });
+});
+
+test('every service has words and a place on the map', () => {
+  for (const { id } of SERVICES) {
+    expect(SERVICE_WORDS[id], `${id}`).toBeTruthy();
+    expect(PLACES[id], `${id}`).toBeTruthy();
+  }
+  const known = new Set(SERVICES.map((s) => s.id));
+  expect([...CALLS.flatMap((c) => [c.from, c.to]), ...TOPICS.flatMap((t) => [...t.from, ...t.to])].filter((id) => !known.has(id))).toEqual([]);
+});
+
+test('analysts and reasons are those that the server accepts', async () => {
+  const java = await readFile('../platform/console-api/src/main/java/io/verdictflow/console/application/ReviewCases.java', 'utf8');
+  for (const { id } of ANALYSTS) expect(java).toContain(`"${id}"`);
+  const offered = Object.values(FINDING_WORDS).flatMap((f) => f.reasons);
+  expect(offered.toSorted()).toEqual(Object.keys(REASON_WORDS).toSorted());
+  for (const reason of offered) expect(java).toContain(`"${reason}"`);
+});
+
+test.each([[30_000, 'under a minute'], [59 * 60_000, '59 min'], [125 * 60_000, '2 h 5 min'], [72 * 3_600_000, '3 days']])('%i ms is "%s"', (ms, words) => {
+  expect(span(ms)).toBe(words);
 });

@@ -1,0 +1,205 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem);
+  align-items: start;
+  gap: var(--gap);
+}
+.catalogue {
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  background: var(--panel);
+}
+.filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--pad);
+  color: var(--ink-faint);
+  font-size: var(--s);
+}
+.filter select {
+  height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--ink);
+}
+.catalogue :is(th, td) {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--s);
+}
+.catalogue :is(th, td):first-child {
+  padding-left: var(--pad);
+}
+.catalogue :is(th, td):last-child {
+  padding-right: var(--pad);
+}
+.catalogue thead th {
+  white-space: nowrap;
+  background: var(--raised);
+  color: var(--ink-faint);
+  font-size: var(--xs);
+  font-weight: 500;
+}
+.catalogue tbody tr {
+  position: relative;
+}
+.catalogue tbody tr:hover {
+  background: var(--raised);
+}
+.catalogue tbody tr[data-chosen] {
+  background: var(--ice-wash);
+}
+.catalogue tbody th {
+  font-weight: 500;
+}
+.catalogue tbody th span {
+  display: inline-block;
+  width: 5rem;
+  color: var(--ink-faint);
+}
+.catalogue a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.catalogue a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.catalogue a:focus-visible {
+  outline: none;
+}
+.catalogue a:focus-visible::after {
+  outline: 2px solid var(--ice);
+  outline-offset: -2px;
+}
+.kind {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.severity {
+  width: 1%;
+}
+.catalogue .number {
+  width: 1%;
+  font-weight: 600;
+  text-align: right;
+}
+.catalogue thead .number {
+  font-weight: 500;
+}
+.number[data-none] {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.detail {
+  position: sticky;
+  top: 4.5rem;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+}
+.choose {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-panel);
+}
+.definition {
+  padding: 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-panel);
+  background: var(--raised);
+}
+.back {
+  display: none;
+  margin-bottom: 0.75rem;
+  font-size: var(--s);
+}
+.reference {
+  color: var(--ink-faint);
+  font-size: var(--s);
+}
+.definition h2 {
+  font-size: var(--xl);
+}
+.definition h3 {
+  margin: 1.1rem 0 0.4rem;
+}
+.description {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+.test {
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--r-control);
+  background: var(--panel);
+}
+.test span {
+  color: var(--ink-faint);
+}
+.group > p {
+  margin-bottom: 0.3rem;
+  color: var(--ink-faint);
+  font-size: var(--s);
+}
+.group ul {
+  display: grid;
+  gap: 0.3rem;
+}
+.group .group {
+  margin-top: 0.2rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--line-strong);
+}
+.then {
+  display: grid;
+  gap: 0.2rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: var(--s);
+}
+.facts dt {
+  color: var(--ink-faint);
+}
+@media (max-width: 85rem) {
+  .kind {
+    display: none;
+  }
+}
+@media (max-width: 66rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .detail {
+    position: static;
+    max-height: none;
+  }
+  .choose,
+  .screen[data-chosen] .catalogue {
+    display: none;
+  }
+  .back {
+    display: inline-block;
+  }
+}
+@media (max-width: 40rem) {
+  .severity {
+    display: none;
+  }
+  .catalogue tbody th span {
+    display: block;
+  }
+}

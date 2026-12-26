@@ -1,0 +1,54 @@
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--s);
+  font-weight: 550;
+  white-space: nowrap;
+}
+.state i {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+.state[data-status='live'] i {
+  background: var(--approve);
+}
+.state[data-status='waking'] i {
+  background: var(--extra-check);
+  animation: blink 1.4s ease-in-out infinite alternate;
+}
+.state[data-status='down'] i {
+  background: var(--decline);
+}
+@keyframes blink {
+  to {
+    opacity: 0.25;
+  }
+}
+/* One line under the top bar, over its whole width. */
+.note {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.4rem 1rem;
+  border-block: 1px solid color-mix(in srgb, var(--extra-check) 28%, transparent);
+  background: var(--extra-check-wash);
+  color: var(--extra-check-ink);
+  font-size: var(--s);
+  line-height: 1.35;
+}
+.note button {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
