@@ -75,5 +75,7 @@ class RequestLimitsTest {
         RequestLimits behind = new RequestLimits(new Limits(1, 1, 100, 1000, "X-Client"), clock);
         send(behind, "GET", "proxy", "x");
         assertThat(send(behind, "GET", "proxy", "y")).isEqualTo(200);
+        assertThat(send(behind, "GET", "proxy", null)).as("without the header the address of the proxy counts").isEqualTo(200);
+        assertThat(send(behind, "GET", "proxy", null)).isEqualTo(429);
     }
 }

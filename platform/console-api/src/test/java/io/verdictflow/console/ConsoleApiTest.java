@@ -196,6 +196,9 @@ class ConsoleApiTest {
         System.setProperty("jdk.httpclient.allowRestrictedHeaders", "origin");
         var mine = http.send(HttpRequest.newBuilder(uri("/api/v1/rules")).header("Origin", "http://localhost:5173").build(), HttpResponse.BodyHandlers.ofString());
         assertThat(mine.headers().firstValue("Access-Control-Allow-Origin")).contains("http://localhost:5173");
+        var refused = http.send(HttpRequest.newBuilder(uri("/api/v1/scenarios/ordinary/runs")).header("Origin", "http://localhost:5173").POST(HttpRequest.BodyPublishers.ofString("x".repeat(3000))).build(), HttpResponse.BodyHandlers.ofString());
+        assertThat(refused.statusCode()).isEqualTo(413);
+        assertThat(refused.headers().firstValue("Access-Control-Allow-Origin")).as("the console can read a refusal").contains("http://localhost:5173");
         assertThat(http.send(HttpRequest.newBuilder(uri("/api/v1/rules")).header("Origin", "https://other.example").build(), HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
     }
 

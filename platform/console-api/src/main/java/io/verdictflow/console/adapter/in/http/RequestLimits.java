@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.time.Clock;
 import java.util.HashMap;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -19,12 +21,14 @@ public final class RequestLimits extends OncePerRequestFilter {
     /** Requests per minute. {@code addressHeader}: where the proxy in front writes the address; empty without a proxy. */
     public record Limits(int reads, int changes, int changesOfAll, int largestBody, String addressHeader) {}
 
+    private static final Logger LOG = LoggerFactory.getLogger(RequestLimits.class);
     private static final int MOST_ADDRESSES = 10_000;
 
     private final Limits limits;
     private final Clock clock;
     private final Map<String, Integer> counts = new HashMap<>();
     private long minute;
+    private boolean warned;
 
     public RequestLimits(Limits limits, Clock clock) {
         this.limits = limits;
@@ -60,8 +64,22 @@ public final class RequestLimits extends OncePerRequestFilter {
     }
 
     private String address(HttpServletRequest request) {
-        String header = limits.addressHeader.isEmpty() ? null : request.getHeader(limits.addressHeader);
-        return header == null ? request.getRemoteAddr() : header;
+        if (limits.addressHeader.isEmpty()) {
+            return request.getRemoteAddr();
+        }
+        String header = request.getHeader(limits.addressHeader);
+        if (header == null) {
+            warnOnce();
+            return request.getRemoteAddr();
+        }
+        return header;
+    }
+
+    private synchronized void warnOnce() {
+        if (!warned) {
+            warned = true;
+            LOG.warn("a request came without the header {}: visitors behind the same proxy share one limit", limits.addressHeader);
+        }
     }
 
     private static void refuse(HttpServletResponse response, int status, int code, String message) throws IOException {

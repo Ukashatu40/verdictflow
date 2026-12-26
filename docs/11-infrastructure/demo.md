@@ -36,7 +36,7 @@ The first version was ready after 54 s, but its first decision took 4.25 s. Now 
 ## Open
 
 - The statistics are counted from the stored decisions on each request, up to 5,000. With a full day of data this is not measured yet.
-- Which header holds the address of the visitor behind the proxy of the server: decided at the first deployment (`CLIENT_ADDRESS_HEADER`). Until then all visitors behind one proxy share a limit.
+- Whether two visitors on Render are really counted apart by `CF-Connecting-IP`: not yet tested from two networks. The log warns once if a request comes without the header.
 - The mode with the real services over gRPC.
 
 How to put it online: [deploy-demo.md](deploy-demo.md).

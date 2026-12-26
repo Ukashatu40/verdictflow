@@ -66,10 +66,13 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.Ordered;
 import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
 
 /** Demo mode: the decision path in one process. The engines are the use cases of the services, not copies of them. */
 @SpringBootApplication
@@ -237,14 +240,20 @@ public class ConsoleApplication {
         return new RequestLimits(new RequestLimits.Limits(reads, changes, changesOfAll, largestBody, addressHeader), clock);
     }
 
+    /** Before the limits, so the console can also read a refusal. Without these headers a browser reports only that the call failed. */
     @Bean
-    WebMvcConfigurer onlyTheConsole(@Value("${console.allowed-origins}") String[] origins) {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/api/**").allowedOrigins(origins).allowedMethods("GET", "POST").allowedHeaders("Content-Type").exposedHeaders("Retry-After").maxAge(3600);
-            }
-        };
+    FilterRegistrationBean<CorsFilter> onlyTheConsole(@Value("${console.allowed-origins}") List<String> origins) {
+        CorsConfiguration console = new CorsConfiguration();
+        console.setAllowedOrigins(origins);
+        console.setAllowedMethods(List.of("GET", "POST"));
+        console.setAllowedHeaders(List.of("Content-Type"));
+        console.setExposedHeaders(List.of("Retry-After"));
+        console.setMaxAge(3600L);
+        UrlBasedCorsConfigurationSource paths = new UrlBasedCorsConfigurationSource();
+        paths.registerCorsConfiguration("/api/**", console);
+        FilterRegistrationBean<CorsFilter> first = new FilterRegistrationBean<>(new CorsFilter(paths));
+        first.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        return first;
     }
 
     /** One process has no metrics system to report to. A failed engine is still worth a line in the log. */
